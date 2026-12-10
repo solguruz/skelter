@@ -14,6 +14,7 @@ android {
     namespace = "com.solguruz.skelter"
     // 37 is required by permission_handler_android 14.x and sms_autofill 2.6.x
     // (Flutter's default is 36).
+    // TODO: Switch back to flutter.compileSdkVersion once Flutter defaults to 37.
     compileSdk = 37
     ndkVersion = "28.2.13676358"
 
@@ -92,8 +93,7 @@ dependencies {
     implementation platform('com.android.billingclient:billing:7.0.0')
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     implementation 'com.google.j2objc:j2objc-annotations:3.0.0'
-    implementation platform('com.android.billingclient:billing:7.0.0')
-    implementation platform('com.google.firebase:firebase-bom:35.0.2')
+    implementation platform('com.google.firebase:firebase-bom:35.2.0')
     // When using the BoM, you don't need specify versions in Firebase library dependencies
     implementation 'com.google.firebase:firebase-perf'
 }
