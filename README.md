@@ -5,9 +5,9 @@
 ![Quality gate](https://sonarqube.solz.me/api/project_badges/quality_gate?project=Skelter-Flutter&token=sqb_85d4c55a7bc25fe595483b116c4cf8f58723cb10)
 <br/>
 
-![Flutter](https://img.shields.io/badge/Flutter-v3.41.9-blue?logo=flutter)
-![Dart](https://img.shields.io/badge/Dart-3.11.5-blue?logo=dart)
-![Version](https://img.shields.io/badge/Version-1.0.4-blue)
+![Flutter](https://img.shields.io/badge/Flutter-v3.50.2-blue?logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.14.2-blue?logo=dart)
+![Version](https://img.shields.io/badge/Version-1.0.6-blue)
 ![Apache](https://img.shields.io/badge/license-Apache-purple.svg)
 <br/>
 ![Quality Gate Status](https://sonarqube.solz.me/api/project_badges/measure?project=Skelter-Flutter&metric=alert_status&token=sqb_85d4c55a7bc25fe595483b116c4cf8f58723cb10)
@@ -32,8 +32,11 @@ boiler plate code for rapid application development.
 
 ## Technology Stack
 
-- **Flutter Version:** ^3.41.9
-- **Dart SDK:** ^3.11.5
+- **Flutter Version:** ^3.50.2
+- **Dart SDK:** ^3.14.2
+- **Android:** JDK 17+, Android SDK Platform 37 (`compileSdk = 37`), AGP 9, Gradle 9
+- **iOS:** iOS 15.6+; plugins are integrated via Swift Package Manager (CocoaPods is
+  still used for `PhoneNumberKit` and `SwiftTryCatch`)
 - **State Management:** BLoC
 - **Navigation:** Auto Route
 - **Backend Integration:** Firebase (Core, Analytics, Crashlytics, Auth)
@@ -61,9 +64,43 @@ Create a `.env` file in the project root directory with the following values:
 DEV_API_BASE_URL=https://dev.example.com/api
 STAGE_API_BASE_URL=https://stage.example.com/api
 PROD_API_BASE_URL=https://prod.example.com/api
+CERT_HASH_DEV=<64-char SHA-256 certificate fingerprint>
+CERT_HASH_STAGE=<64-char SHA-256 certificate fingerprint>
+CERT_HASH_PROD=<64-char SHA-256 certificate fingerprint>
 ```
 
-Replace the URLs with your actual API endpoints.
+Replace the URLs with your actual API endpoints. The `CERT_HASH_*` values are
+required for SSL pinning; the app throws at startup if the current flavor's hash
+is missing or not 64 characters.
+
+### Firebase Configuration
+
+These files are git-ignored and must be added locally (CI generates them from
+GitHub secrets):
+
+- `lib/firebase_options_dev.dart`, `lib/firebase_options_stage.dart`,
+  `lib/firebase_options_prod.dart`
+- `android/app/src/<flavor>/google-services.json`
+- `ios/config/<flavor>/GoogleService-Info.plist`
+
+Generate them with the FlutterFire CLI, always writing the Dart file into `lib/`:
+
+```
+flutterfire configure --project=<firebase-project-id> --out=lib/firebase_options_dev.dart
+```
+
+Or download a platform config directly:
+
+```
+firebase apps:sdkconfig ANDROID <app-id> -o android/app/src/dev/google-services.json
+```
+
+### Firebase App Check (debug builds)
+
+Firebase AI requests are protected by App Check. Debug builds use the debug
+provider: on first launch the native SDK logs a debug token. Add it in
+**Firebase Console → App Check → Apps → Manage debug tokens**, otherwise AI Chat
+requests are rejected.
 
 ### Building APK/IPA
 
@@ -234,7 +271,7 @@ Assets are organized as follows:
 The project uses code generation for type-safe asset access. When adding new assets:
 
 1. Add the asset to the appropriate directory
-2. Run `flutter pub run build_runner build` to update generated asset references
+2. Run `dart run build_runner build` to update generated asset references
 3. Access assets using the generated constants
 
 ## Unit/Widget Test
@@ -281,9 +318,14 @@ visual changes during development.
    ```
 
 3. **Managing Golden Files**:
-    - Golden files are stored in the `/golden/macos` and `/golden/linux`' directory
-    - Use `copy_golden_images.sh` script to copy golden images to the linux directory for CI/CD
-      environments
+    - Golden files are stored in each test's `goldens/macos` and `goldens/linux` directories
+    - CI compares the macOS goldens on the GitHub Actions `macos-26` runner. Text anti-aliasing
+      differs slightly between macOS versions, so goldens generated on a different macOS version
+      can fail on CI
+    - When CI reports golden failures, download the `failed-golden-images` artifact from the
+      workflow run and replace each golden with its `*_testImage.png` (after checking the image)
+    - `copy_golden_images.sh` creates a `goldens/linux` directory from the macOS goldens when one
+      does not exist yet
 
 For more details, refer to the **Technical Document on Golden Test Cases** and **alchemist**
 library.

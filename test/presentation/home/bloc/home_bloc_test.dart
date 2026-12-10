@@ -114,9 +114,8 @@ void main() {
       blocTest<HomeBloc, HomeState>(
         'should emit [ProductLoadingState, TopProductsLoadedState] on success',
         build: () {
-          when(
-            () => mockGetProducts(),
-          ).thenAnswer((_) async => const Right(tProducts));
+          when(() => mockGetProducts())
+              .thenAnswer((_) async => const Right(tProducts));
           return homeBloc;
         },
         act: (bloc) => bloc.add(const GetTopProductDataEvent()),
@@ -154,9 +153,8 @@ void main() {
       blocTest<HomeBloc, HomeState>(
         'should filter products based on search query',
         build: () {
-          when(
-            () => mockGetProducts(),
-          ).thenAnswer((_) async => const Right(tProducts));
+          when(() => mockGetProducts())
+              .thenAnswer((_) async => const Right(tProducts));
           return homeBloc;
         },
         seed: () => HomeState(

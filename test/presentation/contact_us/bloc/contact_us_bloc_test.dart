@@ -14,28 +14,21 @@ void main() {
   setUp(() {
     mockLocalizations = MockAppLocalizations();
 
-    when(
-      () => mockLocalizations.name_cannot_be_empty,
-    ).thenReturn('Name cannot be empty');
-    when(
-      () => mockLocalizations.email_cant_be_empty,
-    ).thenReturn('Email cannot be empty');
+    when(() => mockLocalizations.name_cannot_be_empty)
+        .thenReturn('Name cannot be empty');
+    when(() => mockLocalizations.email_cant_be_empty)
+        .thenReturn('Email cannot be empty');
     when(() => mockLocalizations.invalid_email).thenReturn('Invalid email');
-    when(
-      () => mockLocalizations.message_cannot_be_empty,
-    ).thenReturn('Message cannot be empty');
-    when(
-      () => mockLocalizations.messageTooLong(any()),
-    ).thenReturn('Message too long');
-    when(
-      () => mockLocalizations.file_cannot_be_empty,
-    ).thenReturn('File cannot be empty');
-    when(
-      () => mockLocalizations.pick_image_error,
-    ).thenReturn('Error picking image');
-    when(
-      () => mockLocalizations.pick_pdf_error,
-    ).thenReturn('Error picking PDF');
+    when(() => mockLocalizations.message_cannot_be_empty)
+        .thenReturn('Message cannot be empty');
+    when(() => mockLocalizations.messageTooLong(any()))
+        .thenReturn('Message too long');
+    when(() => mockLocalizations.file_cannot_be_empty)
+        .thenReturn('File cannot be empty');
+    when(() => mockLocalizations.pick_image_error)
+        .thenReturn('Error picking image');
+    when(() => mockLocalizations.pick_pdf_error)
+        .thenReturn('Error picking PDF');
 
     bloc = ContactUsBloc(localizations: mockLocalizations);
   });

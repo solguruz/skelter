@@ -65,12 +65,10 @@ void main() {
     mockPerformanceService = MockPerformanceMonitoringService();
     mockLocalizations = MockAppLocalizations();
 
-    when(
-      () => mockLocalizations.no_product_selected,
-    ).thenReturn('No product selected');
-    when(
-      () => mockLocalizations.storage_permission_required,
-    ).thenReturn('Storage permission required');
+    when(() => mockLocalizations.no_product_selected)
+        .thenReturn('No product selected');
+    when(() => mockLocalizations.storage_permission_required)
+        .thenReturn('Storage permission required');
 
     final sl = GetIt.instance;
     if (sl.isRegistered<PerformanceMonitoringService>()) {
@@ -104,9 +102,8 @@ void main() {
       blocTest<MyOrderBloc, MyOrderState>(
         'should emit [Loading, Loaded] on success',
         build: () {
-          when(
-            () => mockGetProducts(),
-          ).thenAnswer((_) async => const Right(tProducts));
+          when(() => mockGetProducts())
+              .thenAnswer((_) async => const Right(tProducts));
           return bloc;
         },
         act: (bloc) => bloc.add(const GetMyOrderProductsEvent()),
@@ -138,9 +135,8 @@ void main() {
       blocTest<MyOrderBloc, MyOrderState>(
         'should emit [Loading, Loaded] on success',
         build: () {
-          when(
-            () => mockGetProductDetail(any()),
-          ).thenAnswer((_) async => const Right(tProductDetail));
+          when(() => mockGetProductDetail(any()))
+              .thenAnswer((_) async => const Right(tProductDetail));
           return bloc;
         },
         act: (bloc) =>

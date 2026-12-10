@@ -38,9 +38,8 @@ void main() {
 
   group('submitFeedback', () {
     test('should return Right(null) when datasource succeeds', () async {
-      when(
-        () => mockDatasource.submitFeedback(any()),
-      ).thenAnswer((_) async => Future.value());
+      when(() => mockDatasource.submitFeedback(any()))
+          .thenAnswer((_) async => Future.value());
 
       final result = await repository.submitFeedback(
         userId: 'user-1',
@@ -90,9 +89,8 @@ void main() {
     test(
       'should return APIFailure when datasource throws generic exception',
       () async {
-        when(
-          () => mockDatasource.submitFeedback(any()),
-        ).thenThrow(Exception('Unknown error'));
+        when(() => mockDatasource.submitFeedback(any()))
+            .thenThrow(Exception('Unknown error'));
 
         final result = await repository.submitFeedback(
           userId: 'user-1',

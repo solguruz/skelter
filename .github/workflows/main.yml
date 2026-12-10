@@ -8,7 +8,9 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Pinned: goldens are rendered on this image; text anti-aliasing differs
+    # between macOS versions, so bump goldens together with this label.
+    runs-on: macos-26
 
     env:
       ANDROID: ${{ secrets.ANDROID_HOME }}
@@ -49,7 +51,7 @@ jobs:
       - name: 2.1 Set up Flutter SDK
         uses: subosito/flutter-action@v2.18.0
         with:
-          flutter-version: '3.41.9'
+          flutter-version: '3.50.2'
 
       # 2.2 Tool Sanity Check
       # Confirm Flutter and Dart are installed properly (fail early)

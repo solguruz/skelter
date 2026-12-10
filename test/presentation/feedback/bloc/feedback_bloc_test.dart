@@ -36,18 +36,14 @@ void main() {
     mockSubmitFeedback = MockSubmitFeedback();
     mockLocalizations = MockAppLocalizations();
 
-    when(
-      () => mockLocalizations.please_select_a_rating,
-    ).thenReturn('Please select a rating');
-    when(
-      () => mockLocalizations.feedback_category_required,
-    ).thenReturn('Category is required');
-    when(
-      () => mockLocalizations.please_share_your_thoughts,
-    ).thenReturn('Please share your thoughts');
-    when(
-      () => mockLocalizations.messageTooLong(any()),
-    ).thenReturn('Message is too long');
+    when(() => mockLocalizations.please_select_a_rating)
+        .thenReturn('Please select a rating');
+    when(() => mockLocalizations.feedback_category_required)
+        .thenReturn('Category is required');
+    when(() => mockLocalizations.please_share_your_thoughts)
+        .thenReturn('Please share your thoughts');
+    when(() => mockLocalizations.messageTooLong(any()))
+        .thenReturn('Message is too long');
 
     feedbackBloc = FeedbackBloc(
       submitFeedback: mockSubmitFeedback,
@@ -210,9 +206,8 @@ void main() {
       blocTest<FeedbackBloc, FeedbackState>(
         'should emit success state when submission succeeds',
         build: () {
-          when(
-            () => mockSubmitFeedback(any()),
-          ).thenAnswer((_) async => const Right(null));
+          when(() => mockSubmitFeedback(any()))
+              .thenAnswer((_) async => const Right(null));
           return feedbackBloc;
         },
         seed: () => const FeedbackState(
