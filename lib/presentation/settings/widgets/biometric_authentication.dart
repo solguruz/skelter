@@ -14,8 +14,8 @@ class BiometricAuthentication extends StatelessWidget {
     return ListTile(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(8),
-          bottomRight: Radius.circular(8),
+          bottomLeft: .circular(8),
+          bottomRight: .circular(8),
         ),
       ),
       leading: Icon(

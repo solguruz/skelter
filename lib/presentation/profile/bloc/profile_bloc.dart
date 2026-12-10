@@ -15,12 +15,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final PerformanceMonitoringService _performanceService = sl();
 
   ProfileBloc()
-    : super(
-        ProfileState.initial(
-          name: 'Jessica Fernandes',
-          email: 'jessica@gmail.com',
-        ),
-      ) {
+    : super(.initial(name: 'Jessica Fernandes', email: 'jessica@gmail.com')) {
     _setupEventListener();
   }
 

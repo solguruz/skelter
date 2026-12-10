@@ -52,8 +52,7 @@ void main() {
       blocTest<ShippingAddressBloc, ShippingAddressState>(
         'should update selectedAddressIndex back to 0',
         build: () => ShippingAddressBloc(),
-        seed: () =>
-            ShippingAddressState.initial().copyWith(selectedAddressIndex: 2),
+        seed: () => .initial().copyWith(selectedAddressIndex: 2),
         act: (bloc) =>
             bloc.add(const SelectedAddressIndexUpdateEvent(index: 0)),
         expect: () => [

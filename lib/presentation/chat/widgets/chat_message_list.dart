@@ -24,10 +24,10 @@ class ChatMessageList extends StatelessWidget {
           previous.messages != current.messages,
       builder: (context, state) {
         switch (state.status) {
-          case ChatConversationStatus.initial:
-          case ChatConversationStatus.loading:
+          case .initial:
+          case .loading:
             return const Center(child: CircularProgressIndicator());
-          case ChatConversationStatus.failure:
+          case .failure:
             return Center(
               child: Text(
                 state.errorMessage ?? context.localization.failed_to_load_chats,
@@ -37,7 +37,7 @@ class ChatMessageList extends StatelessWidget {
                 textAlign: .center,
               ),
             );
-          case ChatConversationStatus.loaded:
+          case .loaded:
             if (state.messages.isEmpty) {
               return Center(
                 child: Text(

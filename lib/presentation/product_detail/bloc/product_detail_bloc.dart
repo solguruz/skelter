@@ -13,7 +13,7 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
   ProductDetailBloc({
     required this._getProductDetail,
     required this._generateAIProductDescription,
-  }) : super(const ProductDetailState.initial()) {
+  }) : super(const .initial()) {
     _setupEventListeners();
   }
 

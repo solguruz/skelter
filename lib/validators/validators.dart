@@ -16,7 +16,7 @@ bool isValidUrl({required String url}) {
     if (!url.startsWith(RegExp(r'http'))) {
       url = 'http://$url';
     }
-    final Uri? uri = Uri.tryParse(url);
+    final Uri? uri = .tryParse(url);
     if (uri != null && uri.host.isNotEmpty) {
       return true;
     }

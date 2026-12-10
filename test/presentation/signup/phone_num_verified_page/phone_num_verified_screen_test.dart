@@ -41,7 +41,7 @@ void main() {
       tester,
     ) async {
       final loginBloc = MockLoginBloc();
-      when(() => loginBloc.state).thenReturn(LoginState.test());
+      when(() => loginBloc.state).thenReturn(.test());
 
       await tester.runWidgetTest(
         child: PhoneNumberVerifiedScreen(loginBloc: loginBloc),
@@ -60,8 +60,8 @@ void main() {
       builder: () {
         final loginBloc = MockLoginBloc();
         when(() => loginBloc.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               phoneNumber: '9876543210',
               countryCode: '+91',
             ),

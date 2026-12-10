@@ -89,7 +89,7 @@ void main() {
       blocTest<ProfileBloc, ProfileState>(
         'should update isProUser to false',
         build: () => bloc,
-        seed: () => ProfileState.initial(
+        seed: () => .initial(
           name: 'Test',
           email: 'test@test.com',
         ).copyWith(isProUser: true),

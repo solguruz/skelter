@@ -133,7 +133,7 @@ void main() {
     await $.pump(const Duration(milliseconds: 600));
 
     await $(keys.signupPage.signupPasswordNextButton)
-        .tap(settlePolicy: SettlePolicy.noSettle);
+        .tap(settlePolicy: .noSettle);
 
     // Wait for error to be processed and displayed
     await $(find.text('Email already in use, please login to continue.'))

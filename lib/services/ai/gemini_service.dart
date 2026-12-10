@@ -11,7 +11,7 @@ class GeminiChatSession {
   final ChatSession _session;
 
   Stream<String> sendMessage(String message) async* {
-    final responses = _session.sendMessageStream(Content.text(message));
+    final responses = _session.sendMessageStream(.text(message));
     await for (final response in responses) {
       final text = response.text;
       if (text != null && text.isNotEmpty) yield text;
@@ -79,7 +79,7 @@ class GeminiService {
     try {
       debugPrint('[Gemini] Sending request to Firebase AI Gemini API...');
       final response = await _model!
-          .generateContent([Content.text(prompt)])
+          .generateContent([.text(prompt)])
           .timeout(timeout ?? GeminiConstants.apiTimeout);
 
       debugPrint('[Gemini] Response received');
@@ -115,7 +115,7 @@ class GeminiService {
 
     try {
       final content = <Content>[
-        Content.multi([TextPart(prompt)]),
+        .multi([TextPart(prompt)]),
       ];
 
       final response = await _visionModel!
@@ -141,7 +141,7 @@ class GeminiService {
     }
 
     try {
-      final response = _model!.generateContentStream([Content.text(prompt)]);
+      final response = _model!.generateContentStream([.text(prompt)]);
 
       await for (final chunk in response) {
         final text = chunk.text;
@@ -157,7 +157,7 @@ class GeminiService {
   GeminiChatSession createChatSession(String systemInstruction) {
     final model = FirebaseAI.googleAI().generativeModel(
       model: GeminiConstants.geminiProModel,
-      systemInstruction: Content.system(systemInstruction),
+      systemInstruction: .system(systemInstruction),
       generationConfig: GenerationConfig(
         temperature: GeminiConstants.temperature,
         maxOutputTokens: GeminiConstants.maxOutputTokens,
@@ -165,7 +165,7 @@ class GeminiService {
         topK: GeminiConstants.topK,
       ),
     );
-    return GeminiChatSession._(model.startChat());
+    return ._(model.startChat());
   }
 
   void dispose() {

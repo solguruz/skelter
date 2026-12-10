@@ -78,25 +78,25 @@ class _AiChatInputFieldState extends State<AiChatInputField> {
                     vertical: 10,
                   ),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: .circular(8),
                     borderSide: BorderSide(
                       color: context.currentTheme.strokeNeutralLight200,
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: .circular(8),
                     borderSide: BorderSide(
                       color: context.currentTheme.strokeNeutralLight200,
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: .circular(8),
                     borderSide: BorderSide(
                       color: context.currentTheme.strokeNeutralLight200,
                     ),
                   ),
                   disabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: .circular(8),
                     borderSide: BorderSide(
                       color: context.currentTheme.strokeNeutralLight200,
                     ),
@@ -157,7 +157,7 @@ class _SendButton extends StatelessWidget {
         Assets.icons.send,
         width: 24,
         height: 24,
-        colorFilter: ColorFilter.mode(
+        colorFilter: .mode(
           canSend
               ? context.currentTheme.bgBrandDefault
               : context.currentTheme.bgBrandDisabled,

@@ -18,8 +18,8 @@ class FirebaseAuthService {
   final GoogleSignIn _googleSignIn;
 
   FirebaseAuthService({FirebaseAuth? firebaseAuth, GoogleSignIn? googleSignIn})
-    : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance,
-      _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
+    : _firebaseAuth = firebaseAuth ?? .instance,
+      _googleSignIn = googleSignIn ?? .instance;
 
   int? _phoneResendToken;
 
@@ -168,10 +168,7 @@ class FirebaseAuthService {
       final String rawNonce = generateNonce();
       final AuthorizationCredentialAppleID appleCred =
           await SignInWithApple.getAppleIDCredential(
-            scopes: <AppleIDAuthorizationScopes>[
-              AppleIDAuthorizationScopes.email,
-              AppleIDAuthorizationScopes.fullName,
-            ],
+            scopes: <AppleIDAuthorizationScopes>[.email, .fullName],
             nonce: _sha256OfString(rawNonce),
           );
 
@@ -362,10 +359,7 @@ class FirebaseAuthService {
   Future<void> _reAuthWithApple(User user) async {
     final rawNonce = generateNonce();
     final appleCred = await SignInWithApple.getAppleIDCredential(
-      scopes: [
-        AppleIDAuthorizationScopes.email,
-        AppleIDAuthorizationScopes.fullName,
-      ],
+      scopes: [.email, .fullName],
       nonce: _sha256OfString(rawNonce),
     );
 

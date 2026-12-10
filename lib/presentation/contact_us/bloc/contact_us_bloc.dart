@@ -14,8 +14,7 @@ import 'package:skelter/utils/image_picker_util.dart';
 class ContactUsBloc extends Bloc<ContactUsEvent, ContactUsState> {
   final AppLocalizations localizations;
 
-  ContactUsBloc({required this.localizations})
-    : super(ContactUsState.initial()) {
+  ContactUsBloc({required this.localizations}) : super(.initial()) {
     on<NameChangedEvent>(_onNameChangedEvent);
     on<EmailChangedEvent>(_onEmailChangedEvent);
     on<DescriptionChangedEvent>(_onDescriptionChangedEvent);

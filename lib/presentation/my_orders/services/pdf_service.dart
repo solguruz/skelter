@@ -24,19 +24,19 @@ class PdfService {
 
     pdf.addPage(
       pw.Page(
-        pageFormat: PdfPageFormat.a4,
+        pageFormat: .a4,
         margin: const pw.EdgeInsets.all(16),
         build: (context) {
           return pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               pw.Text(
                 localization.invoice,
-                textAlign: pw.TextAlign.center,
+                textAlign: .center,
                 style: pw.TextStyle(
                   fontSize: 24,
                   font: interBold,
-                  fontWeight: pw.FontWeight.bold,
+                  fontWeight: .bold,
                 ),
               ),
               pw.SizedBox(height: 24),
@@ -79,25 +79,25 @@ class PdfService {
       decoration: pw.BoxDecoration(
         color: PdfColors.white,
         borderRadius: pw.BorderRadius.circular(12),
-        border: pw.Border.all(color: const PdfColor.fromInt(0xFFE1E4EA)),
+        border: pw.Border.all(color: const .fromInt(0xFFE1E4EA)),
       ),
       child: pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           pw.Text(
             localization.invoice_details,
             style: pw.TextStyle(
               fontSize: 18,
               font: interSemiBold,
-              fontWeight: pw.FontWeight.bold,
+              fontWeight: .bold,
             ),
           ),
           pw.SizedBox(height: 16),
           pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   pw.Text(
                     localization.invoice_number,
@@ -113,13 +113,13 @@ class PdfService {
                     style: pw.TextStyle(
                       fontSize: 18,
                       font: interMedium,
-                      fontWeight: pw.FontWeight.bold,
+                      fontWeight: .bold,
                     ),
                   ),
                 ],
               ),
               pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.end,
+                crossAxisAlignment: .end,
                 children: [
                   pw.Text(
                     localization.invoice_date,
@@ -135,7 +135,7 @@ class PdfService {
                     style: pw.TextStyle(
                       fontSize: 18,
                       font: interMedium,
-                      fontWeight: pw.FontWeight.bold,
+                      fontWeight: .bold,
                     ),
                   ),
                 ],
@@ -150,15 +150,15 @@ class PdfService {
             style: pw.TextStyle(
               fontSize: 18,
               font: interSemiBold,
-              fontWeight: pw.FontWeight.bold,
+              fontWeight: .bold,
             ),
           ),
           pw.SizedBox(height: 16),
           pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   pw.Text(
                     localization.name,
@@ -174,13 +174,13 @@ class PdfService {
                     style: pw.TextStyle(
                       fontSize: 18,
                       font: interRegular,
-                      fontWeight: pw.FontWeight.bold,
+                      fontWeight: .bold,
                     ),
                   ),
                 ],
               ),
               pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.end,
+                crossAxisAlignment: .end,
                 children: [
                   pw.Text(
                     localization.payment_method,
@@ -196,7 +196,7 @@ class PdfService {
                     style: pw.TextStyle(
                       fontSize: 18,
                       font: interRegular,
-                      fontWeight: pw.FontWeight.bold,
+                      fontWeight: .bold,
                     ),
                   ),
                 ],
@@ -218,7 +218,7 @@ class PdfService {
             style: pw.TextStyle(
               fontSize: 18,
               font: interRegular,
-              fontWeight: pw.FontWeight.bold,
+              fontWeight: .bold,
             ),
           ),
         ],
@@ -235,15 +235,15 @@ class PdfService {
       decoration: pw.BoxDecoration(
         color: PdfColors.white,
         borderRadius: pw.BorderRadius.circular(12),
-        border: pw.Border.all(color: const PdfColor.fromInt(0xFFE1E4EA)),
+        border: pw.Border.all(color: const .fromInt(0xFFE1E4EA)),
       ),
       child: pw.ClipRRect(
         horizontalRadius: 12,
         verticalRadius: 12,
         child: pw.Table(
-          border: pw.TableBorder.symmetric(
-            inside: const pw.BorderSide(color: PdfColor.fromInt(0xFFE1E4EA)),
-            outside: const pw.BorderSide(color: PdfColor.fromInt(0xFFE1E4EA)),
+          border: .symmetric(
+            inside: const pw.BorderSide(color: .fromInt(0xFFE1E4EA)),
+            outside: const pw.BorderSide(color: .fromInt(0xFFE1E4EA)),
           ),
           columnWidths: {
             0: const pw.FlexColumnWidth(3),
@@ -253,56 +253,30 @@ class PdfService {
           },
           children: [
             pw.TableRow(
-              decoration: const pw.BoxDecoration(
-                color: PdfColor.fromInt(0xFFF5F7FA),
-              ),
+              decoration: const pw.BoxDecoration(color: .fromInt(0xFFF5F7FA)),
               children: [
-                _buildTableHeaderCell(
-                  localization.product,
-                  pw.TextAlign.left,
-                  interMedium,
-                ),
+                _buildTableHeaderCell(localization.product, .left, interMedium),
                 _buildTableHeaderCell(
                   localization.quantity,
-                  pw.TextAlign.center,
+                  .center,
                   interMedium,
                 ),
-                _buildTableHeaderCell(
-                  localization.price,
-                  pw.TextAlign.center,
-                  interMedium,
-                ),
-                _buildTableHeaderCell(
-                  localization.total,
-                  pw.TextAlign.right,
-                  interMedium,
-                ),
+                _buildTableHeaderCell(localization.price, .center, interMedium),
+                _buildTableHeaderCell(localization.total, .right, interMedium),
               ],
             ),
             ...invoice.items.map((item) {
               final itemTotal = item.product.price * item.quantities;
               return pw.TableRow(
                 children: [
-                  _buildTableCell(
-                    item.product.title,
-                    pw.TextAlign.left,
-                    interMedium,
-                  ),
-                  _buildTableCell(
-                    '${item.quantities}',
-                    pw.TextAlign.center,
-                    interMedium,
-                  ),
+                  _buildTableCell(item.product.title, .left, interMedium),
+                  _buildTableCell('${item.quantities}', .center, interMedium),
                   _buildTableCell(
                     '\$${item.product.price}',
-                    pw.TextAlign.center,
+                    .center,
                     interMedium,
                   ),
-                  _buildTableCell(
-                    '\$$itemTotal',
-                    pw.TextAlign.right,
-                    interMedium,
-                  ),
+                  _buildTableCell('\$$itemTotal', .right, interMedium),
                 ],
               );
             }),
@@ -340,7 +314,7 @@ class PdfService {
         style: pw.TextStyle(
           fontSize: 14,
           font: regularFont,
-          fontWeight: pw.FontWeight.normal,
+          fontWeight: .normal,
         ),
       ),
     );
@@ -357,7 +331,7 @@ class PdfService {
       decoration: pw.BoxDecoration(
         color: PdfColors.white,
         borderRadius: pw.BorderRadius.circular(12),
-        border: pw.Border.all(color: const PdfColor.fromInt(0xFFE1E4EA)),
+        border: pw.Border.all(color: const .fromInt(0xFFE1E4EA)),
       ),
       child: pw.Column(
         children: [
@@ -386,14 +360,14 @@ class PdfService {
           pw.Divider(height: 1, color: PdfColors.grey300),
           pw.SizedBox(height: 16),
           pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               pw.Text(
                 localization.total_amount,
                 style: pw.TextStyle(
                   fontSize: 18,
                   font: interSemiBold,
-                  fontWeight: pw.FontWeight.bold,
+                  fontWeight: .bold,
                 ),
               ),
               pw.Text(
@@ -401,7 +375,7 @@ class PdfService {
                 style: pw.TextStyle(
                   fontSize: 18,
                   font: interSemiBold,
-                  fontWeight: pw.FontWeight.bold,
+                  fontWeight: .bold,
                 ),
               ),
             ],
@@ -419,7 +393,7 @@ class PdfService {
     bool isDiscount = false,
   }) {
     return pw.Row(
-      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: .spaceBetween,
       children: [
         pw.Text(
           label,
@@ -436,7 +410,7 @@ class PdfService {
           style: pw.TextStyle(
             fontSize: 16,
             font: boldFont,
-            fontWeight: pw.FontWeight.normal,
+            fontWeight: .normal,
             color: isDiscount ? PdfColors.green600 : PdfColors.black,
           ),
         ),

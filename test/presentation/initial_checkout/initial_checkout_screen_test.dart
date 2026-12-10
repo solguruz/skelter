@@ -20,7 +20,6 @@ import 'package:skelter/presentation/checkout/widget/order_summary.dart';
 import 'package:skelter/presentation/checkout/widget/payment_method_header.dart';
 import 'package:skelter/presentation/checkout/widget/select_payment_method_from_list.dart';
 import 'package:skelter/presentation/checkout/widget/shipping_address.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -47,7 +46,7 @@ void main() {
       builder: () {
         final checkoutBlocCartScreen = MockCheckoutBloc();
         when(() => checkoutBlocCartScreen.state).thenReturn(
-          CheckoutState.test(
+          .test(
             stepperIndex: 0,
             totalPrice: 899.97,
             discount: 25.9,
@@ -71,7 +70,7 @@ void main() {
               name: 'Cart screen Dark Theme',
               child: const CheckoutScreenBody(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(value: checkoutBlocCartScreen),
               ],
@@ -87,8 +86,7 @@ void main() {
       fileName: 'empty_cart_view',
       builder: () {
         final checkoutBlocEmptyCart = MockCheckoutBloc();
-        when(() => checkoutBlocEmptyCart.state)
-            .thenReturn(CheckoutState.test());
+        when(() => checkoutBlocEmptyCart.state).thenReturn(.test());
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -105,7 +103,7 @@ void main() {
               name: 'Empty Cart View Dark Theme',
               child: const EmptyCartView(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(value: checkoutBlocEmptyCart),
               ],
@@ -123,7 +121,7 @@ void main() {
       builder: () {
         final checkoutBlocCartDetailsAppBar = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsAppBar.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 0));
+            .thenReturn(.test(stepperIndex: 0));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -142,7 +140,7 @@ void main() {
               name: 'Cart Details Appbar Dark Theme',
               child: const CheckoutAppBar(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocCartDetailsAppBar,
@@ -162,7 +160,7 @@ void main() {
       builder: () {
         final checkoutBlocCartDetailsStepper = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsStepper.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 0));
+            .thenReturn(.test(stepperIndex: 0));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -181,7 +179,7 @@ void main() {
               name: 'Cart Details Custom Stepper Dark Theme',
               child: const CustomStepper(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocCartDetailsStepper,
@@ -202,52 +200,48 @@ void main() {
       builder: () {
         final checkoutBlocCartDetailsShortTitle = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsShortTitle.state)
-            .thenReturn(CheckoutState.test(cartData: shortTitleTestCase));
+            .thenReturn(.test(cartData: shortTitleTestCase));
 
         final checkoutBlocCartDetailsLongTitle = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsLongTitle.state)
-            .thenReturn(CheckoutState.test(cartData: longTitleTestCase));
+            .thenReturn(.test(cartData: longTitleTestCase));
 
         final checkoutBlocCartDetailsNoRating = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsNoRating.state)
-            .thenReturn(CheckoutState.test(cartData: noRatingTestCase));
+            .thenReturn(.test(cartData: noRatingTestCase));
 
         final checkoutBlocCartDetailsThreeStarRating = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsThreeStarRating.state)
-            .thenReturn(CheckoutState.test(cartData: threeStarRatingTestCase));
+            .thenReturn(.test(cartData: threeStarRatingTestCase));
 
         final checkoutBlocCartDetailsPriceNoDecimals = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsPriceNoDecimals.state)
-            .thenReturn(CheckoutState.test(cartData: priceNoDecimalsTestCase));
+            .thenReturn(.test(cartData: priceNoDecimalsTestCase));
 
         final checkoutBlocCartDetailsPriceWithDecimals = MockCheckoutBloc();
-        when(
-          () => checkoutBlocCartDetailsPriceWithDecimals.state,
-        ).thenReturn(CheckoutState.test(cartData: priceWithDecimalsTestCase));
+        when(() => checkoutBlocCartDetailsPriceWithDecimals.state)
+            .thenReturn(.test(cartData: priceWithDecimalsTestCase));
 
         final checkoutBlocCartDetailsQuantityOne = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsQuantityOne.state)
-            .thenReturn(CheckoutState.test(cartData: quantityOneTestCase));
+            .thenReturn(.test(cartData: quantityOneTestCase));
 
         final checkoutBlocCartDetailsQuantityHundred = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsQuantityHundred.state)
-            .thenReturn(CheckoutState.test(cartData: quantityHundredTestCase));
+            .thenReturn(.test(cartData: quantityHundredTestCase));
 
         final checkoutBlocCartDetailsValidDeliveryDate = MockCheckoutBloc();
-        when(
-          () => checkoutBlocCartDetailsValidDeliveryDate.state,
-        ).thenReturn(CheckoutState.test(cartData: validDeliveryDateTestCase));
+        when(() => checkoutBlocCartDetailsValidDeliveryDate.state)
+            .thenReturn(.test(cartData: validDeliveryDateTestCase));
 
         final checkoutBlocCartDetailsNoDeliveryDate = MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsNoDeliveryDate.state)
-            .thenReturn(CheckoutState.test(cartData: noDeliveryDateTestCase));
+            .thenReturn(.test(cartData: noDeliveryDateTestCase));
 
         final checkoutBlocCartDetailsProductCategoryWithLongText =
             MockCheckoutBloc();
         when(() => checkoutBlocCartDetailsProductCategoryWithLongText.state)
-            .thenReturn(
-              CheckoutState.test(cartData: productCategoryWithLongTextTestCase),
-            );
+            .thenReturn(.test(cartData: productCategoryWithLongTextTestCase));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -263,8 +257,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -288,8 +282,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -313,8 +307,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -338,8 +332,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -363,8 +357,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -388,8 +382,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -413,8 +407,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -438,8 +432,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -463,8 +457,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -488,8 +482,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -513,8 +507,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         context.localization.cart_items,
@@ -540,7 +534,7 @@ void main() {
       builder: () {
         final checkoutBlocOrderSummaryStandardValues = MockCheckoutBloc();
         when(() => checkoutBlocOrderSummaryStandardValues.state).thenReturn(
-          CheckoutState.test(
+          .test(
             totalPrice: 199.98,
             discount: 20.00,
             deliveryCharges: 5.00,
@@ -550,7 +544,7 @@ void main() {
 
         final checkoutBlocOrderSummaryZeroDelivery = MockCheckoutBloc();
         when(() => checkoutBlocOrderSummaryZeroDelivery.state).thenReturn(
-          CheckoutState.test(
+          .test(
             totalPrice: 99.99,
             discount: 10.00,
             deliveryCharges: 0.0,
@@ -560,7 +554,7 @@ void main() {
 
         final checkoutBlocOrderSummaryZeroValues = MockCheckoutBloc();
         when(() => checkoutBlocOrderSummaryZeroValues.state).thenReturn(
-          CheckoutState.test(
+          .test(
             totalPrice: 0.0,
             discount: 0.0,
             deliveryCharges: 0.0,
@@ -570,7 +564,7 @@ void main() {
 
         final checkoutBlocOrderSummaryLargeAmount = MockCheckoutBloc();
         when(() => checkoutBlocOrderSummaryLargeAmount.state).thenReturn(
-          CheckoutState.test(
+          .test(
             totalPrice: 1540.75,
             discount: 340.25,
             deliveryCharges: 0.0,
@@ -580,7 +574,7 @@ void main() {
 
         final checkoutBlocOrderSummaryOneItem = MockCheckoutBloc();
         when(() => checkoutBlocOrderSummaryOneItem.state).thenReturn(
-          CheckoutState.test(
+          .test(
             totalPrice: 1540.75,
             discount: 340.25,
             deliveryCharges: 0.0,
@@ -658,7 +652,7 @@ void main() {
       builder: () {
         final checkoutBlocShippingDetailScreen = MockCheckoutBloc();
         when(() => checkoutBlocShippingDetailScreen.state).thenReturn(
-          CheckoutState.test(
+          .test(
             stepperIndex: 1,
             totalPrice: 899.97,
             discount: 25.9,
@@ -686,7 +680,7 @@ void main() {
               name: 'Shipping detail screen Dark Theme',
               child: const CheckoutScreenBody(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocShippingDetailScreen,
@@ -705,7 +699,7 @@ void main() {
       builder: () {
         final checkoutBlocShippingDetailAppBar = MockCheckoutBloc();
         when(() => checkoutBlocShippingDetailAppBar.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 1));
+            .thenReturn(.test(stepperIndex: 1));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -724,7 +718,7 @@ void main() {
               name: 'Shipping Details Appbar Dark Theme',
               child: const CheckoutAppBar(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocShippingDetailAppBar,
@@ -744,7 +738,7 @@ void main() {
       builder: () {
         final checkoutBlocShippingDetailStepper = MockCheckoutBloc();
         when(() => checkoutBlocShippingDetailStepper.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 1));
+            .thenReturn(.test(stepperIndex: 1));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -763,7 +757,7 @@ void main() {
               name: 'Shipping details Custom Stepper Dark Theme',
               child: const CustomStepper(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocShippingDetailStepper,
@@ -785,14 +779,12 @@ void main() {
         // Short user name with short address
         final checkoutBlocWithShortUserNameAndShortAddress = MockCheckoutBloc();
         when(() => checkoutBlocWithShortUserNameAndShortAddress.state)
-            .thenReturn(
-              CheckoutState.test(userName: 'john doe', address: '123 Main St'),
-            );
+            .thenReturn(.test(userName: 'john doe', address: '123 Main St'));
 
         // Long user name with long address
         final checkoutBlocWithLongUserNameAndLongAddress = MockCheckoutBloc();
         when(() => checkoutBlocWithLongUserNameAndLongAddress.state).thenReturn(
-          CheckoutState.test(
+          .test(
             userName:
                 'Johnathan Alexander Doe the Third of the Royal House of '
                 'Windermere and Heir to the Northern Highlands',
@@ -806,7 +798,7 @@ void main() {
         final checkoutBlocWithShortUserNameAndLongAddress = MockCheckoutBloc();
         when(() => checkoutBlocWithShortUserNameAndLongAddress.state)
             .thenReturn(
-              CheckoutState.test(
+              .test(
                 userName: 'Johnathan Alexander Doe',
                 address:
                     '1234 Elm Street, Apartment 56B, Springfield Heights, '
@@ -818,7 +810,7 @@ void main() {
         final checkoutBlocWithLongUserNameAndShortAddress = MockCheckoutBloc();
         when(() => checkoutBlocWithLongUserNameAndShortAddress.state)
             .thenReturn(
-              CheckoutState.test(
+              .test(
                 userName:
                     'Johnathan Alexander Doe the Third of '
                     'the Royal House of Windermere',
@@ -840,7 +832,7 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         context.localization.shipping_address,
@@ -864,7 +856,7 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         context.localization.shipping_address,
@@ -888,7 +880,7 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         context.localization.shipping_address,
@@ -912,7 +904,7 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         context.localization.shipping_address,
@@ -941,7 +933,7 @@ void main() {
       builder: () {
         final checkoutBlocShippingDetailScreen = MockCheckoutBloc();
         when(() => checkoutBlocShippingDetailScreen.state).thenReturn(
-          CheckoutState.test(
+          .test(
             stepperIndex: 2,
             totalPrice: 899.97,
             discount: 25.9,
@@ -967,7 +959,7 @@ void main() {
               name: 'Payment screen Dark Theme',
               child: const CheckoutScreenBody(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocShippingDetailScreen,
@@ -986,7 +978,7 @@ void main() {
       builder: () {
         final checkoutBlocPaymentAppBar = MockCheckoutBloc();
         when(() => checkoutBlocPaymentAppBar.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 2));
+            .thenReturn(.test(stepperIndex: 2));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -1005,7 +997,7 @@ void main() {
               name: 'Payment appbar Dark Theme',
               child: const CheckoutAppBar(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocPaymentAppBar,
@@ -1025,7 +1017,7 @@ void main() {
       builder: () {
         final checkoutBlocPaymentStepper = MockCheckoutBloc();
         when(() => checkoutBlocPaymentStepper.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 2));
+            .thenReturn(.test(stepperIndex: 2));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -1044,7 +1036,7 @@ void main() {
               name: 'payment stepper Dark Theme',
               child: const CustomStepper(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocPaymentStepper,
@@ -1064,14 +1056,12 @@ void main() {
       pumpBeforeTest: precacheImages,
       builder: () {
         final checkoutBlocPaymentMethodOnline = MockCheckoutBloc();
-        when(() => checkoutBlocPaymentMethodOnline.state).thenReturn(
-          CheckoutState.test(stepperIndex: 2, isPaymentMethodOnline: true),
-        );
+        when(() => checkoutBlocPaymentMethodOnline.state)
+            .thenReturn(.test(stepperIndex: 2, isPaymentMethodOnline: true));
 
         final checkoutBlocPaymentCOD = MockCheckoutBloc();
-        when(() => checkoutBlocPaymentCOD.state).thenReturn(
-          CheckoutState.test(stepperIndex: 2, isPaymentMethodOnline: false),
-        );
+        when(() => checkoutBlocPaymentCOD.state)
+            .thenReturn(.test(stepperIndex: 2, isPaymentMethodOnline: false));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -1087,8 +1077,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       PaymentMethodHeader(),
                       SelectPaymentMethodFromList(),
@@ -1099,7 +1089,7 @@ void main() {
             ),
             createTestScenario(
               name: 'payment method online Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               addScaffold: true,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
@@ -1109,8 +1099,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       PaymentMethodHeader(),
                       SelectPaymentMethodFromList(),
@@ -1128,8 +1118,8 @@ void main() {
               child: Builder(
                 builder: (context) {
                   return const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       PaymentMethodHeader(),
                       SelectPaymentMethodFromList(),
@@ -1141,15 +1131,15 @@ void main() {
             createTestScenario(
               name: 'payment method cash on delivery Dark Theme',
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(value: checkoutBlocPaymentCOD),
               ],
               child: Builder(
                 builder: (context) {
                   return const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       PaymentMethodHeader(),
                       SelectPaymentMethodFromList(),
@@ -1172,7 +1162,7 @@ void main() {
       builder: () {
         final checkoutBlocPaymentOneCoupon = MockCheckoutBloc();
         when(() => checkoutBlocPaymentOneCoupon.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 2));
+            .thenReturn(.test(stepperIndex: 2));
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
           children: [
@@ -1189,7 +1179,7 @@ void main() {
             createTestScenario(
               name: 'one coupon available Dark Theme',
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocPaymentOneCoupon,
@@ -1213,7 +1203,7 @@ void main() {
       builder: () {
         final checkoutBlocShippingDetailScreen = MockCheckoutBloc();
         when(() => checkoutBlocShippingDetailScreen.state).thenReturn(
-          CheckoutState.test(
+          .test(
             stepperIndex: 3,
             totalPrice: 899.97,
             discount: 25.9,
@@ -1241,7 +1231,7 @@ void main() {
               name: 'Order review screen Dark Theme',
               child: const CheckoutScreenBody(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocShippingDetailScreen,
@@ -1260,7 +1250,7 @@ void main() {
       builder: () {
         final checkoutBlocOrderReviewAppBar = MockCheckoutBloc();
         when(() => checkoutBlocOrderReviewAppBar.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 3));
+            .thenReturn(.test(stepperIndex: 3));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -1279,7 +1269,7 @@ void main() {
               name: 'Order review appbar Dark Theme',
               child: const CheckoutAppBar(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocOrderReviewAppBar,
@@ -1299,7 +1289,7 @@ void main() {
       builder: () {
         final checkoutBlocOrderReviewStepper = MockCheckoutBloc();
         when(() => checkoutBlocOrderReviewStepper.state)
-            .thenReturn(CheckoutState.test(stepperIndex: 3));
+            .thenReturn(.test(stepperIndex: 3));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -1318,7 +1308,7 @@ void main() {
               name: 'Order review stepper Dark Theme',
               child: const CustomStepper(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<CheckoutBloc>.value(
                   value: checkoutBlocOrderReviewStepper,

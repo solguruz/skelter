@@ -67,7 +67,7 @@ class InvoiceModel {
 
     return InvoiceModel(
       invoiceNumber: invoiceNumber,
-      invoiceDate: DateTime.now(),
+      invoiceDate: .now(),
       customerName: customerName,
       shippingAddress: shippingAddress,
       paymentMethod: localization.online_payment_method,

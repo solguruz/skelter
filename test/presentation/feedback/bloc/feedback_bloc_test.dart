@@ -26,7 +26,7 @@ void main() {
         email: 'test@test.com',
         phoneNumber: '+1234567890',
         rating: 4.0,
-        category: FeedbackCategory.suggestion,
+        category: .suggestion,
         message: 'Test',
       ),
     );
@@ -111,9 +111,8 @@ void main() {
       blocTest<FeedbackBloc, FeedbackState>(
         'should update category',
         build: () => feedbackBloc,
-        act: (bloc) => bloc.add(
-          const FeedbackCategoryChangedEvent(category: FeedbackCategory.bug),
-        ),
+        act: (bloc) =>
+            bloc.add(const FeedbackCategoryChangedEvent(category: .bug)),
         expect: () => [
           isA<FeedbackState>().having(
             (s) => s.category,
@@ -132,11 +131,8 @@ void main() {
           isLoading: false,
           categoryError: 'Category required',
         ),
-        act: (bloc) => bloc.add(
-          const FeedbackCategoryChangedEvent(
-            category: FeedbackCategory.suggestion,
-          ),
-        ),
+        act: (bloc) =>
+            bloc.add(const FeedbackCategoryChangedEvent(category: .suggestion)),
         expect: () => [
           isA<FeedbackState>().having(
             (s) => s.categoryError,
@@ -214,7 +210,7 @@ void main() {
           rating: 4.5,
           message: 'Great app!',
           isLoading: false,
-          category: FeedbackCategory.compliment,
+          category: .compliment,
         ),
         act: (bloc) => bloc.add(
           const FeedbackSubmittedEvent(
@@ -244,7 +240,7 @@ void main() {
           rating: 4.5,
           message: 'Great app!',
           isLoading: false,
-          category: FeedbackCategory.compliment,
+          category: .compliment,
         ),
         act: (bloc) => bloc.add(
           const FeedbackSubmittedEvent(

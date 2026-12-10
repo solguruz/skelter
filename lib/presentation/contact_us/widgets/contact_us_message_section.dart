@@ -96,10 +96,10 @@ class _ContactUsMessageSectionState extends State<ContactUsMessageSection> {
               errorBorder: buildOutlineInputBorder(isErrorBorder: true),
             ),
             maxLines: 4,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
+            autovalidateMode: .onUserInteraction,
             validator: (value) =>
                 maxLengthValidator(value, kMessageMaxLength, context),
-            keyboardType: TextInputType.multiline,
+            keyboardType: .multiline,
           ),
         ),
       ],
@@ -111,7 +111,7 @@ class _ContactUsMessageSectionState extends State<ContactUsMessageSection> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

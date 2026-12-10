@@ -14,7 +14,7 @@ extension AppButtonDecorationExtension on AppButtonStyle {
     final radius = BorderRadius.circular(borderRadiusOverride ?? 12.0);
 
     switch (this) {
-      case AppButtonStyle.primary:
+      case .primary:
         final backgroundColor =
             bgColorOverride ??
             AppButtonColor.resolvePrimaryBg(context, buttonState);
@@ -24,7 +24,7 @@ extension AppButtonDecorationExtension on AppButtonStyle {
           borderRadius: radius,
         );
 
-      case AppButtonStyle.secondary:
+      case .secondary:
         final backgroundColor =
             bgColorOverride ??
             AppButtonColor.resolveSecondaryBg(context, buttonState);
@@ -34,7 +34,7 @@ extension AppButtonDecorationExtension on AppButtonStyle {
           borderRadius: radius,
         );
 
-      case AppButtonStyle.outline:
+      case .outline:
         return BoxDecoration(
           color:
               bgColorOverride ??
@@ -47,8 +47,8 @@ extension AppButtonDecorationExtension on AppButtonStyle {
           borderRadius: radius,
         );
 
-      case AppButtonStyle.link:
-      case AppButtonStyle.textOrIcon:
+      case .link:
+      case .textOrIcon:
         return null;
     }
   }

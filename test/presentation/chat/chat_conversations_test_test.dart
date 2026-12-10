@@ -13,7 +13,6 @@ import 'package:skelter/presentation/chat/bloc/chat_conversation_state.dart';
 import 'package:skelter/presentation/chat/chat_conversations.dart';
 import 'package:skelter/presentation/chat/domain/entities/chat_text_message_entity.dart';
 import 'package:skelter/presentation/chat/model/chat_model.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_app_cache_manager.dart';
@@ -73,7 +72,7 @@ void main() {
                 ),
               ],
               child: ChatConversationWrapper(chatUser: sampleData[0]),
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
             ),
           ],
         );
@@ -106,5 +105,5 @@ ChatConversationState _sampleLoadedState() {
       createdAt: DateTime(2025, 1, 1, 9, 40),
     ),
   ];
-  return ChatConversationState.test(messages: messages);
+  return .test(messages: messages);
 }

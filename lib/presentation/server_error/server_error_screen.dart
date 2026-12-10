@@ -7,8 +7,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/server_error/widgets/server_error_app_bar.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 @RoutePage()
 class ServerErrorScreen extends StatelessWidget {
@@ -52,8 +50,8 @@ class ServerErrorScreen extends StatelessWidget {
                       label: context.localization.try_again,
                       foregroundColor: context.currentTheme.textBrandSecondary,
                       onPressed: () {},
-                      size: AppButtonSize.extraLarge,
-                      style: AppButtonStyle.secondary,
+                      size: .extraLarge,
+                      style: .secondary,
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -62,7 +60,7 @@ class ServerErrorScreen extends StatelessWidget {
                       label: context.localization.back_to_home,
                       foregroundColor: context.currentTheme.textNeutralLight,
                       onPressed: () {},
-                      size: AppButtonSize.extraLarge,
+                      size: .extraLarge,
                     ),
                   ),
                 ],

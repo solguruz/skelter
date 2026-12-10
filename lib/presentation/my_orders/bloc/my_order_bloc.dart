@@ -19,7 +19,7 @@ class MyOrderBloc extends Bloc<MyOrderEvent, MyOrderState> {
     required this._getProducts,
     required this._getProductDetail,
     required this.localizations,
-  }) : super(const MyOrderState.initial()) {
+  }) : super(const .initial()) {
     _setupEventListener();
   }
 

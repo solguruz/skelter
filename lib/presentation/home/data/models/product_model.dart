@@ -44,7 +44,7 @@ class ProductModel extends Product {
   }
 
   factory ProductModel.fromJson(String source) =>
-      ProductModel.fromMap(jsonDecode(source) as DataMap);
+      .fromMap(jsonDecode(source) as DataMap);
 
   ProductModel.fromMap(DataMap map)
     : this(

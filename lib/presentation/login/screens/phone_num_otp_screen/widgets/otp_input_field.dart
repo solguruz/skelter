@@ -92,7 +92,7 @@ class _OTPCodeInputFieldState extends State<OTPCodeInputField>
           // TODO: Remove this wrapper (and the material_ui dependency) once
           // pinput supports flutter/material's Material again.
           child: material_ui.Material(
-            type: material_ui.MaterialType.transparency,
+            type: .transparency,
             child: Pinput(
               key: keys.signInPage.otpTextField,
               length: 6,
@@ -103,7 +103,7 @@ class _OTPCodeInputFieldState extends State<OTPCodeInputField>
               errorPinTheme: errorText.isNullOrEmpty()
                   ? null
                   : _errorPinTheme(),
-              pinAnimationType: PinAnimationType.fade,
+              pinAnimationType: .fade,
               forceErrorState: true,
               errorText: errorText.isNullOrEmpty() ? null : errorText,
               errorTextStyle: AppTextStyles.p4Regular.copyWith(

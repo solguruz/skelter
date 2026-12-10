@@ -2037,6 +2037,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.0"
+  shorthand_sanitizer:
+    dependency: "direct dev"
+    description:
+      name: shorthand_sanitizer
+      sha256: "573270a1d1562babd841708324777f2829d7b85de27b81bf1e67b9b4f4498abd"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.14.0"
   sign_in_with_apple:
     dependency: "direct main"
     description:

@@ -42,7 +42,7 @@ extension WidgetTestHelper on WidgetTester {
   Future<void> runWidgetTest({
     required Widget child,
     List<BlocProvider> providers = const [],
-    AppThemeEnum theme = AppThemeEnum.LightTheme,
+    AppThemeEnum theme = .LightTheme,
   }) async {
     final themeBloc = MockThemeBloc();
 
@@ -98,7 +98,7 @@ GoldenTestScenario createTestScenario({
   required Widget child,
   List<BlocProvider> providers = const [],
   bool addScaffold = false,
-  AppThemeEnum theme = AppThemeEnum.LightTheme,
+  AppThemeEnum theme = .LightTheme,
 }) {
   final childWithDeviceSize = SizedBox(
     width: pixel5DeviceWidth,

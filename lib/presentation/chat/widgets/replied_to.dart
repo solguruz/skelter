@@ -32,8 +32,8 @@ class RepliedTo extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: context.currentTheme.bgBrandDefault,
                   borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(4),
-                    bottomLeft: Radius.circular(4),
+                    topLeft: .circular(4),
+                    bottomLeft: .circular(4),
                   ),
                 ),
               ),

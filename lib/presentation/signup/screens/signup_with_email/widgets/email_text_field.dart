@@ -94,7 +94,7 @@ class _EmailTextFieldState extends State<EmailTextField> {
               ),
             ),
             textInputAction: .next,
-            keyboardType: TextInputType.emailAddress,
+            keyboardType: .emailAddress,
           ),
         ),
       ],
@@ -106,7 +106,7 @@ class _EmailTextFieldState extends State<EmailTextField> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

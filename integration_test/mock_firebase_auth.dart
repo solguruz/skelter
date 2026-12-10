@@ -99,7 +99,7 @@ class MockUser extends Mock implements User {
 
   @override
   Future<String> getIdToken([bool forceRefresh = false]) {
-    return Future.value('mock-firebase-id-token');
+    return .value('mock-firebase-id-token');
   }
 
   @override

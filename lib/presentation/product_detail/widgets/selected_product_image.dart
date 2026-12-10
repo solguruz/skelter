@@ -35,7 +35,7 @@ class SelectedProductImage extends StatelessWidget {
           },
           child: Container(
             height: 300,
-            width: double.infinity,
+            width: .infinity,
             margin: const EdgeInsets.symmetric(vertical: 20),
             child: isFromTestEnvironment
                 ? Image.asset(Assets.test.images.testImage.path, fit: .cover)

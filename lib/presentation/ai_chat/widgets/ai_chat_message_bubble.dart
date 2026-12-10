@@ -227,7 +227,7 @@ class AiChatMessageBubble extends StatelessWidget {
   Widget _buildTypingIndicator(BuildContext context) {
     return Row(
       mainAxisSize: .min,
-      children: List.generate(3, (index) {
+      children: .generate(3, (index) {
         return _TypingDot(
           delay: Duration(milliseconds: index * 200),
           color: context.currentTheme.textNeutralSecondary,

@@ -17,7 +17,7 @@ class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
     required this._localizations,
     required this._products,
     required this._cartItems,
-  }) : super(const AiChatState.initial()) {
+  }) : super(const .initial()) {
     _setupEventListeners();
   }
 
@@ -60,15 +60,15 @@ class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
     if (state.isGenerating) return;
 
     final userMessage = AiChatMessage(
-      role: AiChatRole.user,
+      role: .user,
       content: event.message,
-      timestamp: DateTime.now(),
+      timestamp: .now(),
     );
 
     final assistantMessage = AiChatMessage(
-      role: AiChatRole.assistant,
+      role: .assistant,
       content: '',
-      timestamp: DateTime.now(),
+      timestamp: .now(),
       isStreaming: true,
     );
 
@@ -207,7 +207,7 @@ class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
   void _onClearChatEvent(ClearChatEvent event, Emitter<AiChatState> emit) {
     _streamSubscription?.cancel();
     _chatSession = null;
-    emit(const AiChatState.initial());
+    emit(const .initial());
   }
 
   String _buildProductCatalog() {

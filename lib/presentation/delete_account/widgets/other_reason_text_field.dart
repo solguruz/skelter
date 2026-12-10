@@ -56,7 +56,7 @@ class _OtherReasonTextFieldState extends State<OtherReasonTextField> {
           (bloc) => bloc.state.selectedReason,
         );
 
-    if (selectedReason != DeleteAccountReasons.other) {
+    if (selectedReason != .other) {
       return const SizedBox.shrink();
     }
 
@@ -81,7 +81,7 @@ class _OtherReasonTextFieldState extends State<OtherReasonTextField> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

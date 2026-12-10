@@ -12,8 +12,6 @@ import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/internet_connectivity_helper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 import 'package:skelter/widgets/styling/app_colors.dart';
 
 Future<void> showDeleteAccountAlertBottomSheet(BuildContext context) async {
@@ -31,7 +29,7 @@ Future<void> showDeleteAccountAlertBottomSheet(BuildContext context) async {
         ),
         decoration: BoxDecoration(
           color: context.currentTheme.bgSurfaceBase2,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: const BorderRadius.vertical(top: .circular(20)),
         ),
         child: Column(
           mainAxisSize: .min,
@@ -85,9 +83,9 @@ Future<void> showDeleteAccountAlertBottomSheet(BuildContext context) async {
                     onPressed: () => context.router.pop(),
                     foregroundColor: context.currentTheme.textNeutralPrimary,
                     backgroundColor: context.currentTheme.bgSurfaceBase2,
-                    style: AppButtonStyle.outline,
+                    style: .outline,
                     label: context.localization.cancel,
-                    size: AppButtonSize.extraLarge,
+                    size: .extraLarge,
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -113,7 +111,7 @@ Future<void> showDeleteAccountAlertBottomSheet(BuildContext context) async {
                       context.router.pop();
                     },
                     label: context.localization.delete,
-                    size: AppButtonSize.extraLarge,
+                    size: .extraLarge,
                     foregroundColor: context.currentTheme.textNeutralLight,
                     backgroundColor: context.currentTheme.bgErrorDefault,
                   ),

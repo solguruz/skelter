@@ -11,7 +11,7 @@ class DateSeparatorText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10),
-      alignment: Alignment.center,
+      alignment: .center,
       child: Text(
         date,
         style: AppTextStyles.p4Regular.copyWith(

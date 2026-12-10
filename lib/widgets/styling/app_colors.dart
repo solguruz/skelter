@@ -4,16 +4,16 @@ class AppColors {
   static const MaterialColor primarySwatches = MaterialColor(
     0xFF3559E9,
     <int, Color>{
-      50: Color.fromRGBO(235, 241, 255, .1),
-      100: Color.fromRGBO(213, 226, 255, .2),
-      200: Color.fromRGBO(192, 213, 255, .3),
-      300: Color.fromRGBO(151, 186, 255, .4),
-      400: Color.fromRGBO(104, 149, 255, .5),
-      500: Color.fromRGBO(51, 92, 255, .6),
-      600: Color.fromRGBO(53, 89, 233, .7),
-      700: Color.fromRGBO(37, 71, 208, .8),
-      800: Color.fromRGBO(31, 59, 173, .9),
-      900: Color.fromRGBO(24, 47, 139, 1.0),
+      50: .fromRGBO(235, 241, 255, .1),
+      100: .fromRGBO(213, 226, 255, .2),
+      200: .fromRGBO(192, 213, 255, .3),
+      300: .fromRGBO(151, 186, 255, .4),
+      400: .fromRGBO(104, 149, 255, .5),
+      500: .fromRGBO(51, 92, 255, .6),
+      600: .fromRGBO(53, 89, 233, .7),
+      700: .fromRGBO(37, 71, 208, .8),
+      800: .fromRGBO(31, 59, 173, .9),
+      900: .fromRGBO(24, 47, 139, 1.0),
     },
   );
 

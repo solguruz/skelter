@@ -61,15 +61,15 @@ void main() {
       fileName: 'signup_with_email_screen',
       builder: () {
         final signupBlocDefault = MockSignupBloc();
-        when(() => signupBlocDefault.state).thenReturn(SignupState.test());
+        when(() => signupBlocDefault.state).thenReturn(.test());
 
         final signupBlocValidEmail = MockSignupBloc();
         when(() => signupBlocValidEmail.state)
-            .thenReturn(SignupState.test(email: 'test@example.com'));
+            .thenReturn(.test(email: 'test@example.com'));
 
         final signupBlocLongEmail = MockSignupBloc();
         when(() => signupBlocLongEmail.state).thenReturn(
-          SignupState.test(
+          .test(
             email:
                 'verylongemailaddressfortestingpurposes'
                 '@verylongdomainnametotest.com',
@@ -78,7 +78,7 @@ void main() {
 
         final signupBlocInvalidEmail = MockSignupBloc();
         when(() => signupBlocInvalidEmail.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'invalid-email',
             emailErrorMessage: 'Please enter a valid email',
           ),
@@ -86,10 +86,7 @@ void main() {
 
         final signupBlocEmptyEmailError = MockSignupBloc();
         when(() => signupBlocEmptyEmailError.state).thenReturn(
-          SignupState.test(
-            email: '',
-            emailErrorMessage: "Email can't be empty",
-          ),
+          .test(email: '', emailErrorMessage: "Email can't be empty"),
         );
 
         return GoldenTestGroup(

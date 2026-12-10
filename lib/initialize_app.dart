@@ -37,9 +37,9 @@ Future<void> initializeApp({
   tz.initializeTimeZones();
 
   final firebaseOptions = switch (AppConfig.appFlavor) {
-    AppFlavor.dev => dev.DefaultFirebaseOptions.currentPlatform,
-    AppFlavor.prod => prod.DefaultFirebaseOptions.currentPlatform,
-    AppFlavor.stage => stage.DefaultFirebaseOptions.currentPlatform,
+    .dev => dev.DefaultFirebaseOptions.currentPlatform,
+    .prod => prod.DefaultFirebaseOptions.currentPlatform,
+    .stage => stage.DefaultFirebaseOptions.currentPlatform,
   };
 
   await Firebase.initializeApp(options: firebaseOptions);

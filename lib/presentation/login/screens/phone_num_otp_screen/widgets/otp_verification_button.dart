@@ -8,9 +8,6 @@ import 'package:skelter/presentation/login/bloc/login_events.dart';
 import 'package:skelter/presentation/login/screens/phone_num_otp_screen/phone_number_otp_screen.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class OTPVerificationButton extends StatelessWidget {
   const OTPVerificationButton({super.key});
@@ -30,10 +27,10 @@ class OTPVerificationButton extends StatelessWidget {
           label: context.localization.verify,
           foregroundColor: context.currentTheme.textNeutralLight,
           shouldSetFullWidth: true,
-          size: AppButtonSize.large,
+          size: .large,
           state: mobileOtpText.isNotEmpty && mobileOtpText.length == 6
-              ? AppButtonState.normal
-              : AppButtonState.disabled,
+              ? .normal
+              : .disabled,
           isLoading: isLoading,
           onPressed: () {
             if (mobileOtpText.isNotEmpty && mobileOtpText.length == 6) {
@@ -90,11 +87,9 @@ class _ResendOTPButtonState extends State<_ResendOTPButton> {
     return AppButton(
       label: resendOTPText,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
-      style: AppButtonStyle.textOrIcon,
-      state: isResendOTPEnabled
-          ? AppButtonState.normal
-          : AppButtonState.disabled,
+      size: .large,
+      style: .textOrIcon,
+      state: isResendOTPEnabled ? .normal : .disabled,
       onPressed: () {
         if (isResendOTPEnabled) {
           context.read<LoginBloc>().add(
@@ -110,7 +105,7 @@ class _ResendOTPButtonState extends State<_ResendOTPButton> {
   }
 
   void startTimer() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    _timer = .periodic(const Duration(seconds: 1), (timer) {
       final timeLeft = PhoneNumberOTPScreen.kResendOTPMaxSeconds - timer.tick;
       if (timeLeft >= 0) {
         context.read<LoginBloc>().add(

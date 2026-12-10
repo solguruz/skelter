@@ -151,10 +151,10 @@ class EmptyViewsScreen extends StatelessWidget {
     return ListTile(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(isFirst ? 12.0 : 0),
-          topRight: Radius.circular(isFirst ? 12.0 : 0),
-          bottomLeft: Radius.circular(isLast ? 12.0 : 0),
-          bottomRight: Radius.circular(isLast ? 12.0 : 0),
+          topLeft: .circular(isFirst ? 12.0 : 0),
+          topRight: .circular(isFirst ? 12.0 : 0),
+          bottomLeft: .circular(isLast ? 12.0 : 0),
+          bottomRight: .circular(isLast ? 12.0 : 0),
         ),
       ),
       tileColor: context.currentTheme.bgSurfaceBase2,

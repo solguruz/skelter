@@ -63,11 +63,8 @@ void main() {
       blocTest<DeleteAccountBloc, DeleteAccountState>(
         'should emit state with selected reason',
         build: () => bloc,
-        act: (bloc) => bloc.add(
-          const DeleteReasonSelectedEvent(
-            reason: DeleteAccountReasons.dislikeTheApp,
-          ),
-        ),
+        act: (bloc) =>
+            bloc.add(const DeleteReasonSelectedEvent(reason: .dislikeTheApp)),
         expect: () => [
           isA<DeleteAccountInputUpdatedState>().having(
             (s) => s.selectedReason,
@@ -80,9 +77,8 @@ void main() {
       blocTest<DeleteAccountBloc, DeleteAccountState>(
         'should update reason to other',
         build: () => bloc,
-        act: (bloc) => bloc.add(
-          const DeleteReasonSelectedEvent(reason: DeleteAccountReasons.other),
-        ),
+        act: (bloc) =>
+            bloc.add(const DeleteReasonSelectedEvent(reason: .other)),
         expect: () => [
           isA<DeleteAccountInputUpdatedState>().having(
             (s) => s.selectedReason,
@@ -115,7 +111,7 @@ void main() {
         'should preserve selected reason when text changes',
         build: () => bloc,
         seed: () => const DeleteAccountState(
-          selectedReason: DeleteAccountReasons.other,
+          selectedReason: .other,
           otherReasonText: '',
           isLoading: false,
           errorMessage: null,

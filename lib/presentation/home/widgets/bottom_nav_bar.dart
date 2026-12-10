@@ -25,7 +25,7 @@ class BottomNavBar extends StatelessWidget {
       showUnselectedLabels: true,
       selectedLabelStyle: AppTextStyles.p4Medium,
       unselectedLabelStyle: AppTextStyles.p4Medium,
-      type: BottomNavigationBarType.fixed,
+      type: .fixed,
       backgroundColor: context.currentTheme.bgSurfaceBase2,
       items: [
         BottomNavigationBarItem(

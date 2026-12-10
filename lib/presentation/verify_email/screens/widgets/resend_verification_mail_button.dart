@@ -4,8 +4,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_bloc.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_event.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
 
 class ResendVerificationMailButton extends StatelessWidget {
   const ResendVerificationMailButton({super.key});
@@ -29,11 +27,9 @@ class ResendVerificationMailButton extends StatelessWidget {
     return AppButton(
       label: resendLinkText,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
+      size: .large,
       isLoading: isLoading,
-      state: resendEmailVerificationTimeLeft != 0
-          ? AppButtonState.disabled
-          : AppButtonState.normal,
+      state: resendEmailVerificationTimeLeft != 0 ? .disabled : .normal,
       onPressed: () {
         if (resendEmailVerificationTimeLeft == 0) {
           context.read<VerifyEmailBloc>().add(SendEmailVerificationLinkEvent());

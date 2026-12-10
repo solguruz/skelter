@@ -41,7 +41,7 @@ class SubscriptionService {
     }
 
     try {
-      await Purchases.setLogLevel(LogLevel.debug);
+      await Purchases.setLogLevel(.debug);
       // Note: Test Store uses a separate API key from your real store API keys.
       // Development/Testing: Use Test Store API Key.
       // Platform Store API Keys (iOS, Android, etc.): Use for production builds
@@ -178,16 +178,12 @@ class SubscriptionService {
     final errorMessage = switch (e.code) {
       // purchases_flutter 11 reports a blocked Play Store as
       // purchaseNotAllowedError instead of storeProblemError.
-      PurchasesErrorCode.storeProblemError ||
-      PurchasesErrorCode.purchaseNotAllowedError =>
-        _localization.store_login_required,
-      PurchasesErrorCode.purchaseCancelledError =>
-        _localization.purchase_cancelled,
-      PurchasesErrorCode.networkError => _localization.no_internet_connection,
-      PurchasesErrorCode.productAlreadyPurchasedError =>
-        _localization.already_subscribed,
-      PurchasesErrorCode.receiptAlreadyInUseError =>
-        _localization.receipt_already_in_use,
+      .storeProblemError ||
+      .purchaseNotAllowedError => _localization.store_login_required,
+      .purchaseCancelledError => _localization.purchase_cancelled,
+      .networkError => _localization.no_internet_connection,
+      .productAlreadyPurchasedError => _localization.already_subscribed,
+      .receiptAlreadyInUseError => _localization.receipt_already_in_use,
       _ => _localization.something_went_wrong,
     };
 

@@ -9,7 +9,6 @@ import 'package:skelter/presentation/ai_chat/bloc/ai_chat_event.dart';
 import 'package:skelter/presentation/ai_chat/bloc/ai_chat_state.dart';
 import 'package:skelter/presentation/ai_chat/widgets/ai_chat_bottom_sheet.dart';
 import 'package:skelter/presentation/home/data/dummy_product_data.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -72,7 +71,7 @@ void main() {
       fileName: 'ai_chat_bottom_sheet_empty',
       pumpBeforeTest: _pumpModalAndSettle,
       builder: () {
-        final mockBloc = _buildMockBloc(const AiChatState.test());
+        final mockBloc = _buildMockBloc(const .test());
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -85,7 +84,7 @@ void main() {
             createTestScenario(
               name: 'ai_chat_bottom_sheet_empty Dark Theme',
               providers: [BlocProvider<AiChatBloc>.value(value: mockBloc)],
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: _SheetHarness(bloc: mockBloc),
             ),
           ],
@@ -98,9 +97,7 @@ void main() {
       fileName: 'ai_chat_bottom_sheet_with_messages',
       pumpBeforeTest: _pumpModalAndSettle,
       builder: () {
-        final mockBloc = _buildMockBloc(
-          AiChatState.test(messages: sampleAiChatMessages),
-        );
+        final mockBloc = _buildMockBloc(.test(messages: sampleAiChatMessages));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -113,7 +110,7 @@ void main() {
             createTestScenario(
               name: 'ai_chat_bottom_sheet_with_messages Dark Theme',
               providers: [BlocProvider<AiChatBloc>.value(value: mockBloc)],
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: _SheetHarness(bloc: mockBloc),
             ),
           ],
@@ -127,7 +124,7 @@ void main() {
       pumpBeforeTest: _pumpModalAndSettle,
       builder: () {
         final mockBloc = _buildMockBloc(
-          AiChatState.test(
+          .test(
             messages: sampleAiChatMessagesWithError,
             errorMessage: mockLocalizations.ai_chat_error_generic,
           ),
@@ -144,7 +141,7 @@ void main() {
             createTestScenario(
               name: 'ai_chat_bottom_sheet_error Dark Theme',
               providers: [BlocProvider<AiChatBloc>.value(value: mockBloc)],
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: _SheetHarness(bloc: mockBloc),
             ),
           ],

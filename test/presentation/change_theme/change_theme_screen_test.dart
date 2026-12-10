@@ -5,8 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:skelter/presentation/change_theme/change_theme_screen.dart';
 import 'package:skelter/utils/theme/bloc/theme_bloc.dart';
-import 'package:skelter/utils/theme/bloc/theme_state.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -29,15 +27,15 @@ void main() {
         pumpBeforeTest: precacheImages,
         builder: () {
           final systemThemeBloc = MockThemeBloc();
-          when(() => systemThemeBloc.state).thenReturn(const ThemeState.test());
+          when(() => systemThemeBloc.state).thenReturn(const .test());
 
           final lightThemeBloc = MockThemeBloc();
           when(() => lightThemeBloc.state)
-              .thenReturn(const ThemeState.test(themeMode: ThemeMode.light));
+              .thenReturn(const .test(themeMode: .light));
 
           final darkThemeBloc = MockThemeBloc();
           when(() => darkThemeBloc.state)
-              .thenReturn(const ThemeState.test(themeMode: ThemeMode.dark));
+              .thenReturn(const .test(themeMode: .dark));
 
           return GoldenTestGroup(
             columnWidthBuilder: (_) =>
@@ -59,7 +57,7 @@ void main() {
               ),
               createTestScenario(
                 name: 'dark selected',
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 child: const ChangeThemeScreen(),
                 providers: [
                   BlocProvider<ThemeBloc>.value(value: darkThemeBloc),

@@ -31,7 +31,7 @@ class TrackingDetails extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Column(
-            children: List.generate(steps.length, (index) {
+            children: .generate(steps.length, (index) {
               final step = steps[index];
               return _TrackingItem(
                 title: step.title,
@@ -87,7 +87,7 @@ class _TrackingItem extends StatelessWidget {
               if (!isLast)
                 Expanded(
                   child: CustomPaint(
-                    size: const Size(2, double.infinity),
+                    size: const Size(2, .infinity),
                     painter: _DashedLinePainter(
                       color: context.currentTheme.bgBrandDefault,
                     ),

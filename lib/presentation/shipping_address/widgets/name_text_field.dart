@@ -54,7 +54,7 @@ class _NameTextFieldState extends State<NameTextField> {
             errorBorder: buildOutlineInputBorder(isErrorBorder: true),
           ),
           textInputAction: .next,
-          keyboardType: TextInputType.name,
+          keyboardType: .name,
           maxLength: 50,
         ),
       ],
@@ -66,7 +66,7 @@ class _NameTextFieldState extends State<NameTextField> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

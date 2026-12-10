@@ -194,7 +194,7 @@ class _MainAppState extends State<MainApp> {
 
     if (projectId.isEmpty ||
         AppEnvironment.isTestEnvironment ||
-        AppConfig.appFlavor == AppFlavor.dev ||
+        AppConfig.appFlavor == .dev ||
         kIsWeb) {
       debugPrint(
         'Clarity not initialized for flavor: '

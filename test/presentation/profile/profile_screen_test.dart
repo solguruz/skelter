@@ -14,7 +14,6 @@ import 'package:skelter/presentation/profile/bloc/profile_event.dart';
 import 'package:skelter/presentation/profile/bloc/profile_state.dart';
 import 'package:skelter/presentation/profile/profile_screen.dart';
 import 'package:skelter/presentation/profile/widgets/profile_details.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -44,9 +43,8 @@ void main() {
     testWidgets('Profile page', (tester) async {
       //arrange
       final mockProfileBloc = MockProfileBloc();
-      when(() => mockProfileBloc.state).thenReturn(
-        ProfileState.test(name: 'Test User', email: 'test@example.com'),
-      );
+      when(() => mockProfileBloc.state)
+          .thenReturn(.test(name: 'Test User', email: 'test@example.com'));
 
       //act
       await tester.runWidgetTest(
@@ -71,9 +69,9 @@ void main() {
             //arrange
 
             final mockProfileBloc = MockProfileBloc();
-            when(() => mockProfileBloc.state).thenReturn(
-              ProfileState.test(name: 'Test User', email: 'x5t4T@example.com'),
-            );
+            when(
+              () => mockProfileBloc.state,
+            ).thenReturn(.test(name: 'Test User', email: 'x5t4T@example.com'));
 
             // act, assert
             return GoldenTestGroup(
@@ -94,7 +92,7 @@ void main() {
                   name: 'Profile page Dark Theme',
                   child: const ProfileScreenBody(),
                   addScaffold: true,
-                  theme: AppThemeEnum.DarkTheme,
+                  theme: .DarkTheme,
                   providers: [
                     BlocProvider<ProfileBloc>.value(value: mockProfileBloc),
                   ],
@@ -111,7 +109,7 @@ void main() {
                   name: 'Profile details Dark Theme',
                   child: const ProfileDetails(),
                   addScaffold: true,
-                  theme: AppThemeEnum.DarkTheme,
+                  theme: .DarkTheme,
                   providers: [
                     BlocProvider<ProfileBloc>.value(value: mockProfileBloc),
                   ],
@@ -133,7 +131,7 @@ void main() {
         // arrange
         final profileBloc = MockProfileBloc();
         when(() => profileBloc.state).thenReturn(
-          ProfileState.test(
+          .test(
             name: 'This is very long name for testing purpose only',
             email: 'x5t4T_wzkrhzj_45454_qweurnzzlahrnzgkhf@example.com',
           ),
@@ -153,7 +151,7 @@ void main() {
               name: 'Profile details with long name Dark Theme',
               child: const ProfileDetails(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [BlocProvider<ProfileBloc>.value(value: profileBloc)],
             ),
           ],
@@ -170,9 +168,8 @@ void main() {
       builder: () {
         // arrange
         final profileBloc = MockProfileBloc();
-        when(() => profileBloc.state).thenReturn(
-          ProfileState.test(name: 'Test User', email: 'x5t4T@example.com'),
-        );
+        when(() => profileBloc.state)
+            .thenReturn(.test(name: 'Test User', email: 'x5t4T@example.com'));
 
         // act, assert
         return GoldenTestGroup(
@@ -188,7 +185,7 @@ void main() {
               name: 'Regular User Profile details Dark Theme',
               child: const ProfileDetails(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [BlocProvider<ProfileBloc>.value(value: profileBloc)],
             ),
           ],
@@ -206,16 +203,12 @@ void main() {
         // arrange
         final proUserProfileBloc = MockProfileBloc();
         when(() => proUserProfileBloc.state).thenReturn(
-          ProfileState.test(
-            name: 'Test User',
-            email: 'x5t4T@example.com',
-            isProUser: true,
-          ),
+          .test(name: 'Test User', email: 'x5t4T@example.com', isProUser: true),
         );
 
         final nonProUserProfileBloc = MockProfileBloc();
         when(() => nonProUserProfileBloc.state).thenReturn(
-          ProfileState.test(
+          .test(
             name: 'Test User',
             email: 'x5t4T@example.com',
             isProUser: false,
@@ -238,7 +231,7 @@ void main() {
               name: 'Pro User Profile details Dark Theme',
               child: const ProfileDetails(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<ProfileBloc>.value(value: proUserProfileBloc),
               ],
@@ -255,7 +248,7 @@ void main() {
               name: 'Non-Pro User Profile details Dark Theme',
               child: const ProfileDetails(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<ProfileBloc>.value(value: nonProUserProfileBloc),
               ],

@@ -19,12 +19,12 @@ class FilePickerUtil {
       final List<PlatformFile> pickedFiles;
       if (allowMultiple) {
         pickedFiles = await FilePicker.pickFiles(
-          type: FileType.custom,
+          type: .custom,
           allowedExtensions: allowedExtensions,
         );
       } else {
         final pickedFile = await FilePicker.pickFile(
-          type: FileType.custom,
+          type: .custom,
           allowedExtensions: allowedExtensions,
         );
         pickedFiles = [?pickedFile];

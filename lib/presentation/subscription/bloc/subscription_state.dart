@@ -86,7 +86,7 @@ class SubscriptionState with EquatableMixin {
 }
 
 class FetchSubscriptionPlanLoadingState extends SubscriptionState {
-  FetchSubscriptionPlanLoadingState() : super.copy(SubscriptionState.initial());
+  FetchSubscriptionPlanLoadingState() : super.copy(.initial());
 }
 
 class FetchSubscriptionPlanLoadedState extends SubscriptionState {

@@ -9,7 +9,7 @@ class PerformanceMonitoringService {
   final Map<String, Trace> _activeTraces = {};
 
   PerformanceMonitoringService({FirebasePerformance? performance})
-    : _performance = performance ?? FirebasePerformance.instance;
+    : _performance = performance ?? .instance;
 
   Future<void> initialize() async {
     try {
@@ -34,13 +34,13 @@ class PerformanceMonitoringService {
     }
 
     switch (AppConfig.appFlavor) {
-      case AppFlavor.dev:
+      case .dev:
         debugPrint('[PerformanceMonitoring] Disabled: dev flavor');
         return false;
-      case AppFlavor.stage:
+      case .stage:
         debugPrint('[PerformanceMonitoring] Enabled: stage flavor');
         return true;
-      case AppFlavor.prod:
+      case .prod:
         debugPrint('[PerformanceMonitoring] Enabled: prod flavor');
         return true;
     }

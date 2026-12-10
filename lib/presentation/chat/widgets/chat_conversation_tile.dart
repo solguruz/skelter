@@ -19,7 +19,7 @@ class ChatConversationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isSentByMe = message.isSentByMe;
     return Align(
-      alignment: isSentByMe ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isSentByMe ? .centerRight : .centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
         child: Column(
@@ -32,10 +32,10 @@ class ChatConversationTile extends StatelessWidget {
                     ? context.currentTheme.bgBrandDefault
                     : context.currentTheme.bgBrandLight50,
                 borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(16),
-                  topRight: Radius.circular(isSentByMe ? 0 : 16),
-                  bottomLeft: Radius.circular(isSentByMe ? 16 : 0),
-                  bottomRight: const Radius.circular(16),
+                  topLeft: const .circular(16),
+                  topRight: .circular(isSentByMe ? 0 : 16),
+                  bottomLeft: .circular(isSentByMe ? 16 : 0),
+                  bottomRight: const .circular(16),
                 ),
               ),
               child: MessageTypes(message: message),

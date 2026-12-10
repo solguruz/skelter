@@ -66,15 +66,15 @@ class _CategoryTile extends StatelessWidget {
 
   IconData get _icon {
     switch (category) {
-      case FeedbackCategory.bug:
+      case .bug:
         return TablerIcons.bug;
-      case FeedbackCategory.suggestion:
+      case .suggestion:
         return TablerIcons.bulb;
-      case FeedbackCategory.content:
+      case .content:
         return TablerIcons.file_text;
-      case FeedbackCategory.compliment:
+      case .compliment:
         return TablerIcons.thumb_up;
-      case FeedbackCategory.other:
+      case .other:
         return TablerIcons.help_circle;
     }
   }
@@ -82,15 +82,15 @@ class _CategoryTile extends StatelessWidget {
   String _label(BuildContext context) {
     final loc = context.localization;
     switch (category) {
-      case FeedbackCategory.bug:
+      case .bug:
         return loc.feedback_category_bug;
-      case FeedbackCategory.suggestion:
+      case .suggestion:
         return loc.feedback_category_suggestion;
-      case FeedbackCategory.content:
+      case .content:
         return loc.feedback_category_content;
-      case FeedbackCategory.compliment:
+      case .compliment:
         return loc.feedback_category_compliment;
-      case FeedbackCategory.other:
+      case .other:
         return loc.feedback_category_other;
     }
   }

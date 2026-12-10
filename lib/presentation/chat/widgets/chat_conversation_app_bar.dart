@@ -6,7 +6,6 @@ import 'package:skelter/presentation/chat/model/chat_model.dart';
 import 'package:skelter/presentation/chat/widgets/user_avatar.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class ChatConversationAppBar extends StatelessWidget
     implements PreferredSizeWidget {
@@ -21,7 +20,7 @@ class ChatConversationAppBar extends StatelessWidget
       leading: AppButton.icon(
         iconData: TablerIcons.arrow_left,
         iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-        size: AppButtonSize.extraLarge,
+        size: .extraLarge,
         onPressed: () => context.router.maybePop(),
       ),
       title: Row(
@@ -45,7 +44,7 @@ class ChatConversationAppBar extends StatelessWidget
         ],
       ),
       bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(1),
+        preferredSize: const .fromHeight(1),
         child: Container(
           height: 1,
           color: context.currentTheme.strokeNeutralLight200,
@@ -55,5 +54,5 @@ class ChatConversationAppBar extends StatelessWidget
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 1);
+  Size get preferredSize => const .fromHeight(kToolbarHeight + 1);
 }

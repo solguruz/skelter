@@ -9,7 +9,6 @@ import 'package:skelter/presentation/my_orders/bloc/my_order_event.dart';
 import 'package:skelter/presentation/my_orders/bloc/my_order_state.dart';
 import 'package:skelter/presentation/my_orders/my_orders_screen.dart';
 import 'package:skelter/presentation/my_orders/widgets/my_order_app_bar.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -30,11 +29,11 @@ void main() {
         builder: () {
           final lightMockBloc = MockMyOrderBloc();
           when(() => lightMockBloc.state)
-              .thenReturn(const MyOrderState.test(products: sampleProducts));
+              .thenReturn(const .test(products: sampleProducts));
 
           final darkMockBloc = MockMyOrderBloc();
           when(() => darkMockBloc.state)
-              .thenReturn(const MyOrderState.test(products: sampleProducts));
+              .thenReturn(const .test(products: sampleProducts));
 
           return GoldenTestGroup(
             columnWidthBuilder: (_) =>
@@ -50,7 +49,7 @@ void main() {
               ),
               createTestScenario(
                 name: 'My Orders Dark Theme',
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 addScaffold: true,
                 providers: [
                   BlocProvider<MyOrderBloc>.value(value: darkMockBloc),
@@ -79,7 +78,7 @@ void main() {
               ),
               createTestScenario(
                 name: 'My Orders AppBar Dark Theme',
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 child: const Scaffold(
                   appBar: MyOrderAppBar(),
                   body: SizedBox(),
