@@ -106,9 +106,7 @@ class LocalAuthService {
         localizedReason: localization.biometric_auth_reason_access_app,
         persistAcrossBackgrounding: true,
         authMessages: [
-          IOSAuthMessages(
-            cancelButton: localization.cancel,
-          ),
+          IOSAuthMessages(cancelButton: localization.cancel),
           AndroidAuthMessages(
             signInTitle: localization.biometric_authentication,
             cancelButton: localization.cancel,

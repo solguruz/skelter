@@ -46,9 +46,8 @@ void main() {
 
   group('GetProducts', () {
     test('should get list of products from the repository', () async {
-      when(
-        () => mockRepository.getProducts(),
-      ).thenAnswer((_) async => const Right(tProducts));
+      when(() => mockRepository.getProducts())
+          .thenAnswer((_) async => const Right(tProducts));
 
       final result = await useCase();
 
@@ -59,9 +58,8 @@ void main() {
 
     test('should return failure when repository fails', () async {
       const tFailure = APIFailure(message: 'Server Error', statusCode: 500);
-      when(
-        () => mockRepository.getProducts(),
-      ).thenAnswer((_) async => const Left(tFailure));
+      when(() => mockRepository.getProducts())
+          .thenAnswer((_) async => const Left(tFailure));
 
       final result = await useCase();
 
@@ -70,9 +68,8 @@ void main() {
     });
 
     test('should return empty list when no products found', () async {
-      when(
-        () => mockRepository.getProducts(),
-      ).thenAnswer((_) async => const Right([]));
+      when(() => mockRepository.getProducts())
+          .thenAnswer((_) async => const Right([]));
 
       final result = await useCase();
 

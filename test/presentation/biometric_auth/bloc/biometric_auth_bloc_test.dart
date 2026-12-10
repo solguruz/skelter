@@ -53,9 +53,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit not supported state when biometric not supported',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenAnswer((_) async => BiometricAuthStatus.notSupported);
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenAnswer((_) async => BiometricAuthStatus.notSupported);
           return bloc;
         },
         act: (bloc) =>
@@ -66,9 +65,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit too many attempts state',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenAnswer((_) async => BiometricAuthStatus.tooManyAttempts);
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenAnswer((_) async => BiometricAuthStatus.tooManyAttempts);
           return bloc;
         },
         act: (bloc) =>
@@ -79,9 +77,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit not enrolled state when not enrolled',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenAnswer((_) async => BiometricAuthStatus.notEnrolled);
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenAnswer((_) async => BiometricAuthStatus.notEnrolled);
           return bloc;
         },
         act: (bloc) =>
@@ -92,9 +89,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit disabled and failure on cancelled auth',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenAnswer((_) async => BiometricAuthStatus.cancelled);
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenAnswer((_) async => BiometricAuthStatus.cancelled);
           return bloc;
         },
         act: (bloc) =>
@@ -114,9 +110,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit too many attempts when disabling',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenAnswer((_) async => BiometricAuthStatus.tooManyAttempts);
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenAnswer((_) async => BiometricAuthStatus.tooManyAttempts);
           return bloc;
         },
         act: (bloc) =>
@@ -127,9 +122,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit failure on failed auth for disable',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenAnswer((_) async => BiometricAuthStatus.error);
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenAnswer((_) async => BiometricAuthStatus.error);
           return bloc;
         },
         act: (bloc) =>
@@ -142,9 +136,8 @@ void main() {
       blocTest<BiometricAuthBloc, BiometricAuthState>(
         'should emit failure state when exception is thrown',
         build: () {
-          when(
-            () => mockLocalAuthService.authenticate(any()),
-          ).thenThrow(Exception('Auth error'));
+          when(() => mockLocalAuthService.authenticate(any()))
+              .thenThrow(Exception('Auth error'));
           return bloc;
         },
         act: (bloc) =>

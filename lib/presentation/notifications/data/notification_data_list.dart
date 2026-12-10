@@ -23,8 +23,7 @@ final List<NotificationModel> dummyNotifications = [
     id: '3',
     insertedOn: DateTime.now().subtract(const Duration(days: 2)),
     title: 'Shift Filled!',
-    message:
-        'The shift you requested on 09/06, 8:00 AM to 5:00 PM has been filled by somewhere else.',
+    message: 'The shift you requested on 09/06, 8:00 AM to 5:00 PM has been filled by somewhere else.',
     isSeen: true,
     notificationType: NotificationType.shiftFilled,
   ),
@@ -45,8 +44,7 @@ final List<NotificationModel> dummyNotifications = [
         "You've been assigned a new task "
         'Lamp is not Working by Catherine James',
     isSeen: true,
-    image:
-        'https://plus.unsplash.com/premium_photo-1668005190411-1042cd38522e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGFtcHxlbnwwfHwwfHx8MA%3D%3D',
+    image: 'https://plus.unsplash.com/premium_photo-1668005190411-1042cd38522e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGFtcHxlbnwwfHwwfHx8MA%3D%3D',
     notificationType: NotificationType.image,
   ),
 ];

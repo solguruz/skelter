@@ -36,9 +36,8 @@ void main() {
 
   group('getProducts', () {
     test('should return list of products when datasource succeeds', () async {
-      when(
-        () => mockDatasource.getProducts(),
-      ).thenAnswer((_) async => tProducts);
+      when(() => mockDatasource.getProducts())
+          .thenAnswer((_) async => tProducts);
 
       final result = await repository.getProducts();
 

@@ -33,9 +33,8 @@ void main() {
 
   group('GetProductDetail', () {
     test('should get product detail from the repository', () async {
-      when(
-        () => mockRepository.getProductDetail(id: any(named: 'id')),
-      ).thenAnswer((_) async => const Right(tProductDetail));
+      when(() => mockRepository.getProductDetail(id: any(named: 'id')))
+          .thenAnswer((_) async => const Right(tProductDetail));
 
       final result = await useCase(tParams);
 
@@ -46,9 +45,8 @@ void main() {
 
     test('should return failure when repository fails', () async {
       const tFailure = APIFailure(message: 'Not Found', statusCode: 404);
-      when(
-        () => mockRepository.getProductDetail(id: any(named: 'id')),
-      ).thenAnswer((_) async => const Left(tFailure));
+      when(() => mockRepository.getProductDetail(id: any(named: 'id')))
+          .thenAnswer((_) async => const Left(tFailure));
 
       final result = await useCase(tParams);
 
