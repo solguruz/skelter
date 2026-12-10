@@ -318,9 +318,14 @@ visual changes during development.
    ```
 
 3. **Managing Golden Files**:
-    - Golden files are stored in the `/golden/macos` and `/golden/linux`' directory
-    - Use `copy_golden_images.sh` script to copy golden images to the linux directory for CI/CD
-      environments
+    - Golden files are stored in each test's `goldens/macos` and `goldens/linux` directories
+    - CI compares the macOS goldens on the GitHub Actions `macos-26` runner. Text anti-aliasing
+      differs slightly between macOS versions, so goldens generated on a different macOS version
+      can fail on CI
+    - When CI reports golden failures, download the `failed-golden-images` artifact from the
+      workflow run and replace each golden with its `*_testImage.png` (after checking the image)
+    - `copy_golden_images.sh` creates a `goldens/linux` directory from the macOS goldens when one
+      does not exist yet
 
 For more details, refer to the **Technical Document on Golden Test Cases** and **alchemist**
 library.
