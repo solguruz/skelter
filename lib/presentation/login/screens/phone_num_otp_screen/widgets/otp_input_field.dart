@@ -89,6 +89,8 @@ class _OTPCodeInputFieldState extends State<OTPCodeInputField>
           }
         },
         child: ClarityMask(
+          // TODO: Remove this wrapper (and the material_ui dependency) once
+          // pinput supports flutter/material's Material again.
           child: material_ui.Material(
             type: material_ui.MaterialType.transparency,
             child: Pinput(

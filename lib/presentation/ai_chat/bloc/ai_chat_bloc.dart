@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skelter/constants/constants.dart';
 import 'package:skelter/i18n/app_localizations.dart';
@@ -14,15 +13,11 @@ import 'package:skelter/services/ai/gemini_service.dart';
 
 class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
   AiChatBloc({
-    required GeminiService geminiService,
-    required AppLocalizations localizations,
-    required List<Product> products,
-    required List<CartModel> cartItems,
-  }) : _geminiService = geminiService,
-       _localizations = localizations,
-       _products = products,
-       _cartItems = cartItems,
-       super(const AiChatState.initial()) {
+    required this._geminiService,
+    required this._localizations,
+    required this._products,
+    required this._cartItems,
+  }) : super(const AiChatState.initial()) {
     _setupEventListeners();
   }
 
@@ -149,7 +144,6 @@ class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
     StreamResponseErrorEvent event,
     Emitter<AiChatState> emit,
   ) {
-    debugPrint('[AiChat] Stream error: ${event.errorMessage}');
     final userFriendlyMessage = _parseErrorMessage(event.errorMessage);
 
     if (state.messages.isNotEmpty) {

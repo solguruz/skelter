@@ -5,7 +5,16 @@ import 'package:vibration/vibration_presets.dart';
 class HapticFeedbackUtil {
   HapticFeedbackUtil._();
 
-  static Future<bool> get hasVibrator async => (await Vibration.hasVibrator());
+  /// Whether the device can vibrate. Returns `false` if the platform call
+  /// fails, so haptics never break the calling flow.
+  static Future<bool> get hasVibrator async {
+    try {
+      return await Vibration.hasVibrator();
+    } catch (e) {
+      debugPrint('Haptic hasVibrator error: $e');
+      return false;
+    }
+  }
 
   static Future<void> _vibrate({
     List<int> pattern = const [],
@@ -15,9 +24,9 @@ class HapticFeedbackUtil {
   }) async {
     if (!(await hasVibrator)) return;
 
-    await Vibration.cancel();
-
     try {
+      await Vibration.cancel();
+
       if (pattern.isNotEmpty && await Vibration.hasCustomVibrationsSupport()) {
         final bool hasAmplitudeControl = await Vibration.hasAmplitudeControl();
 

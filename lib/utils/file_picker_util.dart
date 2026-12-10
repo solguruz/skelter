@@ -27,7 +27,7 @@ class FilePickerUtil {
           type: FileType.custom,
           allowedExtensions: allowedExtensions,
         );
-        pickedFiles = [if (pickedFile != null) pickedFile];
+        pickedFiles = [?pickedFile];
       }
 
       if (pickedFiles.isEmpty) {
@@ -35,38 +35,46 @@ class FilePickerUtil {
       }
 
       final files = <File>[];
+      final tempCopies = <File>[];
+
+      Future<ValidatedFileResult> reject(String error) async {
+        await _deleteAll(tempCopies);
+        return ValidatedFileResult(validFiles: [], error: error);
+      }
 
       for (final pickedFile in pickedFiles) {
+        // Check the size before copying, so oversized files are never copied.
+        final fileSize = await pickedFile.length();
+
+        if (fileSize == 0) return await reject(localizations.file_empty_error);
+
+        if (fileSize != null && fileSize > maxSizeInBytes) {
+          return await reject(localizations.file_too_large_error);
+        }
+
         final file = await _toLocalFile(pickedFile);
-        final fileSize = await file.length();
+        if (pickedFile.path == null) tempCopies.add(file);
 
-        if (fileSize == 0) {
-          return ValidatedFileResult(
-            validFiles: [],
-            error: localizations.file_empty_error,
-          );
+        if (fileSize == null) {
+          final copiedSize = await file.length();
+          if (copiedSize == 0) {
+            return await reject(localizations.file_empty_error);
+          }
+          if (copiedSize > maxSizeInBytes) {
+            return await reject(localizations.file_too_large_error);
+          }
         }
 
-        if (fileSize > maxSizeInBytes) {
-          return ValidatedFileResult(
-            validFiles: [],
-            error: localizations.file_too_large_error,
-          );
-        }
-
-        final isValid = await isValidFile(file);
-
-        if (!isValid) {
-          return ValidatedFileResult(
-            validFiles: [],
-            error: localizations.unsupported_file_format_error,
-          );
+        if (!await isValidFile(file)) {
+          return await reject(localizations.unsupported_file_format_error);
         }
 
         files.add(file);
       }
 
-      return ValidatedFileResult(validFiles: files.take(maxFiles).toList());
+      final validFiles = files.take(maxFiles).toList();
+      await _deleteAll(tempCopies.where((file) => !validFiles.contains(file)));
+      return ValidatedFileResult(validFiles: validFiles);
     } catch (_) {
       return ValidatedFileResult(
         validFiles: [],
@@ -85,9 +93,21 @@ class FilePickerUtil {
     if (path != null) return File(path);
 
     final tempDir = await getTemporaryDirectory();
-    final localPath = '${tempDir.path}/'
+    final localPath =
+        '${tempDir.path}/'
         '${DateTime.now().microsecondsSinceEpoch}_${pickedFile.name}';
     await pickedFile.xFile.saveTo(localPath);
     return File(localPath);
+  }
+
+  /// Deletes temporary copies made by [_toLocalFile] that are not returned.
+  static Future<void> _deleteAll(Iterable<File> files) async {
+    for (final file in files) {
+      try {
+        if (file.existsSync()) await file.delete();
+      } catch (_) {
+        // Best effort: the OS clears the temporary directory eventually.
+      }
+    }
   }
 }

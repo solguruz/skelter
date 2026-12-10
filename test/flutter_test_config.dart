@@ -5,13 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skelter/widgets/styling/app_theme_data.dart';
 
-/// Max share of differing pixels (0.1%) a golden may have and still pass.
+/// Max share of differing pixels (0.02%) a golden may have and still pass.
 ///
 /// Goldens are generated on a developer Mac but compared on the CI macOS
 /// runner. Different macOS versions anti-alias text and icon edges slightly
 /// differently (typically 20–70px, ≤0.01%), which would fail exact matching.
 /// Real layout or colour regressions are far above this threshold.
-const double _goldenDiffTolerance = 0.001;
+const double _goldenDiffTolerance = 0.0002;
 
 Future<void> testExecutable(
   FutureOr<void> Function() testMain, {
@@ -20,7 +20,8 @@ Future<void> testExecutable(
   final comparator = goldenFileComparator;
   if (comparator is LocalFileComparator) {
     goldenFileComparator = _TolerantGoldenFileComparator(
-      // LocalFileComparator resolves goldens relative to this file's directory.
+      // basedir is the running test file's directory; only the directory is
+      // used to resolve goldens, so the file name here is a placeholder.
       Uri.parse('${comparator.basedir}flutter_test_config.dart'),
       tolerance: _goldenDiffTolerance,
     );

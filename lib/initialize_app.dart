@@ -51,14 +51,20 @@ Future<void> initializeApp({
   // a debug secret, which must be added in Firebase Console → App Check →
   // Apps → Manage debug tokens.
   if (!AppEnvironment.isTestEnvironment && !kIsWeb) {
-    await FirebaseAppCheck.instance.activate(
-      providerAndroid: kDebugMode
-          ? const AndroidDebugProvider()
-          : const AndroidPlayIntegrityProvider(),
-      providerApple: kDebugMode
-          ? const AppleDebugProvider()
-          : const AppleAppAttestWithDeviceCheckFallbackProvider(),
-    );
+    try {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kDebugMode
+            ? const AndroidDebugProvider()
+            : const AndroidPlayIntegrityProvider(),
+        providerApple: kDebugMode
+            ? const AppleDebugProvider()
+            : const AppleAppAttestWithDeviceCheckFallbackProvider(),
+      );
+    } catch (e, stackTrace) {
+      // App Check only protects Firebase AI requests; a failure here must not
+      // block app startup.
+      debugPrint('[AppCheck] activate failed: $e\n$stackTrace');
+    }
   }
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
