@@ -16,7 +16,6 @@ import 'package:skelter/presentation/contact_us/widgets/contact_us_attachment_se
 import 'package:skelter/presentation/contact_us/widgets/contact_us_email_section.dart';
 import 'package:skelter/presentation/contact_us/widgets/contact_us_message_section.dart';
 import 'package:skelter/presentation/contact_us/widgets/contact_us_name_section.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -42,24 +41,20 @@ void main() {
       fileName: 'contact_us_name_section',
       builder: () {
         final contactUsBlocEmptyName = MockContactusBloc();
-        when(() => contactUsBlocEmptyName.state)
-            .thenReturn(ContactUsState.test());
+        when(() => contactUsBlocEmptyName.state).thenReturn(.test());
 
         final contactUsBlocValidName = MockContactusBloc();
         when(() => contactUsBlocValidName.state)
-            .thenReturn(ContactUsState.test(name: 'John Doe'));
+            .thenReturn(.test(name: 'John Doe'));
 
         final contactUsBlocLongName = MockContactusBloc();
         when(() => contactUsBlocLongName.state).thenReturn(
-          ContactUsState.test(
-            name: 'Jonathan Alexander Christopher Doe-Williams',
-          ),
+          .test(name: 'Jonathan Alexander Christopher Doe-Williams'),
         );
 
         final contactUsBlocErrorName = MockContactusBloc();
-        when(() => contactUsBlocErrorName.state).thenReturn(
-          ContactUsState.test(name: '', nameError: "Name can't be empty"),
-        );
+        when(() => contactUsBlocErrorName.state)
+            .thenReturn(.test(name: '', nameError: "Name can't be empty"));
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -78,7 +73,7 @@ void main() {
               name: 'Contact Us Name Section Empty Dark Theme',
               child: const ContactUsNameSection(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<ContactUsBloc>.value(
                   value: contactUsBlocEmptyName,
@@ -99,7 +94,7 @@ void main() {
               name: 'Contact Us Name Section Valid Dark Theme',
               child: const ContactUsNameSection(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<ContactUsBloc>.value(
                   value: contactUsBlocValidName,
@@ -118,7 +113,7 @@ void main() {
               name: 'Contact Us Name Section Long Dark Theme',
               child: const ContactUsNameSection(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<ContactUsBloc>.value(value: contactUsBlocLongName),
               ],
@@ -137,7 +132,7 @@ void main() {
               name: 'Contact Us Name Section Error Dark Theme',
               child: const ContactUsNameSection(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               providers: [
                 BlocProvider<ContactUsBloc>.value(
                   value: contactUsBlocErrorName,
@@ -156,21 +151,19 @@ void main() {
       fileName: 'contact_us_email_section',
       builder: () {
         final contactUsBlocEmptyEmail = MockContactusBloc();
-        when(() => contactUsBlocEmptyEmail.state)
-            .thenReturn(ContactUsState.test());
+        when(() => contactUsBlocEmptyEmail.state).thenReturn(.test());
 
         final contactUsBlocValidEmail = MockContactusBloc();
         when(() => contactUsBlocValidEmail.state)
-            .thenReturn(ContactUsState.test(email: 'john@example.com'));
+            .thenReturn(.test(email: 'john@example.com'));
 
         final contactUsBlocEmptyEmailError = MockContactusBloc();
-        when(() => contactUsBlocEmptyEmailError.state).thenReturn(
-          ContactUsState.test(email: '', emailError: "Email can't be empty"),
-        );
+        when(() => contactUsBlocEmptyEmailError.state)
+            .thenReturn(.test(email: '', emailError: "Email can't be empty"));
 
         final contactUsBlocInvalidEmailError = MockContactusBloc();
         when(() => contactUsBlocInvalidEmailError.state).thenReturn(
-          ContactUsState.test(
+          .test(
             email: 'invalid@',
             emailError: 'Please enter a valid email address',
           ),
@@ -178,7 +171,7 @@ void main() {
 
         final contactUsBlocLongEmail = MockContactusBloc();
         when(() => contactUsBlocLongEmail.state).thenReturn(
-          ContactUsState.test(
+          .test(
             email:
                 'very.long.email.address.for.testing.purposes'
                 '@example-verylongdomain.com',
@@ -250,17 +243,15 @@ void main() {
       fileName: 'contact_us_message_section',
       builder: () {
         final contactUsBlocEmptyMessage = MockContactusBloc();
-        when(() => contactUsBlocEmptyMessage.state)
-            .thenReturn(ContactUsState.test());
+        when(() => contactUsBlocEmptyMessage.state).thenReturn(.test());
 
         final contactUsBlocValidMessage = MockContactusBloc();
-        when(() => contactUsBlocValidMessage.state).thenReturn(
-          ContactUsState.test(description: 'This is a sample message.'),
-        );
+        when(() => contactUsBlocValidMessage.state)
+            .thenReturn(.test(description: 'This is a sample message.'));
 
         final contactUsBlocLongMessage = MockContactusBloc();
         when(() => contactUsBlocLongMessage.state).thenReturn(
-          ContactUsState.test(
+          .test(
             description:
                 'This is a very long message intended to test how the message'
                 ' input area handles large blocks of text, especially with '
@@ -271,10 +262,7 @@ void main() {
 
         final contactUsBlocErrorMessage = MockContactusBloc();
         when(() => contactUsBlocErrorMessage.state).thenReturn(
-          ContactUsState.test(
-            description: '',
-            descriptionError: "Message can't' be empty",
-          ),
+          .test(description: '', descriptionError: "Message can't' be empty"),
         );
 
         return GoldenTestGroup(
@@ -333,25 +321,21 @@ void main() {
       pumpBeforeTest: precacheImages,
       builder: () {
         final contactUsBlocEmptyAttachment = MockContactusBloc();
-        when(() => contactUsBlocEmptyAttachment.state)
-            .thenReturn(ContactUsState.test());
+        when(() => contactUsBlocEmptyAttachment.state).thenReturn(.test());
 
         final contactUsBlocSingleImageAttachment = MockContactusBloc();
         when(() => contactUsBlocSingleImageAttachment.state).thenReturn(
-          ContactUsState.test(
-            selectedImages: [XFile(Assets.test.images.testImage.path)],
-          ),
+          .test(selectedImages: [XFile(Assets.test.images.testImage.path)]),
         );
 
         final contactUsBlocSinglePdfAttachment = MockContactusBloc();
-        when(() => contactUsBlocSinglePdfAttachment.state).thenReturn(
-          ContactUsState.test(selectedPdfs: [File(Assets.test.files.testPdf)]),
-        );
+        when(() => contactUsBlocSinglePdfAttachment.state)
+            .thenReturn(.test(selectedPdfs: [File(Assets.test.files.testPdf)]));
 
         final contactUsBlocMultipleImageAttachment = MockContactusBloc();
         when(() => contactUsBlocMultipleImageAttachment.state).thenReturn(
-          ContactUsState.test(
-            selectedImages: List.generate(
+          .test(
+            selectedImages: .generate(
               5,
               (i) => XFile(Assets.test.images.testImage.path),
             ),
@@ -360,19 +344,14 @@ void main() {
 
         final contactUsBlocMultiplePdfAttachment = MockContactusBloc();
         when(() => contactUsBlocMultiplePdfAttachment.state).thenReturn(
-          ContactUsState.test(
-            selectedPdfs: List.generate(
-              5,
-              (i) => File(Assets.test.files.testPdf),
-            ),
+          .test(
+            selectedPdfs: .generate(5, (i) => File(Assets.test.files.testPdf)),
           ),
         );
 
         final contactUsBlocErrorAttachment = MockContactusBloc();
         when(() => contactUsBlocErrorAttachment.state).thenReturn(
-          ContactUsState.test(
-            pickedFilesErrorMessage: 'Please select at least one file',
-          ),
+          .test(pickedFilesErrorMessage: 'Please select at least one file'),
         );
 
         return GoldenTestGroup(

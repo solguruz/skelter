@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:vibration/vibration.dart';
-import 'package:vibration/vibration_presets.dart';
 
 class HapticFeedbackUtil {
   HapticFeedbackUtil._();
@@ -113,7 +112,7 @@ class HapticFeedbackUtil {
     if (!await hasVibrator) return;
     await Vibration.cancel();
     try {
-      await Vibration.vibrate(preset: VibrationPreset.quickSuccessAlert);
+      await Vibration.vibrate(preset: .quickSuccessAlert);
     } catch (_) {
       await success();
     }
@@ -123,7 +122,7 @@ class HapticFeedbackUtil {
     if (!await hasVibrator) return;
     await Vibration.cancel();
     try {
-      await Vibration.vibrate(preset: VibrationPreset.doubleBuzz);
+      await Vibration.vibrate(preset: .doubleBuzz);
     } catch (_) {
       await doubleTap();
     }
@@ -133,7 +132,7 @@ class HapticFeedbackUtil {
     if (!await hasVibrator) return;
     await Vibration.cancel();
     try {
-      await Vibration.vibrate(preset: VibrationPreset.emergencyAlert);
+      await Vibration.vibrate(preset: .emergencyAlert);
     } catch (_) {
       await warning();
     }

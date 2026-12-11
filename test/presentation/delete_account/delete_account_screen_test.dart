@@ -11,10 +11,8 @@ import 'package:skelter/presentation/delete_account/bloc/delete_account_bloc.dar
 import 'package:skelter/presentation/delete_account/bloc/delete_account_event.dart';
 import 'package:skelter/presentation/delete_account/bloc/delete_account_state.dart';
 import 'package:skelter/presentation/delete_account/delete_account_screen.dart';
-import 'package:skelter/presentation/delete_account/enum/delete_account_reasons.dart';
 import 'package:skelter/services/firebase_auth_services.dart';
 import 'package:skelter/services/performance_monitoring_service.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../../integration_test/mock_firebase_auth.dart';
 import '../../../integration_test/mock_firebase_performance.dart';
@@ -88,7 +86,7 @@ void main() {
                 name: 'No reason selected Dark Theme',
                 addScaffold: true,
                 child: const DeleteAccountScreen(),
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 providers: [
                   BlocProvider<DeleteAccountBloc>.value(
                     value: deleteAccountBloc,
@@ -109,7 +107,7 @@ void main() {
           final deleteAccountBloc = MockDeleteAccountBloc();
 
           const deleteAccountState = DeleteAccountState.test(
-            selectedReason: DeleteAccountReasons.doNotNeedItAnyMore,
+            selectedReason: .doNotNeedItAnyMore,
           );
 
           when(() => deleteAccountBloc.state).thenReturn(deleteAccountState);
@@ -142,7 +140,7 @@ void main() {
           final deleteAccountBloc = MockDeleteAccountBloc();
 
           const deleteAccountState = DeleteAccountState.test(
-            selectedReason: DeleteAccountReasons.other,
+            selectedReason: .other,
           );
 
           when(() => deleteAccountBloc.state).thenReturn(deleteAccountState);
@@ -175,7 +173,7 @@ void main() {
           final deleteAccountBloc = MockDeleteAccountBloc();
 
           const deleteAccountState = DeleteAccountState.test(
-            selectedReason: DeleteAccountReasons.productNoMoreRelevant,
+            selectedReason: .productNoMoreRelevant,
           );
 
           when(() => deleteAccountBloc.state).thenReturn(deleteAccountState);
@@ -208,7 +206,7 @@ void main() {
           final deleteAccountBloc = MockDeleteAccountBloc();
 
           const deleteAccountState = DeleteAccountState.test(
-            selectedReason: DeleteAccountReasons.dislikeTheApp,
+            selectedReason: .dislikeTheApp,
           );
 
           when(() => deleteAccountBloc.state).thenReturn(deleteAccountState);
@@ -241,7 +239,7 @@ void main() {
           final deleteAccountBloc = MockDeleteAccountBloc();
 
           const deleteAccountState = DeleteAccountState.test(
-            selectedReason: DeleteAccountReasons.other,
+            selectedReason: .other,
             otherReasonText: '''
 I appreciate the efforts behind this application, but I have decided to
 stop using it as my needs have changed. The app has a clean interface and

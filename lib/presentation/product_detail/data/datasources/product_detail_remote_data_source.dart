@@ -26,7 +26,7 @@ class ProductDetailRemoteDataSrcImpl implements ProductDetailRemoteDatasource {
         );
       }
 
-      return ProductDetailModel.fromMap(response.data as DataMap);
+      return .fromMap(response.data as DataMap);
     } on APIException {
       rethrow;
     } catch (e) {

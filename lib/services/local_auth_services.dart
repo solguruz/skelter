@@ -89,16 +89,16 @@ class LocalAuthService {
     AppLocalizations localization,
   ) async {
     if (await hasRecentMultipleAuthAttempts()) {
-      return BiometricAuthStatus.tooManyAttempts;
+      return .tooManyAttempts;
     }
 
     if (!await isBiometricSupported) {
-      return BiometricAuthStatus.notSupported;
+      return .notSupported;
     }
 
     final biometricTypes = await _getAvailableBiometricTypes();
     if (biometricTypes.isEmpty) {
-      return BiometricAuthStatus.notEnrolled;
+      return .notEnrolled;
     }
 
     try {
@@ -114,28 +114,26 @@ class LocalAuthService {
         ],
       );
 
-      return didAuthenticate
-          ? BiometricAuthStatus.success
-          : BiometricAuthStatus.cancelled;
+      return didAuthenticate ? .success : .cancelled;
     } on LocalAuthException catch (e) {
       // local_auth 3.x reports cancellation as an exception instead of
       // returning false, so map it back to `cancelled`.
       switch (e.code) {
-        case LocalAuthExceptionCode.noCredentialsSet:
-        case LocalAuthExceptionCode.noBiometricsEnrolled:
-        case LocalAuthExceptionCode.noBiometricHardware:
-          return BiometricAuthStatus.notEnrolled;
-        case LocalAuthExceptionCode.userCanceled:
-        case LocalAuthExceptionCode.systemCanceled:
-        case LocalAuthExceptionCode.timeout:
-          return BiometricAuthStatus.cancelled;
+        case .noCredentialsSet:
+        case .noBiometricsEnrolled:
+        case .noBiometricHardware:
+          return .notEnrolled;
+        case .userCanceled:
+        case .systemCanceled:
+        case .timeout:
+          return .cancelled;
         default:
           debugPrint('[LocalAuthService] authenticate error: ${e.code}');
-          return BiometricAuthStatus.error;
+          return .error;
       }
     } catch (e) {
       debugPrint('[LocalAuthService] authenticate Error: $e');
-      return BiometricAuthStatus.error;
+      return .error;
     }
   }
 }

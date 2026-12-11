@@ -6,8 +6,6 @@ import 'package:skelter/presentation/my_orders/bloc/my_order_event.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class OrderDetailActionButtons extends StatelessWidget {
   const OrderDetailActionButtons({super.key});
@@ -28,18 +26,18 @@ class OrderDetailActionButtons extends StatelessWidget {
                 },
           label: context.localization.generate_invoice,
           foregroundColor: context.currentTheme.textNeutralLight,
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           shouldSetFullWidth: true,
           isLoading: isGenerating,
         ),
         const SizedBox(height: 24),
         AppButton(
           label: context.localization.cancel_order,
-          style: AppButtonStyle.outline,
+          style: .outline,
           shouldSetFullWidth: true,
           borderColor: context.currentTheme.strokeErrorDisabled,
           foregroundColor: context.currentTheme.textErrorSecondary,
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           onPressed: () =>
               context.showSnackBar(context.localization.cancel_order),
         ),

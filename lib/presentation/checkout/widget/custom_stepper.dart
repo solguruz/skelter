@@ -25,10 +25,10 @@ class CustomStepper extends StatelessWidget {
       disableScroll: true,
       titlesAreLargerThanSteps: true,
       fitWidth: false,
-      defaultStepBorderType: BorderType.normal,
+      defaultStepBorderType: .normal,
       enableStepTapping: false,
       lineStyle: LineStyle(
-        lineType: LineType.normal,
+        lineType: .normal,
         lineThickness: 5,
         unreachedLineColor: context.currentTheme.bgBrandLight50,
         activeLineColor: context.currentTheme.bgBrandLight50,

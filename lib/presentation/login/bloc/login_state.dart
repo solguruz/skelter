@@ -30,14 +30,12 @@ class LoginState with EquatableMixin {
     PhoneNumberLoginState? phoneNumberLoginState,
     EmailPasswordLoginState? emailPasswordLoginState,
   }) : isSignup = false,
-       phoneNumberLoginState =
-           phoneNumberLoginState ?? PhoneNumberLoginState.initial(),
-       emailPasswordLoginState =
-           emailPasswordLoginState ?? EmailPasswordLoginState.initial(),
+       phoneNumberLoginState = phoneNumberLoginState ?? .initial(),
+       emailPasswordLoginState = emailPasswordLoginState ?? .initial(),
        isLoading = false,
-       userDetailsInputStatus = UserDetailsInputStatus.none,
+       userDetailsInputStatus = .none,
        phoneOTPVerificationId = '',
-       selectedLoginType = LoginType.PHONE;
+       selectedLoginType = .PHONE;
 
   LoginState.copy(LoginState state)
     : this(
@@ -81,14 +79,12 @@ class LoginState with EquatableMixin {
     EmailPasswordLoginState? emailPasswordLoginState,
     bool? isSignup,
   }) : isSignup = isSignup ?? false,
-       phoneNumberLoginState =
-           phoneNumberLoginState ?? PhoneNumberLoginState.test(),
-       emailPasswordLoginState =
-           emailPasswordLoginState ?? EmailPasswordLoginState.test(),
+       phoneNumberLoginState = phoneNumberLoginState ?? .test(),
+       emailPasswordLoginState = emailPasswordLoginState ?? .test(),
        isLoading = false,
-       userDetailsInputStatus = UserDetailsInputStatus.none,
+       userDetailsInputStatus = .none,
        phoneOTPVerificationId = '',
-       selectedLoginType = LoginType.PHONE;
+       selectedLoginType = .PHONE;
 
   @override
   List<Object?> get props => [

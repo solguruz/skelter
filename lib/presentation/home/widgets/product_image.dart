@@ -16,8 +16,8 @@ class ProductImage extends StatelessWidget {
 
     return ClipRRect(
       borderRadius: const BorderRadius.only(
-        topLeft: Radius.circular(12),
-        topRight: Radius.circular(12),
+        topLeft: .circular(12),
+        topRight: .circular(12),
       ),
       child: AspectRatio(
         aspectRatio: 1.41,

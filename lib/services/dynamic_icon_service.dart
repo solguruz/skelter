@@ -19,10 +19,10 @@ enum AppIconType {
   final String key;
 
   static AppIconType fromKey(String? key) {
-    if (key == null || key.isEmpty) return AppIconType.defaultIcon;
+    if (key == null || key.isEmpty) return .defaultIcon;
     return AppIconType.values.firstWhere(
       (type) => type.key == key,
-      orElse: () => AppIconType.defaultIcon,
+      orElse: () => .defaultIcon,
     );
   }
 }
@@ -51,7 +51,7 @@ class DynamicIconService {
       final appId = await _getApplicationId();
       return '$appId.${iconType.key}';
     }
-    if (iconType == AppIconType.defaultIcon) return null;
+    if (iconType == .defaultIcon) return null;
     return iconType.key;
   }
 
@@ -61,15 +61,15 @@ class DynamicIconService {
       final currentName = await FlutterDynamicIconPlus.alternateIconName;
       debugPrint('[DynamicIcon] Native current icon: $currentName');
       if (currentName == null || currentName.isEmpty) {
-        return AppIconType.defaultIcon;
+        return .defaultIcon;
       }
       // On Android the plugin returns the fully qualified name
       // (e.g. com.solguruz.skelter.dev.diwali), extract the suffix.
       final shortKey = currentName.split('.').last;
-      return AppIconType.fromKey(shortKey);
+      return .fromKey(shortKey);
     } catch (e) {
       debugPrint('[DynamicIcon] Failed to get current icon: $e');
-      return AppIconType.defaultIcon;
+      return .defaultIcon;
     }
   }
 
@@ -80,7 +80,7 @@ class DynamicIconService {
       defaultValue: AppIconType.defaultIcon.key,
     );
     debugPrint('[DynamicIcon] Remote config icon: $iconKey');
-    return AppIconType.fromKey(iconKey);
+    return .fromKey(iconKey);
   }
 
   /// Changes the app icon to the specified [iconType].

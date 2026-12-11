@@ -125,7 +125,7 @@ class OrderDetailShimmer extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
-                children: List.generate(
+                children: .generate(
                   3,
                   (index) => Padding(
                     padding: EdgeInsets.only(bottom: index < 2 ? 16 : 0),

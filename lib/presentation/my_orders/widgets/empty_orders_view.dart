@@ -8,7 +8,6 @@ import 'package:skelter/presentation/my_orders/widgets/empty_orders_app_bar.dart
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 @RoutePage()
 class EmptyOrdersViewScreen extends StatelessWidget {
@@ -46,7 +45,7 @@ class EmptyOrdersViewScreen extends StatelessWidget {
                 foregroundColor: context.currentTheme.textNeutralLight,
                 onPressed: () =>
                     context.showSnackBar('Explore products button pressed'),
-                size: AppButtonSize.extraLarge,
+                size: .extraLarge,
               ),
             ],
           ),

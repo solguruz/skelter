@@ -25,7 +25,7 @@ class ChatUserModel extends ChatUserEntity {
       'name': name,
       'email': email,
       'photoUrl': photoUrl,
-      'createdAt': Timestamp.fromDate(DateTime.now()),
+      'createdAt': Timestamp.fromDate(.now()),
     };
   }
 }

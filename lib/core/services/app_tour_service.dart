@@ -3,7 +3,6 @@ import 'package:skelter/common/theme/text_style/app_text_styles.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/shared_pref/prefs.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 import 'package:skelter/widgets/styling/app_colors.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
@@ -69,8 +68,8 @@ class AppTourService {
       TargetFocus(
         identify: context.localization.search_bar_identify,
         keyTarget: searchBarKey,
-        alignSkip: Alignment.topRight,
-        shape: ShapeLightFocus.RRect,
+        alignSkip: .topRight,
+        shape: .RRect,
         radius: 12,
         contents: [
           TargetContent(
@@ -101,7 +100,7 @@ class AppTourService {
                         AppButton(
                           onPressed: () => controller.skip(),
                           label: context.localization.skip,
-                          style: AppButtonStyle.textOrIcon,
+                          style: .textOrIcon,
                           foregroundColor: AppColors.white,
                         ),
                         const SizedBox(width: 16),
@@ -122,12 +121,12 @@ class AppTourService {
       TargetFocus(
         identify: context.localization.bottom_nav__bar_identify,
         keyTarget: bottomNavKey,
-        alignSkip: Alignment.topRight,
-        shape: ShapeLightFocus.RRect,
+        alignSkip: .topRight,
+        shape: .RRect,
         radius: 12,
         contents: [
           TargetContent(
-            align: ContentAlign.top,
+            align: .top,
             builder: (context, controller) {
               return Container(
                 padding: const EdgeInsets.all(20),

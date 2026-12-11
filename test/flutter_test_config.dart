@@ -22,7 +22,7 @@ Future<void> testExecutable(
     goldenFileComparator = _TolerantGoldenFileComparator(
       // basedir is the running test file's directory; only the directory is
       // used to resolve goldens, so the file name here is a placeholder.
-      Uri.parse('${comparator.basedir}flutter_test_config.dart'),
+      .parse('${comparator.basedir}flutter_test_config.dart'),
       tolerance: _goldenDiffTolerance,
     );
   }

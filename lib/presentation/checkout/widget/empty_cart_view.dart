@@ -4,7 +4,6 @@ import 'package:skelter/common/theme/text_style/app_text_styles.dart';
 import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class EmptyCartView extends StatelessWidget {
   const EmptyCartView({super.key});
@@ -32,7 +31,7 @@ class EmptyCartView extends StatelessWidget {
           AppButton(
             label: context.localization.explore_products,
             onPressed: () {},
-            size: AppButtonSize.extraLarge,
+            size: .extraLarge,
           ),
         ],
       ),

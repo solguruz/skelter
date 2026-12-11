@@ -15,7 +15,7 @@ class AiChatMessage extends Equatable {
   final DateTime timestamp;
   final bool isStreaming;
 
-  bool get isUser => role == AiChatRole.user;
+  bool get isUser => role == .user;
 
   AiChatMessage copyWith({
     AiChatRole? role,

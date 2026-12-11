@@ -41,7 +41,7 @@ void main() {
   group('Forgot Password Screen', () {
     testWidgets('Forgot Password Screen renders correctly', (tester) async {
       final loginBloc = MockLoginBloc();
-      when(() => loginBloc.state).thenReturn(LoginState.test());
+      when(() => loginBloc.state).thenReturn(.test());
 
       await tester.runWidgetTest(
         child: ForgotPasswordScreen(loginBloc: loginBloc),
@@ -59,25 +59,18 @@ void main() {
       fileName: 'forgot_password_screen',
       builder: () {
         final loginBlocEmptyEmail = MockLoginBloc();
-        when(() => loginBlocEmptyEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(),
-          ),
-        );
+        when(() => loginBlocEmptyEmail.state)
+            .thenReturn(.test(emailPasswordLoginState: .test()));
 
         final loginBlocValidEmail = MockLoginBloc();
         when(() => loginBlocValidEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
-              email: 'test@example.com',
-            ),
-          ),
+          .test(emailPasswordLoginState: .test(email: 'test@example.com')),
         );
 
         final loginBlocLongEmail = MockLoginBloc();
         when(() => loginBlocLongEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email:
                   'longemailaddressforlogintestingpurposes'
                   '@longdomainnametotest.com',
@@ -87,8 +80,8 @@ void main() {
 
         final loginBlocInvalidEmail = MockLoginBloc();
         when(() => loginBlocInvalidEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: 'invalid-email',
               emailErrorMessage: 'Please enter a valid email',
             ),
@@ -97,8 +90,8 @@ void main() {
 
         final loginBlocEmptyEmailError = MockLoginBloc();
         when(() => loginBlocEmptyEmailError.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: '',
               emailErrorMessage: "Email can't be empty",
             ),
@@ -140,19 +133,12 @@ void main() {
       fileName: 'forgot_password_reset_button',
       builder: () {
         final loginBlocEmptyEmail = MockLoginBloc();
-        when(() => loginBlocEmptyEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(),
-          ),
-        );
+        when(() => loginBlocEmptyEmail.state)
+            .thenReturn(.test(emailPasswordLoginState: .test()));
 
         final loginBlocValidEmail = MockLoginBloc();
         when(() => loginBlocValidEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
-              email: 'test@example.com',
-            ),
-          ),
+          .test(emailPasswordLoginState: .test(email: 'test@example.com')),
         );
 
         return GoldenTestGroup(

@@ -7,8 +7,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/biometric_auth/enum/biometric_auth_enrollment_results.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 import 'package:skelter/widgets/styling/app_colors.dart';
 
 Future<BiometricEnrollmentResult?> showBiometricSetupEnrollmentBottomSheet(
@@ -29,7 +27,7 @@ Future<BiometricEnrollmentResult?> showBiometricSetupEnrollmentBottomSheet(
         ),
         decoration: BoxDecoration(
           color: context.currentTheme.bgSurfaceBase2,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: const BorderRadius.vertical(top: .circular(24)),
         ),
         child: Column(
           mainAxisSize: .min,
@@ -82,9 +80,9 @@ Future<BiometricEnrollmentResult?> showBiometricSetupEnrollmentBottomSheet(
                     },
                     foregroundColor: context.currentTheme.textNeutralPrimary,
                     backgroundColor: context.currentTheme.bgSurfaceBase2,
-                    style: AppButtonStyle.outline,
+                    style: .outline,
                     label: context.localization.cancel,
-                    size: AppButtonSize.extraLarge,
+                    size: .extraLarge,
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -95,10 +93,10 @@ Future<BiometricEnrollmentResult?> showBiometricSetupEnrollmentBottomSheet(
                       await _openBiometricSettings();
                     },
                     label: context.localization.go_to_settings,
-                    size: AppButtonSize.extraLarge,
+                    size: .extraLarge,
                     foregroundColor: context.currentTheme.textNeutralLight,
                     backgroundColor: context.currentTheme.bgBrandDefault,
-                    paddingOverride: EdgeInsets.zero,
+                    paddingOverride: .zero,
                   ),
                 ),
               ],

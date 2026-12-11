@@ -7,11 +7,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:skelter/presentation/feedback/bloc/feedback_bloc.dart';
 import 'package:skelter/presentation/feedback/bloc/feedback_event.dart';
 import 'package:skelter/presentation/feedback/bloc/feedback_state.dart';
-import 'package:skelter/presentation/feedback/enum/feedback_category.dart';
 import 'package:skelter/presentation/feedback/screens/feedback_screen.dart';
 import 'package:skelter/presentation/feedback/widgets/feedback_app_bar.dart';
 import 'package:skelter/presentation/feedback/widgets/feedback_submit_button.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -38,7 +36,7 @@ void main() {
     testWidgets('renders FeedbackScreenBody', (tester) async {
       //arrange
       final feedbackBloc = MockFeedbackBloc();
-      when(() => feedbackBloc.state).thenReturn(const FeedbackState.test());
+      when(() => feedbackBloc.state).thenReturn(const .test());
 
       //act
       await tester.runWidgetTest(
@@ -58,7 +56,7 @@ void main() {
         builder: () {
           //arrange
           final feedbackBloc = MockFeedbackBloc();
-          when(() => feedbackBloc.state).thenReturn(const FeedbackState.test());
+          when(() => feedbackBloc.state).thenReturn(const .test());
 
           // act, assert
           return GoldenTestGroup(
@@ -80,7 +78,7 @@ void main() {
                   BlocProvider<FeedbackBloc>.value(value: feedbackBloc),
                 ],
                 child: const FeedbackScreenBody(),
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
               ),
             ],
           );
@@ -97,9 +95,9 @@ void main() {
           //arrange
           final feedbackBloc = MockFeedbackBloc();
           when(() => feedbackBloc.state).thenReturn(
-            const FeedbackState.test(
+            const .test(
               rating: 4,
-              category: FeedbackCategory.suggestion,
+              category: .suggestion,
               message: 'Great app! I love the UI design.',
             ),
           );
@@ -124,7 +122,7 @@ void main() {
                   BlocProvider<FeedbackBloc>.value(value: feedbackBloc),
                 ],
                 child: const FeedbackScreenBody(),
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
               ),
             ],
           );
@@ -141,7 +139,7 @@ void main() {
           //arrange
           final feedbackBloc = MockFeedbackBloc();
           when(() => feedbackBloc.state).thenReturn(
-            FeedbackState.test(
+            .test(
               ratingError: l10n.please_select_a_rating,
               categoryError: l10n.feedback_category_required,
               messageError: l10n.please_share_your_thoughts,
@@ -168,7 +166,7 @@ void main() {
                   BlocProvider<FeedbackBloc>.value(value: feedbackBloc),
                 ],
                 child: const FeedbackScreenBody(),
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
               ),
             ],
           );
@@ -195,7 +193,7 @@ void main() {
               name: 'Feedback app bar Dark Theme',
               addScaffold: true,
               child: const FeedbackAppBar(),
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
             ),
           ],
         );
@@ -211,7 +209,7 @@ void main() {
       builder: () {
         //arrange
         final feedbackBloc = MockFeedbackBloc();
-        when(() => feedbackBloc.state).thenReturn(const FeedbackState.test());
+        when(() => feedbackBloc.state).thenReturn(const .test());
 
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
@@ -231,7 +229,7 @@ void main() {
                 BlocProvider<FeedbackBloc>.value(value: feedbackBloc),
               ],
               child: const FeedbackSubmitButton(),
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
             ),
           ],
         );

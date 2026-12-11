@@ -17,7 +17,7 @@ class LoginSignUpButtonDivider extends StatelessWidget {
         children: [
           Expanded(
             child: Container(
-              width: double.infinity,
+              width: .infinity,
               height: 1,
               color: context.currentTheme.strokeNeutralLight100,
             ),
@@ -32,7 +32,7 @@ class LoginSignUpButtonDivider extends StatelessWidget {
           const SizedBox(width: 20),
           Expanded(
             child: Container(
-              width: double.infinity,
+              width: .infinity,
               height: 1,
               color: context.currentTheme.strokeNeutralLight100,
             ),

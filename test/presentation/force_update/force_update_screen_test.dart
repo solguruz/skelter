@@ -10,7 +10,6 @@ import 'package:skelter/presentation/force_update/bloc/force_update_bloc.dart';
 import 'package:skelter/presentation/force_update/bloc/force_update_event.dart';
 import 'package:skelter/presentation/force_update/bloc/force_update_state.dart';
 import 'package:skelter/presentation/force_update/force_update_screen.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -61,7 +60,7 @@ void main() {
               createTestScenario(
                 name: 'Optional update (skip allowed) Dark Theme',
                 addScaffold: true,
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 child: const ForceUpdateScreenBody(),
                 providers: [
                   BlocProvider<ForceUpdateBloc>.value(value: forceUpdateBloc),
@@ -101,7 +100,7 @@ void main() {
               createTestScenario(
                 name: 'Mandatory update (no skip) Dark Theme',
                 addScaffold: true,
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 child: const ForceUpdateScreenBody(),
                 providers: [
                   BlocProvider<ForceUpdateBloc>.value(value: mockBloc),

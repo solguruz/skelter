@@ -10,11 +10,11 @@ class ThemeService {
 
   Future<ThemeMode> getThemeMode() async {
     final savedMode = await Prefs.getString(_themeModeKey);
-    if (savedMode == null) return ThemeMode.system;
+    if (savedMode == null) return .system;
 
     return ThemeMode.values.firstWhere(
       (mode) => mode.name == savedMode,
-      orElse: () => ThemeMode.system,
+      orElse: () => .system,
     );
   }
 }

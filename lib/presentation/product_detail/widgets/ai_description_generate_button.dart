@@ -12,9 +12,9 @@ class AIDescriptionGenerateButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: .circular(12),
       child: Container(
-        width: double.infinity,
+        width: .infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           border: Border.all(color: context.currentTheme.strokeBrandDefault),

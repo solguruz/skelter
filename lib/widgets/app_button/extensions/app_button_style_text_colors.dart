@@ -8,26 +8,26 @@ import 'package:skelter/widgets/styling/app_colors.dart';
 extension AppButtonStyleTextColors on AppButtonStyle {
   Color getTextColor(AppButtonState state) {
     switch (this) {
-      case AppButtonStyle.primary:
+      case .primary:
         return _getPrimaryColor(state);
-      case AppButtonStyle.secondary:
+      case .secondary:
         return _getSecondaryColor(state);
-      case AppButtonStyle.outline:
+      case .outline:
         return _getOutlineColor(state);
-      case AppButtonStyle.link:
-      case AppButtonStyle.textOrIcon:
+      case .link:
+      case .textOrIcon:
         return _getLinkColor(state);
     }
   }
 
   Color _getPrimaryColor(AppButtonState state) {
     switch (state) {
-      case AppButtonState.normal:
-      case AppButtonState.hovered:
-      case AppButtonState.focused:
+      case .normal:
+      case .hovered:
+      case .focused:
         return rootNavigatorKey.currentContext?.currentTheme.textNeutralWhite ??
             AppColors.white;
-      case AppButtonState.disabled:
+      case .disabled:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme
@@ -38,15 +38,15 @@ extension AppButtonStyleTextColors on AppButtonStyle {
 
   Color _getSecondaryColor(AppButtonState state) {
     switch (state) {
-      case AppButtonState.normal:
-      case AppButtonState.hovered:
-      case AppButtonState.focused:
+      case .normal:
+      case .hovered:
+      case .focused:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme
                 .textBrandSecondary ??
             AppColors.brand700;
-      case AppButtonState.disabled:
+      case .disabled:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme
@@ -57,15 +57,15 @@ extension AppButtonStyleTextColors on AppButtonStyle {
 
   Color _getOutlineColor(AppButtonState state) {
     switch (state) {
-      case AppButtonState.normal:
-      case AppButtonState.hovered:
-      case AppButtonState.focused:
+      case .normal:
+      case .hovered:
+      case .focused:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme
                 .textNeutralPrimary ??
             AppColors.neutral900;
-      case AppButtonState.disabled:
+      case .disabled:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme
@@ -76,15 +76,15 @@ extension AppButtonStyleTextColors on AppButtonStyle {
 
   Color _getLinkColor(AppButtonState state) {
     switch (state) {
-      case AppButtonState.normal:
-      case AppButtonState.hovered:
-      case AppButtonState.focused:
+      case .normal:
+      case .hovered:
+      case .focused:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme
                 .textBrandSecondary ??
             AppColors.brand700;
-      case AppButtonState.disabled:
+      case .disabled:
         return rootNavigatorKey
                 .currentContext
                 ?.currentTheme

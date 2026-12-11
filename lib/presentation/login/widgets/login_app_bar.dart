@@ -4,7 +4,6 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class LoginAppBar extends StatelessWidget implements PreferredSizeWidget {
   const LoginAppBar({
@@ -26,7 +25,7 @@ class LoginAppBar extends StatelessWidget implements PreferredSizeWidget {
           : AppButton.icon(
               iconData: TablerIcons.arrow_left,
               iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-              size: AppButtonSize.extraLarge,
+              size: .extraLarge,
               onPressed: () {
                 context.router.maybePop();
               },
@@ -37,7 +36,7 @@ class LoginAppBar extends StatelessWidget implements PreferredSizeWidget {
                 light: Assets.icons.companyLogoLt.path,
                 dark: Assets.icons.companyLogoDt.path,
               ),
-              size: AppButtonSize.extraLarge,
+              size: .extraLarge,
               iconOrTextColorOverride: context.currentTheme.bgBrandDefault,
               onPressed: () {},
             )
@@ -50,5 +49,5 @@ class LoginAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 }

@@ -4,7 +4,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/login/bloc/login_bloc.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class DoneButton extends StatelessWidget {
   const DoneButton({super.key});
@@ -17,7 +16,7 @@ class DoneButton extends StatelessWidget {
     return AppButton(
       label: context.localization.done,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
+      size: .large,
       isLoading: isLoading,
       onPressed: () {
         context.read<LoginBloc>().add(FinishProfilePictureEvent());

@@ -9,15 +9,12 @@ import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/login/bloc/login_bloc.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
-import 'package:skelter/presentation/login/enum/enum_login_type.dart';
 import 'package:skelter/presentation/login/screens/login_with_phone_number/login_with_phone_number_screen.dart';
 import 'package:skelter/routes.gr.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/internet_connectivity_helper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class MoreLoginOptionsButton extends StatelessWidget {
   const MoreLoginOptionsButton({super.key});
@@ -41,9 +38,9 @@ class MoreLoginOptionsButton extends StatelessWidget {
             label: context.localization.continue_with_email,
             foregroundColor: context.currentTheme.textNeutralPrimary,
             shouldSetFullWidth: true,
-            style: AppButtonStyle.outline,
+            style: .outline,
             leftIcon: TablerIcons.mail,
-            size: AppButtonSize.extraLarge,
+            size: .extraLarge,
             backgroundColor: context.currentTheme.bgSurfaceBase2,
             onPressed: () {
               FocusManager.instance.primaryFocus?.unfocus();
@@ -51,7 +48,7 @@ class MoreLoginOptionsButton extends StatelessWidget {
                 context.pushRoute(SignupWithEmailPasswordRoute());
               } else {
                 context.read<LoginBloc>().add(
-                  SelectLoginSignupTypeEvent(LoginType.EMAIL),
+                  SelectLoginSignupTypeEvent(.EMAIL),
                 );
 
                 context.pushRoute(
@@ -68,9 +65,9 @@ class MoreLoginOptionsButton extends StatelessWidget {
             label: context.localization.continue_with_google,
             foregroundColor: context.currentTheme.textNeutralPrimary,
             shouldSetFullWidth: true,
-            style: AppButtonStyle.outline,
+            style: .outline,
             leftIconPath: Assets.icons.google.path,
-            size: AppButtonSize.extraLarge,
+            size: .extraLarge,
             backgroundColor: context.currentTheme.bgSurfaceBase2,
             onPressed: () {
               FocusManager.instance.primaryFocus?.unfocus();
@@ -84,7 +81,7 @@ class MoreLoginOptionsButton extends StatelessWidget {
                 return;
               }
               context.read<LoginBloc>().add(
-                SelectLoginSignupTypeEvent(LoginType.GOOGLE),
+                SelectLoginSignupTypeEvent(.GOOGLE),
               );
               context.read<LoginBloc>().add(LoginWithGoogleEvent());
             },
@@ -95,9 +92,9 @@ class MoreLoginOptionsButton extends StatelessWidget {
               label: context.localization.continue_with_apple,
               foregroundColor: context.currentTheme.textNeutralPrimary,
               shouldSetFullWidth: true,
-              style: AppButtonStyle.outline,
+              style: .outline,
               leftIconPath: Assets.icons.apple,
-              size: AppButtonSize.extraLarge,
+              size: .extraLarge,
               onPressed: () {
                 FocusManager.instance.primaryFocus?.unfocus();
                 final isConnected =
@@ -110,7 +107,7 @@ class MoreLoginOptionsButton extends StatelessWidget {
                   return;
                 }
                 context.read<LoginBloc>().add(
-                  SelectLoginSignupTypeEvent(LoginType.APPLE),
+                  SelectLoginSignupTypeEvent(.APPLE),
                 );
                 context.read<LoginBloc>().add(LoginWithAppleEvent());
               },
@@ -123,8 +120,8 @@ class MoreLoginOptionsButton extends StatelessWidget {
                 : context.localization.sign_up,
             shouldSetFullWidth: true,
             foregroundColor: context.currentTheme.textNeutralPrimary,
-            style: AppButtonStyle.outline,
-            size: AppButtonSize.extraLarge,
+            style: .outline,
+            size: .extraLarge,
             backgroundColor: context.currentTheme.bgSurfaceBase2,
             onPressed: () {
               context.read<LoginBloc>().add(

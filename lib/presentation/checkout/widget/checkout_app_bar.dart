@@ -7,7 +7,6 @@ import 'package:skelter/presentation/checkout/bloc/checkout_bloc.dart';
 import 'package:skelter/presentation/checkout/bloc/checkout_events.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class CheckoutAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CheckoutAppBar({super.key});
@@ -23,7 +22,7 @@ class CheckoutAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? AppButton.icon(
               iconData: TablerIcons.arrow_left,
               iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-              size: AppButtonSize.extraLarge,
+              size: .extraLarge,
               onPressed: () {
                 if (canGoBack) {
                   context.read<CheckoutBloc>().add(
@@ -39,7 +38,7 @@ class CheckoutAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 }
 
 class AppBarTitleText extends StatelessWidget {

@@ -52,10 +52,10 @@ void main() {
       'Add Profile Picture Screen renders correctly with no picture',
       (tester) async {
         final loginBloc = MockLoginBloc();
-        when(() => loginBloc.state).thenReturn(LoginState.test());
+        when(() => loginBloc.state).thenReturn(.test());
 
         final signupBloc = MockSignupBloc();
-        when(() => signupBloc.state).thenReturn(SignupState.test());
+        when(() => signupBloc.state).thenReturn(.test());
 
         await tester.runWidgetTest(
           child: AddProfilePictureScreen(loginBloc: loginBloc),
@@ -76,18 +76,18 @@ void main() {
       pumpBeforeTest: precacheImages,
       builder: () {
         final loginBlocNoPicture = MockLoginBloc();
-        when(() => loginBlocNoPicture.state).thenReturn(LoginState.test());
+        when(() => loginBlocNoPicture.state).thenReturn(.test());
 
         final signupBlocNoPicture = MockSignupBloc();
         when(() => signupBlocNoPicture.state)
-            .thenReturn(SignupState.test(isDoneProfilePicEditing: false));
+            .thenReturn(.test(isDoneProfilePicEditing: false));
 
         final loginBlocWithPicture = MockLoginBloc();
-        when(() => loginBlocWithPicture.state).thenReturn(LoginState.test());
+        when(() => loginBlocWithPicture.state).thenReturn(.test());
 
         final signupBlocDoneEditing = MockSignupBloc();
         when(() => signupBlocDoneEditing.state).thenReturn(
-          SignupState.test(
+          .test(
             isDoneProfilePicEditing: true,
             selectedProfilePicture: File(Assets.test.images.testImage.path),
           ),

@@ -19,7 +19,7 @@ class NotificationCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: .start,
           children: [
-            if (notificationModel.notificationType == NotificationType.image)
+            if (notificationModel.notificationType == .image)
               NotificationLeadingImageWidget(
                 notificationModel: notificationModel,
               )

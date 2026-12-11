@@ -47,7 +47,7 @@ class _ZipCodeTextFieldState extends State<ZipCodeTextField> {
             errorMaxLines: 2,
             counterText: '',
           ),
-          keyboardType: TextInputType.number,
+          keyboardType: .number,
           textInputAction: .next,
           maxLength: 50,
         ),
@@ -60,7 +60,7 @@ class _ZipCodeTextFieldState extends State<ZipCodeTextField> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

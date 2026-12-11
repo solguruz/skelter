@@ -40,7 +40,7 @@ void main() {
   group('Login With Email Screen', () {
     testWidgets('Login With Email Screen renders correctly', (tester) async {
       final loginBloc = MockLoginBloc();
-      when(() => loginBloc.state).thenReturn(LoginState.test());
+      when(() => loginBloc.state).thenReturn(.test());
 
       await tester.runWidgetTest(
         child: LoginWithEmailPasswordScreen(loginBloc: loginBloc),
@@ -57,16 +57,13 @@ void main() {
       fileName: 'login_with_email_screen',
       builder: () {
         final loginBlocEmpty = MockLoginBloc();
-        when(() => loginBlocEmpty.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(),
-          ),
-        );
+        when(() => loginBlocEmpty.state)
+            .thenReturn(.test(emailPasswordLoginState: .test()));
 
         final loginBlocFilled = MockLoginBloc();
         when(() => loginBlocFilled.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: 'test@example.com',
               password: 'password123',
             ),
@@ -75,8 +72,8 @@ void main() {
 
         final loginBlocPasswordVisible = MockLoginBloc();
         when(() => loginBlocPasswordVisible.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               password: 'password123',
               isPasswordVisible: true,
             ),
@@ -85,8 +82,8 @@ void main() {
 
         final loginBlocEmailError = MockLoginBloc();
         when(() => loginBlocEmailError.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: 'invalid-email',
               password: 'password123',
               emailErrorMessage: 'Invalid email format',
@@ -96,8 +93,8 @@ void main() {
 
         final loginBlocPasswordError = MockLoginBloc();
         when(() => loginBlocPasswordError.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: 'test@example.com',
               password: 'short',
               passwordErrorMessage: 'Password must be at least 8 characters',
@@ -107,8 +104,8 @@ void main() {
 
         final loginBlocWithErrors = MockLoginBloc();
         when(() => loginBlocWithErrors.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: 'invalid-email',
               password: 'short',
               emailErrorMessage: 'Invalid email format',
@@ -165,16 +162,13 @@ void main() {
       fileName: 'login_email_button',
       builder: () {
         final loginBlocDisabled = MockLoginBloc();
-        when(() => loginBlocDisabled.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(),
-          ),
-        );
+        when(() => loginBlocDisabled.state)
+            .thenReturn(.test(emailPasswordLoginState: .test()));
 
         final loginBlocEnabled = MockLoginBloc();
         when(() => loginBlocEnabled.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email: 'test@example.com',
               password: 'password123',
             ),

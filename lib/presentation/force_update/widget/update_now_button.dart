@@ -6,7 +6,6 @@ import 'package:skelter/presentation/force_update/constants/force_update_constan
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class UpdateNowButton extends StatelessWidget {
@@ -18,7 +17,7 @@ class UpdateNowButton extends StatelessWidget {
       label: context.localization.update_now,
       foregroundColor: context.currentTheme.textNeutralLight,
       shouldSetFullWidth: true,
-      size: AppButtonSize.extraLarge,
+      size: .extraLarge,
       onPressed: () async {
         await _launchAppStore(context);
       },
@@ -29,16 +28,16 @@ class UpdateNowButton extends StatelessWidget {
     Uri url;
 
     if (Platform.isIOS) {
-      url = Uri.parse(kAppStoreBaseUrl);
+      url = .parse(kAppStoreBaseUrl);
     } else if (Platform.isAndroid) {
-      url = Uri.parse(kPlayStoreBaseUrl);
+      url = .parse(kPlayStoreBaseUrl);
     } else {
       context.showSnackBar(context.localization.platform_not_supported);
       return;
     }
 
     if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
+      await launchUrl(url, mode: .externalApplication);
     } else {
       context.showSnackBar(context.localization.could_not_launch_store_link);
     }

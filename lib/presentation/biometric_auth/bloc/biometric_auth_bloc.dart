@@ -12,8 +12,7 @@ class BiometricAuthBloc extends Bloc<BiometricAuthEvent, BiometricAuthState> {
   final LocalAuthService _localAuthService = sl();
   final AppLocalizations localizations;
 
-  BiometricAuthBloc({required this.localizations})
-    : super(const BiometricAuthState.initial()) {
+  BiometricAuthBloc({required this.localizations}) : super(const .initial()) {
     _setupEventListeners();
   }
 
@@ -47,7 +46,7 @@ class BiometricAuthBloc extends Bloc<BiometricAuthEvent, BiometricAuthState> {
           localizations,
         );
 
-        if (biometricAuthStatus == BiometricAuthStatus.notSupported) {
+        if (biometricAuthStatus == .notSupported) {
           await HapticFeedbackUtil.error();
           emit(
             IsBiometricAuthNotSupportedState(
@@ -58,18 +57,18 @@ class BiometricAuthBloc extends Bloc<BiometricAuthEvent, BiometricAuthState> {
           return;
         }
 
-        if (biometricAuthStatus == BiometricAuthStatus.tooManyAttempts) {
+        if (biometricAuthStatus == .tooManyAttempts) {
           await HapticFeedbackUtil.error();
           emit(BioMetricsTooManyAttemptState(state));
           return;
         }
 
-        if (biometricAuthStatus == BiometricAuthStatus.notEnrolled) {
+        if (biometricAuthStatus == .notEnrolled) {
           emit(BiometricAuthNotEnrolledState(state));
           return;
         }
 
-        if (biometricAuthStatus == BiometricAuthStatus.success) {
+        if (biometricAuthStatus == .success) {
           await HapticFeedbackUtil.success();
           await Prefs.setBool(PrefKeys.kIsBiometricEnabled, value: true);
           emit(IsBiometricAuthEnabledState(state, isBiometricEnrolled: true));
@@ -84,13 +83,13 @@ class BiometricAuthBloc extends Bloc<BiometricAuthEvent, BiometricAuthState> {
           localizations,
         );
 
-        if (biometricAuthStatus == BiometricAuthStatus.tooManyAttempts) {
+        if (biometricAuthStatus == .tooManyAttempts) {
           await HapticFeedbackUtil.error();
           emit(BioMetricsTooManyAttemptState(state));
           return;
         }
 
-        if (biometricAuthStatus == BiometricAuthStatus.success) {
+        if (biometricAuthStatus == .success) {
           await HapticFeedbackUtil.warning();
           await Prefs.setBool(PrefKeys.kIsBiometricEnabled, value: false);
           emit(IsBiometricAuthEnabledState(state, isBiometricEnrolled: false));

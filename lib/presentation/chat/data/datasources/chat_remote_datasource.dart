@@ -116,7 +116,7 @@ class ChatRemoteDatasourceImpl with ChatRemoteDatasource {
     } on FirebaseException catch (e) {
       throw APIException(
         message: e.message ?? 'Failed to send message',
-        statusCode: int.tryParse(e.code) ?? 500,
+        statusCode: .tryParse(e.code) ?? 500,
       );
     } catch (e) {
       throw APIException(message: e.toString(), statusCode: 505);
@@ -136,7 +136,7 @@ class ChatRemoteDatasourceImpl with ChatRemoteDatasource {
     } on FirebaseException catch (e) {
       throw APIException(
         message: e.message ?? 'Failed to upsert user document',
-        statusCode: int.tryParse(e.code) ?? 500,
+        statusCode: .tryParse(e.code) ?? 500,
       );
     } catch (e) {
       throw APIException(message: e.toString(), statusCode: 505);
@@ -150,7 +150,7 @@ class ChatRemoteDatasourceImpl with ChatRemoteDatasource {
     } on FirebaseException catch (e) {
       throw APIException(
         message: e.message ?? 'Failed to delete user document',
-        statusCode: int.tryParse(e.code) ?? 500,
+        statusCode: .tryParse(e.code) ?? 500,
       );
     } catch (e) {
       throw APIException(message: e.toString(), statusCode: 505);

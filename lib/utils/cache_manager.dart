@@ -19,7 +19,7 @@ class CacheManager {
     final store = FileCacheStore(_cacheDirectoryPath);
     _defaultCacheOptions = CacheOptions(
       store: store,
-      policy: CachePolicy.forceCache,
+      policy: .forceCache,
       maxStale: const Duration(hours: 1),
       // hitCacheOnErrorCodes: [304], // Enable Smart Cache: Returns cached data
       // when the server responds with 304 (Not Modified).
@@ -34,7 +34,7 @@ class CacheManager {
   CacheOptions get defaultCacheOptions => _defaultCacheOptions;
 
   CacheOptions noCacheOptions() {
-    return _defaultCacheOptions.copyWith(policy: CachePolicy.noCache);
+    return _defaultCacheOptions.copyWith(policy: .noCache);
   }
 
   CacheOptions customCacheOptions({

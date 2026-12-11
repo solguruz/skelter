@@ -13,43 +13,43 @@ class AppConfig {
     const flavor = String.fromEnvironment(_app_flavor, defaultValue: _prod);
     switch (flavor.toLowerCase()) {
       case _dev:
-        return AppFlavor.dev;
+        return .dev;
       case _stage:
-        return AppFlavor.stage;
+        return .stage;
       default:
-        return AppFlavor.prod;
+        return .prod;
     }
   }
 
   static String get baseUrl {
     switch (appFlavor) {
-      case AppFlavor.dev:
+      case .dev:
         return dotenv.env['DEV_API_BASE_URL'] ?? '';
-      case AppFlavor.stage:
+      case .stage:
         return dotenv.env['STAGE_API_BASE_URL'] ?? '';
-      case AppFlavor.prod:
+      case .prod:
         return dotenv.env['PROD_API_BASE_URL'] ?? '';
     }
   }
 
   static String getDioCertHash() {
     switch (appFlavor) {
-      case AppFlavor.dev:
+      case .dev:
         return dotenv.env['CERT_HASH_DEV']?.trim() ?? '';
-      case AppFlavor.stage:
+      case .stage:
         return dotenv.env['CERT_HASH_STAGE']?.trim() ?? '';
-      case AppFlavor.prod:
+      case .prod:
         return dotenv.env['CERT_HASH_PROD']?.trim() ?? '';
     }
   }
 
   static String getClarityProjectId() {
     switch (appFlavor) {
-      case AppFlavor.stage:
+      case .stage:
         return dotenv.env['CLARITY_PROJECT_ID_STAGE']?.trim() ?? '';
-      case AppFlavor.prod:
+      case .prod:
         return dotenv.env['CLARITY_PROJECT_ID_PROD']?.trim() ?? '';
-      case AppFlavor.dev:
+      case .dev:
         // Note: Dev flavor — Clarity analytics excluded
         return '';
     }

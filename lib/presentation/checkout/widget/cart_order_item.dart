@@ -138,7 +138,7 @@ class CartOrderItem extends StatelessWidget {
                   children: [
                     SvgPicture.asset(
                       Assets.icons.deliveryParcel,
-                      colorFilter: ColorFilter.mode(
+                      colorFilter: .mode(
                         context.currentTheme.bgBrandDefault,
                         .srcIn,
                       ),

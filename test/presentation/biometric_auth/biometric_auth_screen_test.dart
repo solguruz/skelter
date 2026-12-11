@@ -71,13 +71,12 @@ void main() {
     testWidgets('BiometricAuthScreen', (tester) async {
       final biometricAuthBloc = MockBiometricAuthBloc();
 
-      when(
-        () => biometricAuthBloc.state,
-      ).thenReturn(const BiometricAuthState.test(isBiometricSupported: true));
+      when(() => biometricAuthBloc.state)
+          .thenReturn(const .test(isBiometricSupported: true));
 
       whenListen(
         biometricAuthBloc,
-        Stream.value(const BiometricAuthState.test(isBiometricSupported: true)),
+        .value(const BiometricAuthState.test(isBiometricSupported: true)),
         initialState: const BiometricAuthState.test(isBiometricSupported: true),
       );
 
@@ -166,7 +165,7 @@ void main() {
           final biometricAuthBloc = MockBiometricAuthBloc();
 
           final biometricAuthState = IsBiometricAuthEnabledState(
-            const BiometricAuthState.test(isBiometricSupported: true),
+            const .test(isBiometricSupported: true),
             isBiometricEnrolled: true,
           );
 
@@ -200,7 +199,7 @@ void main() {
           final biometricAuthBloc = MockBiometricAuthBloc();
 
           final biometricAuthState = IsBiometricAuthEnabledState(
-            const BiometricAuthState.test(isBiometricSupported: true),
+            const .test(isBiometricSupported: true),
             isBiometricEnrolled: false,
           );
 
@@ -242,16 +241,15 @@ void main() {
           // Emit state to trigger the bottom sheet.
           streamController.add(
             BiometricAuthNotEnrolledState(
-              const BiometricAuthState.test(isBiometricSupported: true),
+              const .test(isBiometricSupported: true),
             ),
           );
           await tester.pumpAndSettle();
         },
         builder: () {
           // Set initial state
-          when(() => biometricAuthBloc.state).thenReturn(
-            const BiometricAuthState.test(isBiometricSupported: true),
-          );
+          when(() => biometricAuthBloc.state)
+              .thenReturn(const .test(isBiometricSupported: true));
 
           // Mock the stream
           whenListen(

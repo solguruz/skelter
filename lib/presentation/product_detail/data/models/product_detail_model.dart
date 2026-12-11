@@ -38,7 +38,7 @@ class ProductDetailModel extends ProductDetail {
   }
 
   factory ProductDetailModel.fromJson(String source) =>
-      ProductDetailModel.fromMap(jsonDecode(source) as DataMap);
+      .fromMap(jsonDecode(source) as DataMap);
 
   factory ProductDetailModel.fromMap(DataMap map) => ProductDetailModel(
     id: map['id'] as String,

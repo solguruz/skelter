@@ -41,8 +41,8 @@ class InvoicePreviewBody extends StatelessWidget {
       canDebug: false,
       scrollViewDecoration: const BoxDecoration(color: AppColors.white),
       pdfPreviewPageDecoration: const BoxDecoration(color: AppColors.white),
-      previewPageMargin: EdgeInsets.zero,
-      padding: EdgeInsets.zero,
+      previewPageMargin: .zero,
+      padding: .zero,
     );
   }
 }

@@ -54,7 +54,7 @@ void main() {
         'should emit not supported state when biometric not supported',
         build: () {
           when(() => mockLocalAuthService.authenticate(any()))
-              .thenAnswer((_) async => BiometricAuthStatus.notSupported);
+              .thenAnswer((_) async => .notSupported);
           return bloc;
         },
         act: (bloc) =>
@@ -66,7 +66,7 @@ void main() {
         'should emit too many attempts state',
         build: () {
           when(() => mockLocalAuthService.authenticate(any()))
-              .thenAnswer((_) async => BiometricAuthStatus.tooManyAttempts);
+              .thenAnswer((_) async => .tooManyAttempts);
           return bloc;
         },
         act: (bloc) =>
@@ -78,7 +78,7 @@ void main() {
         'should emit not enrolled state when not enrolled',
         build: () {
           when(() => mockLocalAuthService.authenticate(any()))
-              .thenAnswer((_) async => BiometricAuthStatus.notEnrolled);
+              .thenAnswer((_) async => .notEnrolled);
           return bloc;
         },
         act: (bloc) =>
@@ -90,7 +90,7 @@ void main() {
         'should emit disabled and failure on cancelled auth',
         build: () {
           when(() => mockLocalAuthService.authenticate(any()))
-              .thenAnswer((_) async => BiometricAuthStatus.cancelled);
+              .thenAnswer((_) async => .cancelled);
           return bloc;
         },
         act: (bloc) =>
@@ -111,7 +111,7 @@ void main() {
         'should emit too many attempts when disabling',
         build: () {
           when(() => mockLocalAuthService.authenticate(any()))
-              .thenAnswer((_) async => BiometricAuthStatus.tooManyAttempts);
+              .thenAnswer((_) async => .tooManyAttempts);
           return bloc;
         },
         act: (bloc) =>
@@ -123,7 +123,7 @@ void main() {
         'should emit failure on failed auth for disable',
         build: () {
           when(() => mockLocalAuthService.authenticate(any()))
-              .thenAnswer((_) async => BiometricAuthStatus.error);
+              .thenAnswer((_) async => .error);
           return bloc;
         },
         act: (bloc) =>

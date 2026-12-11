@@ -6,7 +6,6 @@ import 'package:skelter/core/errors/failure.dart';
 import 'package:skelter/presentation/feedback/data/datasources/feedback_remote_datasource.dart';
 import 'package:skelter/presentation/feedback/data/models/feedback_model.dart';
 import 'package:skelter/presentation/feedback/data/repositories/feedback_repository_impl.dart';
-import 'package:skelter/presentation/feedback/enum/feedback_category.dart';
 
 class MockFeedbackRemoteDatasource extends Mock
     implements FeedbackRemoteDatasource {}
@@ -24,7 +23,7 @@ void main() {
         email: 'test@test.com',
         phoneNumber: '+1234567890',
         rating: 4.0,
-        category: FeedbackCategory.suggestion,
+        category: .suggestion,
         message: 'Test message',
         createdAt: DateTime(2024, 1, 15),
       ),
@@ -47,7 +46,7 @@ void main() {
         email: 'john@example.com',
         phoneNumber: '+1234567890',
         rating: 4.5,
-        category: FeedbackCategory.suggestion,
+        category: .suggestion,
         message: 'Great app!',
       );
 
@@ -70,7 +69,7 @@ void main() {
           email: 'john@example.com',
           phoneNumber: '+1234567890',
           rating: 4.5,
-          category: FeedbackCategory.suggestion,
+          category: .suggestion,
           message: 'Great app!',
         );
 
@@ -98,7 +97,7 @@ void main() {
           email: 'john@example.com',
           phoneNumber: '+1234567890',
           rating: 4.5,
-          category: FeedbackCategory.suggestion,
+          category: .suggestion,
           message: 'Great app!',
         );
 

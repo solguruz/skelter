@@ -18,7 +18,7 @@ class SetDefaultAddress extends StatelessWidget {
             color: context.currentTheme.strokeNeutralLight200,
             width: 2,
           ),
-          visualDensity: VisualDensity.compact,
+          visualDensity: .compact,
           materialTapTargetSize: .shrinkWrap,
           activeColor: context.currentTheme.bgBrandDefault,
         ),

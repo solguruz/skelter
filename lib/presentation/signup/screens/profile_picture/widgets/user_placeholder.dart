@@ -29,7 +29,7 @@ class UserPlaceholder extends StatelessWidget {
       ),
       child: Container(
         padding: const EdgeInsets.all(4),
-        alignment: Alignment.center,
+        alignment: .center,
         decoration: BoxDecoration(
           shape: .circle,
           color: context.currentTheme.bgShadesWhite,

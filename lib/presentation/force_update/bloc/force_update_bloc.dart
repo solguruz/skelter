@@ -4,11 +4,7 @@ import 'package:skelter/presentation/force_update/bloc/force_update_state.dart';
 
 class ForceUpdateBloc extends Bloc<ForceUpdateEvent, ForceUpdateState> {
   ForceUpdateBloc({required bool isMandatoryUpdate})
-    : super(
-        const ForceUpdateState.initial().copyWith(
-          isMandatoryUpdate: isMandatoryUpdate,
-        ),
-      ) {
+    : super(const .initial().copyWith(isMandatoryUpdate: isMandatoryUpdate)) {
     _setupEventListener();
   }
 

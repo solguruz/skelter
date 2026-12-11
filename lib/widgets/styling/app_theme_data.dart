@@ -6,7 +6,7 @@ enum AppThemeEnum { DarkTheme, LightTheme }
 class AppThemesData {
   static final Map<AppThemeEnum, ThemeData> themeData =
       <AppThemeEnum, ThemeData>{
-        AppThemeEnum.LightTheme: ThemeData(
+        .LightTheme: ThemeData(
           splashFactory: NoSplash.splashFactory,
           useMaterial3: false,
           brightness: .light,
@@ -16,7 +16,7 @@ class AppThemesData {
           ),
           scaffoldBackgroundColor: AppColors.bgSurfaceBase,
         ),
-        AppThemeEnum.DarkTheme: ThemeData(
+        .DarkTheme: ThemeData(
           splashFactory: NoSplash.splashFactory,
           brightness: .dark,
           useMaterial3: false,

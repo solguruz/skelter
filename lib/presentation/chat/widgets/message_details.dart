@@ -32,8 +32,8 @@ class MessageDetails extends StatelessWidget {
             decoration: BoxDecoration(
               color: context.currentTheme.bgBrandDefault,
               borderRadius: const BorderRadius.horizontal(
-                left: Radius.circular(8),
-                right: Radius.circular(8),
+                left: .circular(8),
+                right: .circular(8),
               ),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2),

@@ -14,7 +14,6 @@ import 'package:skelter/i18n/app_localizations.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/login/screens/login_with_phone_number/login_with_phone_number_screen.dart';
 import 'package:skelter/presentation/login/widgets/login_app_bar.dart';
-import 'package:skelter/presentation/signup/enum/user_details_input_status.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_bloc.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_event.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_state.dart';
@@ -100,7 +99,7 @@ class _VerifyEmailScreenBodyState extends State<_VerifyEmailScreenBody> {
       },
       child: FGBGNotifier(
         onEvent: (FGBGType type) {
-          if (type == FGBGType.foreground) {
+          if (type == .foreground) {
             checkIfEmailVerified(context);
           } else {
             _verificationListenTimer?.cancel();
@@ -150,9 +149,7 @@ class _VerifyEmailScreenBodyState extends State<_VerifyEmailScreenBody> {
     await _firebaseAuth.currentUser?.reload();
     if (_isEmailVerified()) {
       context.read<VerifyEmailBloc>().add(
-        const ChangeUserDetailsInputStatusEvent(
-          status: UserDetailsInputStatus.inProgress,
-        ),
+        const ChangeUserDetailsInputStatusEvent(status: .inProgress),
       );
       if (widget.isSignUp) {
         await context.read<VerifyEmailBloc>().storeLoginDetailsInPrefs(
@@ -166,16 +163,14 @@ class _VerifyEmailScreenBodyState extends State<_VerifyEmailScreenBody> {
   }
 
   void _startTimerForVerificationListen() {
-    _verificationListenTimer = Timer.periodic(const Duration(seconds: 5), (
-      timer,
-    ) {
+    _verificationListenTimer = .periodic(const Duration(seconds: 5), (timer) {
       checkIfEmailVerified(context);
     });
   }
 
   void _startTimerForResendVerificationEmail() {
     if (!mounted) return;
-    _resendVerificationMailTimer = Timer.periodic(const Duration(seconds: 1), (
+    _resendVerificationMailTimer = .periodic(const Duration(seconds: 1), (
       timer,
     ) {
       final timeLeft =

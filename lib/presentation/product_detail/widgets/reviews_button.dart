@@ -4,7 +4,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class ReviewsButton extends StatelessWidget {
   const ReviewsButton({super.key});
@@ -17,10 +16,10 @@ class ReviewsButton extends StatelessWidget {
         label: context.localization.view_product_reviews,
         foregroundColor: context.currentTheme.textNeutralLight,
         backgroundColor: context.currentTheme.bgBrandDefault,
-        size: AppButtonSize.extraLarge,
+        size: .extraLarge,
         leftIcon: TablerIcons.star,
         isLeftIconAttachedToText: true,
-        paddingOverride: EdgeInsets.zero,
+        paddingOverride: .zero,
         onPressed: () {
           context.showSnackBar('View product reviews');
         },

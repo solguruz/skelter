@@ -12,7 +12,7 @@ class SecureStorageService {
 
   SecureStorageService._();
 
-  static final SecureStorageService _instance = SecureStorageService._();
+  static final SecureStorageService _instance = ._();
 
   static const _true = 'true';
   static const _false = 'false';

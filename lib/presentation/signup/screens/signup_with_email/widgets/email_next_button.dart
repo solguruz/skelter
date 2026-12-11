@@ -7,8 +7,6 @@ import 'package:skelter/presentation/signup/bloc/signup_event.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/validators/validators.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
 
 class EmailNextButton extends StatelessWidget {
   const EmailNextButton({super.key});
@@ -27,8 +25,8 @@ class EmailNextButton extends StatelessWidget {
       label: context.localization.next,
       foregroundColor: context.currentTheme.textNeutralLight,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
-      state: email.isNotEmpty ? AppButtonState.normal : AppButtonState.disabled,
+      size: .large,
+      state: email.isNotEmpty ? .normal : .disabled,
       isLoading: isLoading,
       onPressed: () {
         FocusManager.instance.primaryFocus?.unfocus();

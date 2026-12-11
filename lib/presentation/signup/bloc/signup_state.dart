@@ -59,12 +59,12 @@ class SignupState with EquatableMixin {
     return SignupState(
       handle: '',
       handleErrorMessage: null,
-      handleNameStatus: HandleNameStatus.unknown,
+      handleNameStatus: .unknown,
       shouldShowHandleInputSuffix: false,
       isDoneProfilePicEditing: false,
       isLoading: false,
       selectedProfilePicture: null,
-      selectedLoginSignupType: LoginType.PHONE,
+      selectedLoginSignupType: .PHONE,
       email: '',
       password: '',
       confirmPassword: '',
@@ -78,7 +78,7 @@ class SignupState with EquatableMixin {
       hasSpecialCharacterInPassword: false,
       resendVerificationEmailTimeLeft:
           VerifyEmailScreen.kResendVerificationEmailMaxSeconds,
-      userDetailsInputStatus: UserDetailsInputStatus.none,
+      userDetailsInputStatus: .none,
       authenticationErrorMessage: '',
     );
   }
@@ -212,12 +212,12 @@ class SignupState with EquatableMixin {
     return SignupState(
       handle: handle ?? '',
       handleErrorMessage: handleErrorMessage,
-      handleNameStatus: handleNameStatus ?? HandleNameStatus.unknown,
+      handleNameStatus: handleNameStatus ?? .unknown,
       shouldShowHandleInputSuffix: shouldShowHandleInputSuffix ?? false,
       isDoneProfilePicEditing: isDoneProfilePicEditing ?? false,
       isLoading: isLoading ?? false,
       selectedProfilePicture: selectedProfilePicture,
-      selectedLoginSignupType: LoginType.PHONE,
+      selectedLoginSignupType: .PHONE,
       email: email ?? '',
       password: password ?? '',
       confirmPassword: confirmPassword ?? '',
@@ -232,8 +232,7 @@ class SignupState with EquatableMixin {
       resendVerificationEmailTimeLeft:
           resendVerificationEmailTimeLeft ??
           VerifyEmailScreen.kResendVerificationEmailMaxSeconds,
-      userDetailsInputStatus:
-          userDetailsInputStatus ?? UserDetailsInputStatus.none,
+      userDetailsInputStatus: userDetailsInputStatus ?? .none,
       authenticationErrorMessage: authenticationErrorMessage ?? '',
     );
   }

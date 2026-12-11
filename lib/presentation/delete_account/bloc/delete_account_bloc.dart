@@ -15,7 +15,7 @@ class DeleteAccountBloc extends Bloc<DeleteAccountEvent, DeleteAccountState> {
   final FirebaseAuthService _firebaseAuthService = sl();
   final PerformanceMonitoringService _performanceService = sl();
 
-  DeleteAccountBloc() : super(const DeleteAccountState.initial()) {
+  DeleteAccountBloc() : super(const .initial()) {
     _setupEventListeners();
   }
 

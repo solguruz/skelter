@@ -7,7 +7,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/routes.gr.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
@@ -33,20 +32,20 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         AppButton.icon(
           onPressed: () => context.pushRoute(const NotificationsRoute()),
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           iconData: TablerIcons.bell,
           iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
         ),
         AppButton.icon(
           iconData: TablerIcons.message,
           iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           onPressed: () => context.pushRoute(const ChatRoute()),
         ),
         AppButton.icon(
           iconData: TablerIcons.info_circle,
           iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           onPressed: () => context.pushRoute(const EmptyViewsRoute()),
         ),
       ],
@@ -55,5 +54,5 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 }

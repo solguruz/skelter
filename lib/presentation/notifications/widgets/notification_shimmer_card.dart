@@ -30,7 +30,7 @@ class NotificationShimmerCard extends StatelessWidget {
                 children: [
                   ShimmerText(width: MediaQuery.of(context).size.width * 0.3),
                   const SizedBox(height: 4.0),
-                  const ShimmerText(width: double.infinity),
+                  const ShimmerText(width: .infinity),
                   const SizedBox(height: 4.0),
                   ShimmerText(width: MediaQuery.of(context).size.width * 0.2),
                 ],
