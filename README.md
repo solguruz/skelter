@@ -7,7 +7,7 @@
 
 ![Flutter](https://img.shields.io/badge/Flutter-v3.50.2-blue?logo=flutter)
 ![Dart](https://img.shields.io/badge/Dart-3.14.2-blue?logo=dart)
-![Version](https://img.shields.io/badge/Version-1.0.6-blue)
+![Version](https://img.shields.io/badge/Version-1.0.7-blue)
 ![Apache](https://img.shields.io/badge/license-Apache-purple.svg)
 <br/>
 ![Quality Gate Status](https://sonarqube.solz.me/api/project_badges/measure?project=Skelter-Flutter&metric=alert_status&token=sqb_85d4c55a7bc25fe595483b116c4cf8f58723cb10)
