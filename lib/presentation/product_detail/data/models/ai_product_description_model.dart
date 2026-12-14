@@ -22,7 +22,7 @@ class AIProductDescriptionModel extends AIProductDescription {
     return AIProductDescriptionModel(
       productId: map['productId'] as String,
       generatedDescription: map['generatedDescription'] as String,
-      generatedAt: DateTime.parse(map['generatedAt'] as String),
+      generatedAt: .parse(map['generatedAt'] as String),
       isPersonalized: map['isPersonalized'] as bool? ?? false,
     );
   }
@@ -44,7 +44,7 @@ class AIProductDescriptionModel extends AIProductDescription {
     return AIProductDescriptionModel(
       productId: productId,
       generatedDescription: generatedText,
-      generatedAt: DateTime.now(),
+      generatedAt: .now(),
       isPersonalized: isPersonalized,
     );
   }

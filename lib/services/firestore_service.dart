@@ -6,7 +6,7 @@ import 'package:skelter/utils/typedef.dart';
 
 class FirestoreService {
   FirestoreService({FirebaseFirestore? firestore})
-    : _firestore = firestore ?? FirebaseFirestore.instance;
+    : _firestore = firestore ?? .instance;
 
   final FirebaseFirestore _firestore;
 
@@ -249,7 +249,7 @@ class FirestoreService {
     debugPrint('FirestoreService error: $errorMessage');
     throw APIException(
       message: errorMessage,
-      statusCode: int.tryParse(e.code) ?? 500,
+      statusCode: .tryParse(e.code) ?? 500,
     );
   }
 }

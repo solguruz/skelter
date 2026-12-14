@@ -96,10 +96,10 @@ class _FeedbackMessageSectionState extends State<FeedbackMessageSection> {
               focusedErrorBorder: buildOutlineInputBorder(isErrorBorder: true),
             ),
             maxLines: 5,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
+            autovalidateMode: .onUserInteraction,
             validator: (value) =>
                 maxLengthValidator(value, kFeedbackMessageMaxLength, context),
-            keyboardType: TextInputType.multiline,
+            keyboardType: .multiline,
           ),
         ),
       ],
@@ -111,7 +111,7 @@ class _FeedbackMessageSectionState extends State<FeedbackMessageSection> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

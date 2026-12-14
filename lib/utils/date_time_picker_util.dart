@@ -4,7 +4,7 @@ import 'package:timezone/timezone.dart' as tz;
 class DateTimePickerUtil {
   DateTimePickerUtil._();
 
-  static DateTime get _now => DateTime.now();
+  static DateTime get _now => .now();
 
   /// Returns the earliest selectable date, defaults to 5 years ago.
   static DateTime _defaultFirstDate(DateTime? date) =>
@@ -101,7 +101,7 @@ class DateTimePickerUtil {
 
     final pickedTime = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay.fromDateTime(initialDateTime ?? _now),
+      initialTime: .fromDateTime(initialDateTime ?? _now),
     );
 
     if (pickedTime == null) return;
@@ -129,7 +129,7 @@ class DateTimePickerUtil {
   }) async {
     final pickedTime = await showTimePicker(
       context: context,
-      initialTime: initialTime ?? TimeOfDay.now(),
+      initialTime: initialTime ?? .now(),
       helpText: helpText,
     );
 

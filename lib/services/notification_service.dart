@@ -30,9 +30,9 @@ class NotificationService {
   final defaultNotificationTitle = 'New Notification';
   final defaultNotificationBody = '';
 
-  static final NotificationService instance = NotificationService._();
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  static final NotificationService instance = ._();
+  final FirebaseMessaging _firebaseMessaging = .instance;
+  final FirebaseAuth _firebaseAuth = .instance;
   final AwesomeNotifications _awesomeNotifications = AwesomeNotifications();
 
   final _onNotificationTapController = StreamController<Map<String, dynamic>>();
@@ -63,7 +63,7 @@ class NotificationService {
         channelDescription: basicChannelDescription,
         ledColor: AppColors.white,
         defaultColor: AppColors.brand500,
-        importance: NotificationImportance.High,
+        importance: .High,
         channelShowBadge: true,
         playSound: true,
         soundSource: basicChannelSound,
@@ -75,7 +75,7 @@ class NotificationService {
         channelDescription: reminderChannelDescription,
         ledColor: AppColors.white,
         defaultColor: AppColors.brand500,
-        importance: NotificationImportance.High,
+        importance: .High,
         channelShowBadge: true,
         playSound: true,
         soundSource: reminderChannelSound,
@@ -186,11 +186,9 @@ class NotificationService {
         body: notification?.body ?? defaultNotificationBody,
         payload: data?.cast(),
         bigPicture: imageUrl,
-        notificationLayout: imageUrl != null
-            ? NotificationLayout.BigPicture
-            : NotificationLayout.Default,
+        notificationLayout: imageUrl != null ? .BigPicture : .Default,
         wakeUpScreen: true,
-        category: NotificationCategory.Message,
+        category: .Message,
       ),
     );
   }
@@ -238,7 +236,7 @@ class NotificationService {
           title: reminder.title,
           body: reminder.description,
           wakeUpScreen: true,
-          category: NotificationCategory.Reminder,
+          category: .Reminder,
           autoDismissible: false,
         ),
         schedule: NotificationCalendar.fromDate(

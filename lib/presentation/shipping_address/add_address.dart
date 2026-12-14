@@ -12,8 +12,6 @@ import 'package:skelter/presentation/shipping_address/widgets/set_default_addres
 import 'package:skelter/presentation/shipping_address/widgets/state_dropdown.dart';
 import 'package:skelter/presentation/shipping_address/widgets/zip_code_text_field.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 @RoutePage()
 class AddAddressScreen extends StatelessWidget {
@@ -31,8 +29,8 @@ class AddAddressScreen extends StatelessWidget {
               crossAxisAlignment: .start,
               children: [
                 AppButton(
-                  style: AppButtonStyle.outline,
-                  size: AppButtonSize.extraLarge,
+                  style: .outline,
+                  size: .extraLarge,
                   label: context.localization.use_current_location,
                   leftIcon: TablerIcons.map_pin,
                   isLeftIconAttachedToText: true,

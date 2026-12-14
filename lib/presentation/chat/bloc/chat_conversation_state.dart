@@ -10,7 +10,7 @@ const Object _kChatConversationStateUnset = Object();
 
 class ChatConversationState extends Equatable {
   const ChatConversationState({
-    this.status = ChatConversationStatus.initial,
+    this.status = .initial,
     this.messages = const [],
     this.errorMessage,
     this.draft = '',
@@ -18,7 +18,7 @@ class ChatConversationState extends Equatable {
   });
 
   const ChatConversationState.initial()
-    : status = ChatConversationStatus.initial,
+    : status = .initial,
       messages = const [],
       errorMessage = null,
       draft = '',
@@ -26,7 +26,7 @@ class ChatConversationState extends Equatable {
 
   @visibleForTesting
   const ChatConversationState.test({
-    this.status = ChatConversationStatus.loaded,
+    this.status = .loaded,
     this.messages = const [],
     this.errorMessage,
     this.draft = '',

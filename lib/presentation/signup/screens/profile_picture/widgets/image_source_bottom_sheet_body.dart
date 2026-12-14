@@ -7,8 +7,6 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class ImageSourceBottomSheetBody extends StatelessWidget {
   const ImageSourceBottomSheetBody({
@@ -38,7 +36,7 @@ class ImageSourceBottomSheetBody extends StatelessWidget {
             _Camera(
               onCameraSelected: () async {
                 final XFile? xFile = await ImagePicker().pickImage(
-                  source: ImageSource.camera,
+                  source: .camera,
                 );
                 if (xFile == null) {
                   debugPrint('xFile = null');
@@ -52,7 +50,7 @@ class ImageSourceBottomSheetBody extends StatelessWidget {
               onGallerySelected: () async {
                 final XFile? xFile = await pickImageXFile(
                   screenName: ModalRoute.of(context)?.settings.name,
-                  source: ImageSource.gallery,
+                  source: .gallery,
                 );
                 if (xFile == null) {
                   debugPrint('Photo = null');
@@ -95,11 +93,11 @@ class ImageSourceBottomSheetBody extends StatelessWidget {
       sourcePath: path,
       uiSettings: [
         AndroidUiSettings(
-          cropStyle: CropStyle.circle,
+          cropStyle: .circle,
           aspectRatioPresets: [CropAspectRatioPreset.square],
         ),
         IOSUiSettings(
-          cropStyle: CropStyle.circle,
+          cropStyle: .circle,
           aspectRatioPresets: [CropAspectRatioPreset.square],
         ),
       ],
@@ -124,8 +122,8 @@ class _RemoveImage extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 1,
               child: AppButton(
-                style: AppButtonStyle.outline,
-                size: AppButtonSize.extraSmall,
+                style: .outline,
+                size: .extraSmall,
                 isIconButton: true,
                 iconData: TablerIcons.photo_x,
                 onPressed: onImageRemoved,
@@ -155,8 +153,8 @@ class _Gallery extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 1,
               child: AppButton(
-                style: AppButtonStyle.outline,
-                size: AppButtonSize.extraSmall,
+                style: .outline,
+                size: .extraSmall,
                 isIconButton: true,
                 iconData: TablerIcons.photo,
                 onPressed: () => onGallerySelected(),
@@ -186,8 +184,8 @@ class _Camera extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 1,
               child: AppButton(
-                style: AppButtonStyle.outline,
-                size: AppButtonSize.extraSmall,
+                style: .outline,
+                size: .extraSmall,
                 isIconButton: true,
                 iconData: TablerIcons.camera,
                 onPressed: () => onCameraSelected(),

@@ -8,11 +8,9 @@ import 'package:skelter/constants/constants.dart';
 import 'package:skelter/core/services/injection_container.dart';
 import 'package:skelter/i18n/app_localizations.dart';
 import 'package:skelter/presentation/chat/domain/usecases/create_chat_user_document.dart';
-import 'package:skelter/presentation/login/enum/enum_login_type.dart';
 import 'package:skelter/presentation/login/models/login_details.dart';
 import 'package:skelter/presentation/signup/bloc/signup_event.dart';
 import 'package:skelter/presentation/signup/bloc/signup_state.dart';
-import 'package:skelter/presentation/signup/enum/user_details_input_status.dart';
 import 'package:skelter/services/firebase_auth_services.dart';
 import 'package:skelter/services/performance_monitoring_service.dart';
 import 'package:skelter/shared_pref/pref_keys.dart';
@@ -26,7 +24,7 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
   final PerformanceMonitoringService _performanceService = sl();
   final AppLocalizations localizations;
 
-  SignupBloc({required this.localizations}) : super(SignupState.initial()) {
+  SignupBloc({required this.localizations}) : super(.initial()) {
     _setupEventListener();
   }
 
@@ -69,9 +67,7 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
     ChangeUserDetailsInputStatusEvent event,
     Emitter emit,
   ) {
-    emit(
-      state.copyWith(userDetailsInputStatus: UserDetailsInputStatus.inProgress),
-    );
+    emit(state.copyWith(userDetailsInputStatus: .inProgress));
   }
 
   void _onResetPasswordStateEvent(ResetPasswordStateEvent event, Emitter emit) {
@@ -124,7 +120,7 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
   ) {
     // If we are in the process of completing the user details,
     // we don’t want to reset the signup state on page closed.
-    if (state.userDetailsInputStatus != UserDetailsInputStatus.inProgress) {
+    if (state.userDetailsInputStatus != .inProgress) {
       emit(SignupState.initial());
     }
   }
@@ -279,11 +275,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
       return;
     }
     switch (state.selectedLoginSignupType) {
-      case LoginType.PHONE:
+      case .PHONE:
         await _performSignupWithPhone(firebaseCurrentUser, token);
-      case LoginType.EMAIL:
-      case LoginType.GOOGLE:
-      case LoginType.APPLE:
+      case .EMAIL:
+      case .GOOGLE:
+      case .APPLE:
         await _performSignupWithEmailOrSSO(firebaseCurrentUser, token);
     }
   }
@@ -379,7 +375,7 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
       onError(localizations.user_info_not_retrieved);
       return;
     }
-    if (loginType == LoginType.PHONE) {
+    if (loginType == .PHONE) {
       if (firebaseUser.phoneNumber.isNullOrEmpty()) {
         debugPrint('Authentication Current user phone number is null');
 
@@ -390,13 +386,13 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
       await _storeLoginDetailsInPrefs(firebaseUser);
       add(PhoneNumSignUpLoadingEvent(isLoading: false));
       add(NavigateToHomeScreenEvent());
-    } else if (loginType == LoginType.EMAIL) {
+    } else if (loginType == .EMAIL) {
       if (firebaseUser.email.isNullOrEmpty()) {
         onError(localizations.error_retrieving_email);
         return;
       }
-    } else if (loginType == LoginType.GOOGLE) {
-    } else if (loginType == LoginType.APPLE) {
+    } else if (loginType == .GOOGLE) {
+    } else if (loginType == .APPLE) {
     } else {
       debugPrint('Login/Signup type not specified');
       hideAllLoadingsAndShowError();

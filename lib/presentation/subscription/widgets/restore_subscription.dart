@@ -5,8 +5,6 @@ import 'package:skelter/presentation/subscription/bloc/subscription_bloc.dart';
 import 'package:skelter/presentation/subscription/bloc/subscription_event.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class RestoreSubscription extends StatelessWidget {
   const RestoreSubscription({super.key});
@@ -19,10 +17,10 @@ class RestoreSubscription extends StatelessWidget {
 
     return AppButton(
       label: context.localization.restore_subscription,
-      style: AppButtonStyle.textOrIcon,
+      style: .textOrIcon,
       foregroundColor: context.currentTheme.bgBrandDefault,
       isLoading: isRestoring,
-      size: AppButtonSize.extraLarge,
+      size: .extraLarge,
       onPressed: isRestoring
           ? null
           : () => context.read<SubscriptionBloc>().add(

@@ -6,7 +6,6 @@ import 'package:skelter/presentation/contact_us/bloc/contact_us_event.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class ContactUsSubmitButton extends StatelessWidget {
   const ContactUsSubmitButton({super.key});
@@ -24,7 +23,7 @@ class ContactUsSubmitButton extends StatelessWidget {
         label: context.localization.submit,
         foregroundColor: context.currentTheme.textNeutralLight,
         shouldSetFullWidth: true,
-        size: AppButtonSize.extraLarge,
+        size: .extraLarge,
         onPressed: () {
           FocusManager.instance.primaryFocus?.unfocus();
           context.read<ContactUsBloc>().add(const SubmitFormEvent());

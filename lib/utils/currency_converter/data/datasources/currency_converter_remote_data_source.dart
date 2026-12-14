@@ -41,7 +41,7 @@ class CurrencyConverterRemoteDataSrcImpl
         );
       }
 
-      return CurrencyRateModel.fromMap(response.data as DataMap);
+      return .fromMap(response.data as DataMap);
     } on APIException {
       rethrow;
     } catch (e) {

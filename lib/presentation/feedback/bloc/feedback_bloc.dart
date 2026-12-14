@@ -8,7 +8,7 @@ import 'package:skelter/presentation/feedback/domain/usecases/submit_feedback.da
 
 class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
   FeedbackBloc({required this.submitFeedback, required this.localizations})
-    : super(const FeedbackState.initial()) {
+    : super(const .initial()) {
     on<FeedbackRatingChangedEvent>(_onFeedbackRatingChangedEvent);
     on<FeedbackRatingErrorEvent>(_onFeedbackRatingErrorEvent);
     on<FeedbackCategoryChangedEvent>(_onFeedbackCategoryChangedEvent);

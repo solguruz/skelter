@@ -26,15 +26,12 @@ void main() {
     mockFirebaseAuthService = MockFirebaseAuthService();
     mockPerformanceService = MockPerformanceMonitoringService();
 
-    when(
-      () => mockLocalizations.error_enter_confirm_password,
-    ).thenReturn('Enter confirm password');
-    when(
-      () => mockLocalizations.passwords_do_not_match,
-    ).thenReturn('Passwords do not match');
-    when(
-      () => mockLocalizations.opps_something_went_wrong,
-    ).thenReturn('Oops! Something went wrong');
+    when(() => mockLocalizations.error_enter_confirm_password)
+        .thenReturn('Enter confirm password');
+    when(() => mockLocalizations.passwords_do_not_match)
+        .thenReturn('Passwords do not match');
+    when(() => mockLocalizations.opps_something_went_wrong)
+        .thenReturn('Oops! Something went wrong');
 
     final sl = GetIt.instance;
     if (sl.isRegistered<FirebaseAuthService>()) {

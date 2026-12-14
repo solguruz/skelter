@@ -21,7 +21,7 @@ class ReminderState with EquatableMixin {
   ReminderState.initial()
     : title = '',
       description = '',
-      selectedDateTime = DateTime.now()
+      selectedDateTime = .now()
           .add(const Duration(minutes: 1))
           .copyWith(second: 0, millisecond: 0, microsecond: 0),
       isLoading = false,

@@ -31,9 +31,9 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
     Emitter<ThemeState> emit,
   ) async {
     final next = switch (state.themeMode) {
-      ThemeMode.system => ThemeMode.light,
-      ThemeMode.light => ThemeMode.dark,
-      ThemeMode.dark => ThemeMode.system,
+      .system => ThemeMode.light,
+      .light => ThemeMode.dark,
+      .dark => ThemeMode.system,
       null => ThemeMode.system,
     };
     await service.saveThemeMode(next);

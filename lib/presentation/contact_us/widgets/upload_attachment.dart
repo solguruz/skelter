@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:mobkit_dashed_border/mobkit_dashed_border.dart';
 import 'package:skelter/common/theme/text_style/app_text_styles.dart';
 import 'package:skelter/i18n/localization.dart';
@@ -10,8 +9,6 @@ import 'package:skelter/presentation/contact_us/bloc/contact_us_bloc.dart';
 import 'package:skelter/presentation/contact_us/bloc/contact_us_event.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class UploadAttachment extends StatelessWidget {
   const UploadAttachment({super.key});
@@ -29,7 +26,7 @@ class UploadAttachment extends StatelessWidget {
         : GestureDetector(
             onTap: () => _showImageSourceBottomSheet(context),
             child: Container(
-              width: double.infinity,
+              width: .infinity,
               padding: const EdgeInsets.symmetric(vertical: 32),
               decoration: BoxDecoration(
                 color: context.currentTheme.bgSurfaceBase2,
@@ -74,7 +71,7 @@ void _showImageSourceBottomSheet(BuildContext context) {
     context: context,
     backgroundColor: context.currentTheme.bgSurfaceBase2,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(top: .circular(16)),
     ),
     builder: (_) {
       return SafeArea(
@@ -85,7 +82,7 @@ void _showImageSourceBottomSheet(BuildContext context) {
             children: [
               const SizedBox(height: 22),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: .centerRight,
                 child: InkWell(
                   onTap: () => context.router.maybePop(),
                   child: Icon(
@@ -100,13 +97,13 @@ void _showImageSourceBottomSheet(BuildContext context) {
                 foregroundColor: context.currentTheme.textNeutralPrimary,
                 backgroundColor: context.currentTheme.bgSurfaceBase2,
                 shouldSetFullWidth: true,
-                style: AppButtonStyle.outline,
+                style: .outline,
                 leftIcon: TablerIcons.camera,
-                size: AppButtonSize.extraLarge,
+                size: .extraLarge,
                 onPressed: () {
                   context.router.maybePop();
                   context.read<ContactUsBloc>().add(
-                    const AddImageEvent(source: ImageSource.camera),
+                    const AddImageEvent(source: .camera),
                   );
                 },
               ),
@@ -116,13 +113,13 @@ void _showImageSourceBottomSheet(BuildContext context) {
                 foregroundColor: context.currentTheme.textNeutralPrimary,
                 backgroundColor: context.currentTheme.bgSurfaceBase2,
                 shouldSetFullWidth: true,
-                style: AppButtonStyle.outline,
+                style: .outline,
                 leftIcon: TablerIcons.photo,
-                size: AppButtonSize.extraLarge,
+                size: .extraLarge,
                 onPressed: () {
                   context.router.maybePop();
                   context.read<ContactUsBloc>().add(
-                    const AddImageEvent(source: ImageSource.gallery),
+                    const AddImageEvent(source: .gallery),
                   );
                 },
               ),
@@ -132,9 +129,9 @@ void _showImageSourceBottomSheet(BuildContext context) {
                 foregroundColor: context.currentTheme.textNeutralPrimary,
                 backgroundColor: context.currentTheme.bgSurfaceBase2,
                 shouldSetFullWidth: true,
-                style: AppButtonStyle.outline,
+                style: .outline,
                 leftIcon: TablerIcons.folders,
-                size: AppButtonSize.extraLarge,
+                size: .extraLarge,
                 onPressed: () {
                   context.router.maybePop();
                   context.read<ContactUsBloc>().add(const AddPdfEvent());

@@ -32,9 +32,8 @@ void main() {
 
   group('getProductDetail', () {
     test('should return product detail when datasource succeeds', () async {
-      when(
-        () => mockDatasource.getProductDetail(id: any(named: 'id')),
-      ).thenAnswer((_) async => tProductDetail);
+      when(() => mockDatasource.getProductDetail(id: any(named: 'id')))
+          .thenAnswer((_) async => tProductDetail);
 
       final result = await repository.getProductDetail(id: '1');
 
@@ -46,9 +45,8 @@ void main() {
       'should return APIFailure when datasource throws APIException',
       () async {
         const tException = APIException(message: 'Not Found', statusCode: 404);
-        when(
-          () => mockDatasource.getProductDetail(id: any(named: 'id')),
-        ).thenThrow(tException);
+        when(() => mockDatasource.getProductDetail(id: any(named: 'id')))
+            .thenThrow(tException);
 
         final result = await repository.getProductDetail(id: '1');
 

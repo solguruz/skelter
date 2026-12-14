@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -36,12 +37,35 @@ Future<void> initializeApp({
   tz.initializeTimeZones();
 
   final firebaseOptions = switch (AppConfig.appFlavor) {
-    AppFlavor.dev => dev.DefaultFirebaseOptions.currentPlatform,
-    AppFlavor.prod => prod.DefaultFirebaseOptions.currentPlatform,
-    AppFlavor.stage => stage.DefaultFirebaseOptions.currentPlatform,
+    .dev => dev.DefaultFirebaseOptions.currentPlatform,
+    .prod => prod.DefaultFirebaseOptions.currentPlatform,
+    .stage => stage.DefaultFirebaseOptions.currentPlatform,
   };
 
   await Firebase.initializeApp(options: firebaseOptions);
+
+  // Firebase AI Logic attaches an App Check token to every request. Without
+  // activate() the native SDK sends a placeholder token that the backend
+  // rejects ("Firebase App Check token is invalid").
+  // Debug builds use the debug provider: on first launch the native SDK logs
+  // a debug secret, which must be added in Firebase Console → App Check →
+  // Apps → Manage debug tokens.
+  if (!AppEnvironment.isTestEnvironment && !kIsWeb) {
+    try {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kDebugMode
+            ? const AndroidDebugProvider()
+            : const AndroidPlayIntegrityProvider(),
+        providerApple: kDebugMode
+            ? const AppleDebugProvider()
+            : const AppleAppAttestWithDeviceCheckFallbackProvider(),
+      );
+    } catch (e, stackTrace) {
+      // App Check only protects Firebase AI requests; a failure here must not
+      // block app startup.
+      debugPrint('[AppCheck] activate failed: $e\n$stackTrace');
+    }
+  }
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 

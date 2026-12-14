@@ -14,7 +14,7 @@ class CartModel {
   // Factory method to create a CartModel from JSON
   factory CartModel.fromJson(Map<String, dynamic> json) {
     return CartModel(
-      product: ProductModel.fromJson(json['product']),
+      product: .fromJson(json['product']),
       quantities: json['quantities'] as int,
       expectedDeliveryDate: json['quantities'] as String,
     );

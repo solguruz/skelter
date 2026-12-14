@@ -7,7 +7,6 @@ import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class NoProductDetailFound extends StatelessWidget {
   const NoProductDetailFound({super.key});
@@ -18,7 +17,7 @@ class NoProductDetailFound extends StatelessWidget {
       appBar: AppBar(
         leading: AppButton.icon(
           iconData: TablerIcons.arrow_left,
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           onPressed: () => context.router.maybePop(),
         ),
         title: Text(

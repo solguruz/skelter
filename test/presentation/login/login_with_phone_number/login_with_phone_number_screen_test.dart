@@ -71,14 +71,13 @@ void main() {
       pumpBeforeTest: precacheImages,
       builder: () {
         final loginBlocEmpty = MockLoginBloc();
-        when(() => loginBlocEmpty.state).thenReturn(
-          LoginState.test(phoneNumberLoginState: PhoneNumberLoginState.test()),
-        );
+        when(() => loginBlocEmpty.state)
+            .thenReturn(.test(phoneNumberLoginState: .test()));
 
         final loginBlocFilled = MockLoginBloc();
         when(() => loginBlocFilled.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               countryCode: '+91',
               phoneNumber: '9876543210',
             ),
@@ -87,8 +86,8 @@ void main() {
 
         final loginBlocWithError = MockLoginBloc();
         when(() => loginBlocWithError.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               countryCode: '+91',
               phoneNumber: '123456',
               phoneNumErrorMessage: 'Invalid phone number',
@@ -135,14 +134,13 @@ void main() {
       pumpBeforeTest: precacheImages,
       builder: () {
         final loginBlocDisabled = MockLoginBloc();
-        when(() => loginBlocDisabled.state).thenReturn(
-          LoginState.test(phoneNumberLoginState: PhoneNumberLoginState.test()),
-        );
+        when(() => loginBlocDisabled.state)
+            .thenReturn(.test(phoneNumberLoginState: .test()));
 
         final loginBlocEnabled = MockLoginBloc();
         when(() => loginBlocEnabled.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               countryCode: '+91',
               phoneNumber: '9876543210',
               isPhoneNumValid: true,

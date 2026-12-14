@@ -5,7 +5,6 @@ import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class EmptyWishlistView extends StatelessWidget {
   const EmptyWishlistView({super.key});
@@ -38,7 +37,7 @@ class EmptyWishlistView extends StatelessWidget {
             label: context.localization.explore_products,
             foregroundColor: context.currentTheme.textNeutralLight,
             onPressed: () {},
-            size: AppButtonSize.extraLarge,
+            size: .extraLarge,
           ),
         ],
       ),

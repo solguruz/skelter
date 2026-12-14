@@ -6,7 +6,7 @@ class RemoteConfigService {
   static RemoteConfigService? _instance;
 
   factory RemoteConfigService() {
-    return _instance ??= RemoteConfigService._internal();
+    return _instance ??= ._internal();
   }
 
   RemoteConfigService._internal();
@@ -20,7 +20,7 @@ class RemoteConfigService {
       await FirebaseRemoteConfig.instance.setConfigSettings(
         RemoteConfigSettings(
           fetchTimeout: const Duration(seconds: 30),
-          minimumFetchInterval: Duration.zero,
+          minimumFetchInterval: .zero,
         ),
       );
 

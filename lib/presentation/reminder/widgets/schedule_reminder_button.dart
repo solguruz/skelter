@@ -6,7 +6,6 @@ import 'package:skelter/presentation/reminder/bloc/reminder_event.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class ScheduleReminderButton extends StatelessWidget {
   const ScheduleReminderButton({super.key});
@@ -25,7 +24,7 @@ class ScheduleReminderButton extends StatelessWidget {
       ),
       child: AppButton(
         foregroundColor: context.currentTheme.textNeutralLight,
-        size: AppButtonSize.extraLarge,
+        size: .extraLarge,
         onPressed: () {
           if (isLoading) return;
           context.read<ReminderBloc>().add(ScheduleReminderEvent());

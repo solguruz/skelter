@@ -11,16 +11,14 @@ import 'package:skelter/presentation/chat/domain/usecases/watch_chat_messages.da
 class ChatConversationBloc
     extends Bloc<ChatConversationEvent, ChatConversationState> {
   ChatConversationBloc({
-    required WatchChatMessages watchChatMessages,
-    required SendChatMessage sendChatMessage,
+    required this._watchChatMessages,
+    required this._sendChatMessage,
     required String currentUserId,
     required String recipientUserId,
-  }) : _watchChatMessages = watchChatMessages,
-       _sendChatMessage = sendChatMessage,
-       _currentUserId = currentUserId,
+  }) : _currentUserId = currentUserId,
        _recipientUserId = recipientUserId,
        _chatId = buildChatId(currentUserId, recipientUserId),
-       super(const ChatConversationState.initial()) {
+       super(const .initial()) {
     on<ChatConversationSubscribedEvent>(_onChatConversationSubscribedEvent);
     on<ChatConversationMessagesReceivedEvent>(
       _onChatConversationMessagesReceivedEvent,
@@ -46,12 +44,7 @@ class ChatConversationBloc
     ChatConversationSubscribedEvent event,
     Emitter<ChatConversationState> emit,
   ) async {
-    emit(
-      state.copyWith(
-        status: ChatConversationStatus.loading,
-        errorMessage: null,
-      ),
-    );
+    emit(state.copyWith(status: .loading, errorMessage: null));
     await _subscription?.cancel();
     _subscription = _watchChatMessages(chatId: _chatId).listen(
       (messages) =>
@@ -65,24 +58,14 @@ class ChatConversationBloc
     ChatConversationMessagesReceivedEvent event,
     Emitter<ChatConversationState> emit,
   ) {
-    emit(
-      state.copyWith(
-        status: ChatConversationStatus.loaded,
-        messages: event.messages,
-      ),
-    );
+    emit(state.copyWith(status: .loaded, messages: event.messages));
   }
 
   void _onChatConversationMessagesFailedEvent(
     ChatConversationMessagesFailedEvent event,
     Emitter<ChatConversationState> emit,
   ) {
-    emit(
-      state.copyWith(
-        status: ChatConversationStatus.failure,
-        errorMessage: event.message,
-      ),
-    );
+    emit(state.copyWith(status: .failure, errorMessage: event.message));
   }
 
   void _onChatConversationDraftChangedEvent(

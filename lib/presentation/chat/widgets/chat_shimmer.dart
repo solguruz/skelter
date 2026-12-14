@@ -28,7 +28,7 @@ class ChatShimmer extends StatelessWidget {
               children: [
                 ShimmerText(width: 60),
                 SizedBox(height: 4.0),
-                ShimmerText(width: double.infinity),
+                ShimmerText(width: .infinity),
               ],
             ),
           ),

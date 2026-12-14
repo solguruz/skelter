@@ -27,7 +27,7 @@ void main() {
     email: 'john@example.com',
     phoneNumber: '+1234567890',
     rating: 4.5,
-    category: FeedbackCategory.suggestion,
+    category: .suggestion,
     message: 'Great app!',
   );
 
@@ -55,7 +55,7 @@ void main() {
           email: 'john@example.com',
           phoneNumber: '+1234567890',
           rating: 4.5,
-          category: FeedbackCategory.suggestion,
+          category: .suggestion,
           message: 'Great app!',
         ),
       ).called(1);
@@ -89,7 +89,7 @@ void main() {
         email: 'john@example.com',
         phoneNumber: '+1234567890',
         rating: 4.5,
-        category: FeedbackCategory.suggestion,
+        category: .suggestion,
         message: 'Great app!',
       );
 
@@ -103,7 +103,7 @@ void main() {
         email: 'jane@example.com',
         phoneNumber: '+0987654321',
         rating: 3.0,
-        category: FeedbackCategory.bug,
+        category: .bug,
         message: 'Found a bug',
       );
 

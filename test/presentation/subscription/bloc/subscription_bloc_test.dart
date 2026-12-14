@@ -26,18 +26,14 @@ void main() {
     mockPerformanceService = MockPerformanceMonitoringService();
     mockLocalizations = MockAppLocalizations();
 
-    when(
-      () => mockLocalizations.no_subscription_available,
-    ).thenReturn('No subscriptions available');
-    when(
-      () => mockLocalizations.failed_to_load_subscriptions,
-    ).thenReturn('Failed to load subscriptions');
-    when(
-      () => mockLocalizations.restore_success,
-    ).thenReturn('Restore successful');
-    when(
-      () => mockLocalizations.no_active_subscriptions,
-    ).thenReturn('No active subscriptions');
+    when(() => mockLocalizations.no_subscription_available)
+        .thenReturn('No subscriptions available');
+    when(() => mockLocalizations.failed_to_load_subscriptions)
+        .thenReturn('Failed to load subscriptions');
+    when(() => mockLocalizations.restore_success)
+        .thenReturn('Restore successful');
+    when(() => mockLocalizations.no_active_subscriptions)
+        .thenReturn('No active subscriptions');
     when(() => mockLocalizations.restore_error).thenReturn('Restore error:');
 
     final sl = GetIt.instance;
@@ -71,9 +67,8 @@ void main() {
       blocTest<SubscriptionBloc, SubscriptionState>(
         'should emit failure when no packages available',
         build: () {
-          when(
-            () => mockSubscriptionService.getPackages(),
-          ).thenAnswer((_) async => []);
+          when(() => mockSubscriptionService.getPackages())
+              .thenAnswer((_) async => []);
           return bloc;
         },
         act: (bloc) => bloc.add(const FetchSubscriptionPackagesEvent()),
@@ -86,9 +81,8 @@ void main() {
       blocTest<SubscriptionBloc, SubscriptionState>(
         'should emit failure when service throws exception',
         build: () {
-          when(
-            () => mockSubscriptionService.getPackages(),
-          ).thenThrow(Exception('Network error'));
+          when(() => mockSubscriptionService.getPackages())
+              .thenThrow(Exception('Network error'));
           return bloc;
         },
         act: (bloc) => bloc.add(const FetchSubscriptionPackagesEvent()),
@@ -112,9 +106,8 @@ void main() {
       blocTest<SubscriptionBloc, SubscriptionState>(
         'should emit success message when restore returns true',
         build: () {
-          when(
-            () => mockSubscriptionService.restorePurchases(),
-          ).thenAnswer((_) async => true);
+          when(() => mockSubscriptionService.restorePurchases())
+              .thenAnswer((_) async => true);
           return bloc;
         },
         act: (bloc) => bloc.add(const RestoreSubscriptionEvent()),
@@ -137,9 +130,8 @@ void main() {
       blocTest<SubscriptionBloc, SubscriptionState>(
         'should emit no active subscriptions when restore returns false',
         build: () {
-          when(
-            () => mockSubscriptionService.restorePurchases(),
-          ).thenAnswer((_) async => false);
+          when(() => mockSubscriptionService.restorePurchases())
+              .thenAnswer((_) async => false);
           return bloc;
         },
         act: (bloc) => bloc.add(const RestoreSubscriptionEvent()),

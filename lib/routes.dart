@@ -7,7 +7,7 @@ class AppRouter extends RootStackRouter {
   AppRouter() : super(navigatorKey: rootNavigatorKey);
 
   @override
-  RouteType get defaultRouteType => const RouteType.adaptive();
+  RouteType get defaultRouteType => const .adaptive();
 
   @override
   List<AutoRoute> get routes => _getRoutes();

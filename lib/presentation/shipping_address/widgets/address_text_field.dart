@@ -58,7 +58,7 @@ class _AddressTextFieldState extends State<AddressTextField> {
           ),
           textInputAction: .newline,
           maxLength: 250,
-          keyboardType: TextInputType.multiline,
+          keyboardType: .multiline,
           minLines: 3,
           maxLines: 5,
         ),
@@ -71,7 +71,7 @@ class _AddressTextFieldState extends State<AddressTextField> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

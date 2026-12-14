@@ -9,7 +9,6 @@ import 'package:skelter/presentation/my_orders/services/pdf_service.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class InvoicePreviewAppBar extends StatelessWidget
     implements PreferredSizeWidget {
@@ -28,7 +27,7 @@ class InvoicePreviewAppBar extends StatelessWidget
       leading: AppButton.icon(
         iconData: TablerIcons.arrow_left,
         iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-        size: AppButtonSize.extraLarge,
+        size: .extraLarge,
         onPressed: () => context.router.pop(),
       ),
       title: Text(
@@ -44,7 +43,7 @@ class InvoicePreviewAppBar extends StatelessWidget
           builder: (ctx) => AppButton.icon(
             iconData: TablerIcons.share_2,
             iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-            size: AppButtonSize.extraLarge,
+            size: .extraLarge,
             onPressed: () => _shareInvoice(ctx),
           ),
         ),
@@ -62,7 +61,7 @@ class InvoicePreviewAppBar extends StatelessWidget
         );
         return;
       }
-      final sharePositionOrigin = box.localToGlobal(Offset.zero) & box.size;
+      final sharePositionOrigin = box.localToGlobal(.zero) & box.size;
       await PdfService.sharePdf(pdfBytes, fileName, sharePositionOrigin);
     } catch (e) {
       if (context.mounted) {
@@ -75,5 +74,5 @@ class InvoicePreviewAppBar extends StatelessWidget
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 }

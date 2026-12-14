@@ -10,7 +10,6 @@ import 'package:skelter/i18n/app_localizations.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
 import 'package:skelter/presentation/login/bloc/login_state.dart';
 import 'package:skelter/presentation/login/models/login_details.dart';
-import 'package:skelter/presentation/signup/enum/user_details_input_status.dart';
 import 'package:skelter/services/firebase_auth_services.dart';
 import 'package:skelter/services/performance_monitoring_service.dart';
 import 'package:skelter/shared_pref/pref_keys.dart';
@@ -26,7 +25,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
   final PerformanceMonitoringService _performanceService = sl();
   final AppLocalizations localizations;
 
-  LoginBloc({required this.localizations}) : super(LoginState.initial()) {
+  LoginBloc({required this.localizations}) : super(.initial()) {
     _setupEventListener();
   }
 
@@ -92,7 +91,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     Emitter emit,
   ) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -104,7 +103,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onUpdateIsPhoneNumValidEvent(IsPhoneNumValidEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -119,7 +118,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     Emitter emit,
   ) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -131,7 +130,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onPhoneNumChangeEvent(PhoneNumChangeEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -143,7 +142,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onPhoneNumErrorEvent(PhoneNumErrorEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -155,7 +154,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onPhoneOtpTextChangeEvent(PhoneOtpTextChangeEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -167,7 +166,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onPhoneOtpErrorEvent(PhoneOtpErrorEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -180,7 +179,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onIsResendOTPEnabledEvent(IsResendOTPEnabledEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -192,7 +191,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onResendOTPTimeLeftEvent(ResendOTPTimeLeftEvent event, Emitter emit) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(
       state.copyWith(
         phoneNumberLoginState: phoneNumberLoginState.copyWith(
@@ -239,13 +238,13 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     Emitter emit,
   ) {
     final PhoneNumberLoginState phoneNumberLoginState =
-        state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+        state.phoneNumberLoginState ?? .initial();
     emit(FirebaseOTPAutoVerificationState(phoneNumberLoginState));
   }
 
   void _onEmailChangeEvent(EmailChangeEvent event, Emitter emit) {
     final EmailPasswordLoginState emailPasswordLoginState =
-        state.emailPasswordLoginState ?? EmailPasswordLoginState.initial();
+        state.emailPasswordLoginState ?? .initial();
     emit(
       state.copyWith(
         emailPasswordLoginState: emailPasswordLoginState.copyWith(
@@ -257,7 +256,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onEmailErrorEvent(EmailErrorEvent event, Emitter emit) {
     final EmailPasswordLoginState emailPasswordLoginState =
-        state.emailPasswordLoginState ?? EmailPasswordLoginState.initial();
+        state.emailPasswordLoginState ?? .initial();
     emit(
       state.copyWith(
         emailPasswordLoginState: emailPasswordLoginState.copyWith(
@@ -270,7 +269,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onPasswordChangeEvent(PasswordChangeEvent event, Emitter emit) {
     final EmailPasswordLoginState emailPasswordLoginState =
-        state.emailPasswordLoginState ?? EmailPasswordLoginState.initial();
+        state.emailPasswordLoginState ?? .initial();
     emit(
       state.copyWith(
         emailPasswordLoginState: emailPasswordLoginState.copyWith(
@@ -282,7 +281,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onPasswordErrorEvent(PasswordErrorEvent event, Emitter emit) {
     final EmailPasswordLoginState emailPasswordLoginState =
-        state.emailPasswordLoginState ?? EmailPasswordLoginState.initial();
+        state.emailPasswordLoginState ?? .initial();
     emit(
       state.copyWith(
         emailPasswordLoginState: emailPasswordLoginState.copyWith(
@@ -295,7 +294,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
 
   void _onIsPasswordVisibleEvent(IsPasswordVisibleEvent event, Emitter emit) {
     final EmailPasswordLoginState emailPasswordLoginState =
-        state.emailPasswordLoginState ?? EmailPasswordLoginState.initial();
+        state.emailPasswordLoginState ?? .initial();
     emit(
       state.copyWith(
         emailPasswordLoginState: emailPasswordLoginState.copyWith(
@@ -317,7 +316,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     Emitter emit,
   ) {
     final EmailPasswordLoginState emailPasswordLoginState =
-        state.emailPasswordLoginState ?? EmailPasswordLoginState.initial();
+        state.emailPasswordLoginState ?? .initial();
     emit(
       state.copyWith(
         emailPasswordLoginState: emailPasswordLoginState.copyWith(
@@ -334,7 +333,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     Emitter emit,
   ) async {
     await Prefs.setBool(PrefKeys.kHasCompletedOnboarding, value: true);
-    add(ChangeUserDetailsInputStatusEvent(UserDetailsInputStatus.done));
+    add(ChangeUserDetailsInputStatusEvent(.done));
     add(NavigateToHomeScreenEvent());
   }
 
@@ -378,8 +377,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
   }
 
   void _onResetEmailStateEvent(ResetEmailStateEvent event, Emitter emit) {
-    final EmailPasswordLoginState emailPasswordLoginState =
-        EmailPasswordLoginState.initial();
+    final EmailPasswordLoginState emailPasswordLoginState = .initial();
     emit(state.copyWith(emailPasswordLoginState: emailPasswordLoginState));
     emit(EmailLoginLoadingState(state, isLoading: false));
     emit(ClearLoginWithEmailControllerState(state));
@@ -389,8 +387,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     ResetPhoneNumberStateEvent event,
     Emitter emit,
   ) {
-    final PhoneNumberLoginState phoneNumberLoginState =
-        PhoneNumberLoginState.initial();
+    final PhoneNumberLoginState phoneNumberLoginState = .initial();
     emit(state.copyWith(phoneNumberLoginState: phoneNumberLoginState));
     emit(PhoneNumLoginLoadingState(state, isLoading: false));
   }
@@ -401,9 +398,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
   ) {
     emit(
       NavigateToVerifiedScreenState(
-        state.copyWith(
-          userDetailsInputStatus: UserDetailsInputStatus.inProgress,
-        ),
+        state.copyWith(userDetailsInputStatus: .inProgress),
       ),
     );
   }
@@ -445,8 +440,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     final isPhoneNumValid = await isPhoneNumberValid(event.phoneNumberWithCode);
 
     if (!isPhoneNumValid) {
-      final phoneNumberLoginState =
-          state.phoneNumberLoginState ?? PhoneNumberLoginState.initial();
+      final phoneNumberLoginState = state.phoneNumberLoginState ?? .initial();
 
       emit(
         state.copyWith(
@@ -465,9 +459,7 @@ class LoginBloc extends Bloc<LoginEvents, LoginState> {
     ChangeUserDetailsInputStatusEvent event,
     Emitter emit,
   ) {
-    emit(
-      state.copyWith(userDetailsInputStatus: UserDetailsInputStatus.inProgress),
-    );
+    emit(state.copyWith(userDetailsInputStatus: .inProgress));
   }
 
   void hideAllLoadingsAndShowError() {

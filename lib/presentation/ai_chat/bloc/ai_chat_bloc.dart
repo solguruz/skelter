@@ -13,15 +13,11 @@ import 'package:skelter/services/ai/gemini_service.dart';
 
 class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
   AiChatBloc({
-    required GeminiService geminiService,
-    required AppLocalizations localizations,
-    required List<Product> products,
-    required List<CartModel> cartItems,
-  }) : _geminiService = geminiService,
-       _localizations = localizations,
-       _products = products,
-       _cartItems = cartItems,
-       super(const AiChatState.initial()) {
+    required this._geminiService,
+    required this._localizations,
+    required this._products,
+    required this._cartItems,
+  }) : super(const .initial()) {
     _setupEventListeners();
   }
 
@@ -64,15 +60,15 @@ class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
     if (state.isGenerating) return;
 
     final userMessage = AiChatMessage(
-      role: AiChatRole.user,
+      role: .user,
       content: event.message,
-      timestamp: DateTime.now(),
+      timestamp: .now(),
     );
 
     final assistantMessage = AiChatMessage(
-      role: AiChatRole.assistant,
+      role: .assistant,
       content: '',
-      timestamp: DateTime.now(),
+      timestamp: .now(),
       isStreaming: true,
     );
 
@@ -211,7 +207,7 @@ class AiChatBloc extends Bloc<AiChatEvent, AiChatState> {
   void _onClearChatEvent(ClearChatEvent event, Emitter<AiChatState> emit) {
     _streamSubscription?.cancel();
     _chatSession = null;
-    emit(const AiChatState.initial());
+    emit(const .initial());
   }
 
   String _buildProductCatalog() {

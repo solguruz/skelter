@@ -7,13 +7,10 @@ import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/login/bloc/login_bloc.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
-import 'package:skelter/presentation/login/enum/enum_login_type.dart';
 import 'package:skelter/presentation/login/screens/login_with_phone_number/login_with_phone_number_screen.dart';
 import 'package:skelter/routes.gr.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class LoginButton extends StatelessWidget {
   const LoginButton({super.key});
@@ -30,31 +27,31 @@ class LoginButton extends StatelessWidget {
           AppButton(
             label: context.localization.continue_with_google,
             shouldSetFullWidth: true,
-            style: AppButtonStyle.outline,
+            style: .outline,
             leftIconPath: context.themeAsset(
               light: Assets.icons.companyLogoLt.path,
               dark: Assets.icons.companyLogoDt.path,
             ),
-            size: AppButtonSize.large,
+            size: .large,
             onPressed: () {
               context.read<LoginBloc>().add(
-                SelectLoginSignupTypeEvent(LoginType.GOOGLE),
+                SelectLoginSignupTypeEvent(.GOOGLE),
               );
               context.read<LoginBloc>().add(LoginWithGoogleEvent());
             },
           ),
           const SizedBox(height: 16),
-          if (debugDefaultTargetPlatformOverride == TargetPlatform.iOS ||
-              Theme.of(context).platform == TargetPlatform.iOS) ...[
+          if (debugDefaultTargetPlatformOverride == .iOS ||
+              Theme.of(context).platform == .iOS) ...[
             AppButton(
               label: context.localization.continue_with_apple,
               shouldSetFullWidth: true,
-              style: AppButtonStyle.outline,
+              style: .outline,
               leftIconPath: Assets.icons.apple,
-              size: AppButtonSize.large,
+              size: .large,
               onPressed: () {
                 context.read<LoginBloc>().add(
-                  SelectLoginSignupTypeEvent(LoginType.APPLE),
+                  SelectLoginSignupTypeEvent(.APPLE),
                 );
                 context.read<LoginBloc>().add(LoginWithAppleEvent());
               },
@@ -64,13 +61,11 @@ class LoginButton extends StatelessWidget {
           AppButton(
             label: context.localization.continue_with_number,
             shouldSetFullWidth: true,
-            style: AppButtonStyle.outline,
+            style: .outline,
             leftIcon: TablerIcons.device_mobile,
-            size: AppButtonSize.large,
+            size: .large,
             onPressed: () {
-              context.read<LoginBloc>().add(
-                SelectLoginSignupTypeEvent(LoginType.PHONE),
-              );
+              context.read<LoginBloc>().add(SelectLoginSignupTypeEvent(.PHONE));
               context.pushRoute(LoginWithPhoneNumberRoute());
             },
           ),
@@ -78,13 +73,11 @@ class LoginButton extends StatelessWidget {
           AppButton(
             label: context.localization.continue_with_email,
             shouldSetFullWidth: true,
-            style: AppButtonStyle.outline,
+            style: .outline,
             leftIcon: TablerIcons.mail,
-            size: AppButtonSize.large,
+            size: .large,
             onPressed: () {
-              context.read<LoginBloc>().add(
-                SelectLoginSignupTypeEvent(LoginType.EMAIL),
-              );
+              context.read<LoginBloc>().add(SelectLoginSignupTypeEvent(.EMAIL));
               context.pushRoute(
                 LoginWithEmailPasswordRoute(
                   loginBloc: context.read<LoginBloc>(),

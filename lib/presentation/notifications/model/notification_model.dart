@@ -20,20 +20,20 @@ class NotificationModel {
     required this.message,
     required this.isSeen,
     this.image = '',
-    this.notificationType = NotificationType.info,
+    this.notificationType = .info,
   });
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
     return NotificationModel(
       id: json['id'] as String,
-      insertedOn: DateTime.parse(json['insertedOn'] as String),
+      insertedOn: .parse(json['insertedOn'] as String),
       title: json['title'] as String,
       message: json['message'] as String,
       isSeen: json['isSeen'] as bool,
       image: json['image'] as String? ?? '',
       notificationType: NotificationType.values.firstWhere(
         (e) => e.name == json['notificationType'],
-        orElse: () => NotificationType.info,
+        orElse: () => .info,
       ),
     );
   }
@@ -60,21 +60,21 @@ enum NotificationType {
 
   Icon? get getIcon {
     return switch (this) {
-      NotificationType.shiftSchedule => Icon(
+      .shiftSchedule => Icon(
         TablerIcons.calendar_check,
         color:
             rootNavigatorKey.currentContext?.currentTheme.strokeShadesWhite ??
             AppColors.white,
         size: 20,
       ),
-      NotificationType.shiftFilled => Icon(
+      .shiftFilled => Icon(
         TablerIcons.calendar_check,
         color:
             rootNavigatorKey.currentContext?.currentTheme.strokeShadesWhite ??
             AppColors.white,
         size: 20,
       ),
-      NotificationType.shiftCancel => Icon(
+      .shiftCancel => Icon(
         TablerIcons.calendar_x,
         color:
             rootNavigatorKey.currentContext?.currentTheme.strokeShadesWhite ??
@@ -87,13 +87,13 @@ enum NotificationType {
 
   Color? get getBgColor {
     return switch (this) {
-      NotificationType.shiftSchedule =>
+      .shiftSchedule =>
         rootNavigatorKey.currentContext?.currentTheme.iconBrandPressed ??
             AppColors.brand600,
-      NotificationType.shiftCancel =>
+      .shiftCancel =>
         rootNavigatorKey.currentContext?.currentTheme.bgErrorHover ??
             AppColors.redError500,
-      NotificationType.shiftFilled =>
+      .shiftFilled =>
         rootNavigatorKey.currentContext?.currentTheme.bgBrandDefault ??
             AppColors.brand600,
       _ => null,

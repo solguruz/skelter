@@ -116,8 +116,7 @@ void main() {
       blocTest<CheckoutBloc, CheckoutState>(
         'should set isPaymentMethodOnline to true (Online)',
         build: () => checkoutBloc,
-        seed: () =>
-            CheckoutState.initial().copyWith(isPaymentMethodOnline: false),
+        seed: () => .initial().copyWith(isPaymentMethodOnline: false),
         act: (bloc) => bloc.add(
           const SelectPaymentMethodEvent(isPaymentMethodOnline: true),
         ),

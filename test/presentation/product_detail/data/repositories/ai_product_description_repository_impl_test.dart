@@ -143,7 +143,7 @@ void main() {
           productDetail: any(named: 'productDetail'),
           userOrderHistory: any(named: 'userOrderHistory'),
         ),
-      ).thenAnswer((_) => Stream.fromIterable(['Hello', ' World']));
+      ).thenAnswer((_) => .fromIterable(['Hello', ' World']));
 
       final results = await repository
           .generateProductDescriptionStream(productDetail: tProductDetail)

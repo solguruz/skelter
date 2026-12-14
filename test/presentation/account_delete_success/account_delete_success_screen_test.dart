@@ -2,7 +2,6 @@ import 'package:alchemist/alchemist.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skelter/presentation/account_delete_success/account_delete_success_screen.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -26,7 +25,7 @@ void main() {
               name: 'AccountDeleteSuccessScreen Dark Theme',
               child: const AccountDeleteSuccessScreen(),
               addScaffold: true,
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
             ),
           ],
         );

@@ -10,8 +10,7 @@ class InternetConnectivityHelper {
     _initListener();
   }
 
-  static final InternetConnectivityHelper _instance =
-      InternetConnectivityHelper._internal();
+  static final InternetConnectivityHelper _instance = ._internal();
 
   final Connectivity _connectivity = Connectivity();
 

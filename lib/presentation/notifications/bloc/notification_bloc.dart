@@ -35,7 +35,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       }
       if (isClosed) return;
       List<NotificationModel> notificationList = [];
-      notificationList = List.of(dummyNotifications);
+      notificationList = .of(dummyNotifications);
       emit(
         NotificationDataLoadedState(state, notificationList: notificationList),
       );
@@ -55,7 +55,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     DeleteNotificationEvent event,
     Emitter emitter,
   ) {
-    final List<NotificationModel> notificationUpdatedList = List.of(
+    final List<NotificationModel> notificationUpdatedList = .of(
       state.notificationList,
     );
 

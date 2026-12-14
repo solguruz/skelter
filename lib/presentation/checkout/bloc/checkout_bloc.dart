@@ -4,7 +4,7 @@ import 'package:skelter/presentation/checkout/bloc/checkout_state.dart';
 import 'package:skelter/presentation/checkout/data/cart_sample_data.dart';
 
 class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
-  CheckoutBloc() : super(CheckoutState.initial()) {
+  CheckoutBloc() : super(.initial()) {
     _setupEventListener();
   }
 
@@ -32,7 +32,7 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
         totalPrice: totalPrice,
         discount: discount,
         deliveryCharges: deliveryCharges,
-        finalAmount: double.parse(finalAmount),
+        finalAmount: .parse(finalAmount),
       ),
     );
   }

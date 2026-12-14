@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as material_ui;
 import 'package:mocktail/mocktail.dart';
 import 'package:sizer/sizer.dart';
 import 'package:skelter/i18n/app_localizations.dart';
@@ -41,7 +42,7 @@ extension WidgetTestHelper on WidgetTester {
   Future<void> runWidgetTest({
     required Widget child,
     List<BlocProvider> providers = const [],
-    AppThemeEnum theme = AppThemeEnum.LightTheme,
+    AppThemeEnum theme = .LightTheme,
   }) async {
     final themeBloc = MockThemeBloc();
 
@@ -59,7 +60,10 @@ extension WidgetTestHelper on WidgetTester {
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               theme: AppThemesData.themeData[theme],
-              localizationsDelegates: const [AppLocalizations.delegate],
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                material_ui.DefaultMaterialLocalizations.delegate,
+              ],
               home: child,
             ),
           );
@@ -94,7 +98,7 @@ GoldenTestScenario createTestScenario({
   required Widget child,
   List<BlocProvider> providers = const [],
   bool addScaffold = false,
-  AppThemeEnum theme = AppThemeEnum.LightTheme,
+  AppThemeEnum theme = .LightTheme,
 }) {
   final childWithDeviceSize = SizedBox(
     width: pixel5DeviceWidth,
@@ -126,7 +130,10 @@ GoldenTestScenario createTestScenario({
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: AppThemesData.themeData[theme],
-            localizationsDelegates: const [AppLocalizations.delegate],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              material_ui.DefaultMaterialLocalizations.delegate,
+            ],
             home: childWithDeviceSize,
           ),
         );

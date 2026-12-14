@@ -96,7 +96,7 @@ List<ChatModel> generateSampleUsersChat() {
           profilePicture: e['profile_picture'],
           lastMessage: e['last_message'],
           lastMessageAttachmentUrl: e['last_message_attachment_url'],
-          lastMessageTime: DateTime.parse(e['last_message_time']),
+          lastMessageTime: .parse(e['last_message_time']),
           unreadMessageCount: e['unread_message_count'],
           isOnline: e['is_online'],
           isTeam: e['isTeam'],

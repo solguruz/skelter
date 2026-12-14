@@ -128,13 +128,13 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
               hintText: null,
               selectorConfig: SelectorConfig(
                 leadingPadding: 12,
-                selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
+                selectorType: .BOTTOM_SHEET,
                 trailingSpace: false,
                 useEmoji: !AppEnvironment.isTestEnvironment,
                 setSelectorButtonAsPrefixIcon: true,
                 useBottomSheetSafeArea: true,
               ),
-              autoValidateMode: AutovalidateMode.always,
+              autoValidateMode: .always,
             ),
           ),
         ],
@@ -147,7 +147,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault
@@ -176,7 +176,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
         padding: const EdgeInsets.all(14.0),
         child: SvgPicture.asset(
           Assets.icons.searchOutline,
-          colorFilter: ColorFilter.mode(
+          colorFilter: .mode(
             context.currentTheme.strokeNeutralDisabled,
             .srcIn,
           ),

@@ -11,13 +11,10 @@ import 'package:speech_to_text/speech_to_text.dart';
 
 class ChatUsersBloc extends Bloc<ChatUsersEvent, ChatUsersState> {
   ChatUsersBloc({
-    required WatchOtherUsers watchOtherUsers,
-    required WatchMyChats watchMyChats,
-    required String currentUserId,
-  }) : _watchOtherUsers = watchOtherUsers,
-       _watchMyChats = watchMyChats,
-       _currentUserId = currentUserId,
-       super(const ChatUsersState.initial()) {
+    required this._watchOtherUsers,
+    required this._watchMyChats,
+    required this._currentUserId,
+  }) : super(const .initial()) {
     on<ChatUsersSubscribedEvent>(_onChatUsersSubscribedEvent);
     on<ChatUsersReceivedEvent>(_onChatUsersReceivedEvent);
     on<ChatPreviewsReceivedEvent>(_onChatPreviewsReceivedEvent);
@@ -42,7 +39,7 @@ class ChatUsersBloc extends Bloc<ChatUsersEvent, ChatUsersState> {
     ChatUsersSubscribedEvent event,
     Emitter<ChatUsersState> emit,
   ) async {
-    emit(state.copyWith(status: ChatUsersStatus.loading, errorMessage: null));
+    emit(state.copyWith(status: .loading, errorMessage: null));
     await _usersSubscription?.cancel();
     await _previewsSubscription?.cancel();
     _usersSubscription = _watchOtherUsers(currentUserId: _currentUserId).listen(
@@ -61,7 +58,7 @@ class ChatUsersBloc extends Bloc<ChatUsersEvent, ChatUsersState> {
     ChatUsersReceivedEvent event,
     Emitter<ChatUsersState> emit,
   ) {
-    emit(state.copyWith(status: ChatUsersStatus.loaded, users: event.users));
+    emit(state.copyWith(status: .loaded, users: event.users));
   }
 
   void _onChatPreviewsReceivedEvent(
@@ -78,12 +75,7 @@ class ChatUsersBloc extends Bloc<ChatUsersEvent, ChatUsersState> {
     ChatUsersFailedEvent event,
     Emitter<ChatUsersState> emit,
   ) {
-    emit(
-      state.copyWith(
-        status: ChatUsersStatus.failure,
-        errorMessage: event.message,
-      ),
-    );
+    emit(state.copyWith(status: .failure, errorMessage: event.message));
   }
 
   void _onChatUsersFilterChangedEvent(

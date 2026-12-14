@@ -6,8 +6,6 @@ import 'package:skelter/gen/assets.gen.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 import 'package:skelter/widgets/styling/app_colors.dart';
 
 class CouponItem extends StatelessWidget {
@@ -29,7 +27,7 @@ class CouponItem extends StatelessWidget {
           Row(
             children: [
               Stack(
-                alignment: Alignment.center,
+                alignment: .center,
                 children: [
                   SvgPicture.asset(Assets.icons.coupon),
                   Positioned(
@@ -49,8 +47,8 @@ class CouponItem extends StatelessWidget {
               const Spacer(),
               AppButton(
                 label: context.localization.apply,
-                style: AppButtonStyle.textOrIcon,
-                size: AppButtonSize.large,
+                style: .textOrIcon,
+                size: .large,
                 foregroundColor: context.currentTheme.textBrandSecondary,
                 onPressed: () {
                   context.maybePop();

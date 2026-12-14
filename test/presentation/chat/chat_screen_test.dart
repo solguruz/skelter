@@ -14,7 +14,6 @@ import 'package:skelter/presentation/chat/chat_screen.dart';
 import 'package:skelter/presentation/chat/domain/entities/chat_preview_entity.dart';
 import 'package:skelter/presentation/chat/domain/entities/chat_user_entity.dart';
 import 'package:skelter/presentation/chat/widgets/chat_shimmer.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_app_cache_manager.dart';
@@ -67,7 +66,7 @@ void main() {
                 BlocProvider<ChatUsersBloc>.value(value: chatUsersBloc),
               ],
               child: const ChatScreenWrapper(),
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
             ),
             createTestScenario(
               name: 'Chat shimmer Light Theme',
@@ -78,7 +77,7 @@ void main() {
               name: 'Chat shimmer Dark Theme',
               addScaffold: true,
               child: const ChatShimmer(showAnimation: false),
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
             ),
           ],
         );
@@ -115,5 +114,5 @@ ChatUsersState _sampleLoadedState() {
       lastMessageAt: DateTime(2025, 1, 1, 9, 30),
     ),
   };
-  return ChatUsersState.test(users: users, chatPreviews: previews);
+  return .test(users: users, chatPreviews: previews);
 }

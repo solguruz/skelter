@@ -70,10 +70,10 @@ class _ChatUsersView extends StatelessWidget {
     return BlocBuilder<ChatUsersBloc, ChatUsersState>(
       builder: (context, state) {
         switch (state.status) {
-          case ChatUsersStatus.initial:
-          case ChatUsersStatus.loading:
+          case .initial:
+          case .loading:
             return const _ChatUsersShimmer();
-          case ChatUsersStatus.failure:
+          case .failure:
             return Center(
               child: Text(
                 state.errorMessage ?? context.localization.failed_to_load_chats,
@@ -83,7 +83,7 @@ class _ChatUsersView extends StatelessWidget {
                 textAlign: .center,
               ),
             );
-          case ChatUsersStatus.loaded:
+          case .loaded:
             if (state.users.isEmpty) {
               return Center(
                 child: Padding(

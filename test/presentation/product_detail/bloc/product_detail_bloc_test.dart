@@ -89,9 +89,8 @@ void main() {
       blocTest<ProductDetailBloc, ProductDetailState>(
         'should emit [Loading, Loaded] on success',
         build: () {
-          when(
-            () => mockGetProductDetail(any()),
-          ).thenAnswer((_) async => const Right(tProductDetail));
+          when(() => mockGetProductDetail(any()))
+              .thenAnswer((_) async => const Right(tProductDetail));
           return bloc;
         },
         act: (bloc) =>
@@ -151,9 +150,8 @@ void main() {
       blocTest<ProductDetailBloc, ProductDetailState>(
         'should emit [Generating, Generated] on success',
         build: () {
-          when(
-            () => mockGenerateAIDescription(any()),
-          ).thenAnswer((_) async => Right(tAIDescription));
+          when(() => mockGenerateAIDescription(any()))
+              .thenAnswer((_) async => Right(tAIDescription));
           return bloc;
         },
         act: (bloc) => bloc.add(
@@ -198,9 +196,8 @@ void main() {
       blocTest<ProductDetailBloc, ProductDetailState>(
         'should pass userOrderHistory when provided',
         build: () {
-          when(
-            () => mockGenerateAIDescription(any()),
-          ).thenAnswer((_) async => Right(tAIDescription));
+          when(() => mockGenerateAIDescription(any()))
+              .thenAnswer((_) async => Right(tAIDescription));
           return bloc;
         },
         act: (bloc) => bloc.add(
@@ -218,9 +215,8 @@ void main() {
       blocTest<ProductDetailBloc, ProductDetailState>(
         'should emit AIDescriptionError when usecase throws exception',
         build: () {
-          when(
-            () => mockGenerateAIDescription(any()),
-          ).thenThrow(Exception('Unexpected'));
+          when(() => mockGenerateAIDescription(any()))
+              .thenThrow(Exception('Unexpected'));
           return bloc;
         },
         act: (bloc) => bloc.add(

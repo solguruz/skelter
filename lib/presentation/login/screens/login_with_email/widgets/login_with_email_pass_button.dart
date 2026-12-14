@@ -9,8 +9,6 @@ import 'package:skelter/utils/internet_connectivity_helper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/validators/validators.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
 
 class LoginWithEmailPassButton extends StatelessWidget {
   const LoginWithEmailPassButton({super.key});
@@ -35,10 +33,10 @@ class LoginWithEmailPassButton extends StatelessWidget {
       label: context.localization.login,
       foregroundColor: context.currentTheme.textNeutralLight,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
+      size: .large,
       state: email.isNotEmpty && _isPasswordLongEnough(password)
-          ? AppButtonState.normal
-          : AppButtonState.disabled,
+          ? .normal
+          : .disabled,
       isLoading: isLoading,
       onPressed: () {
         FocusManager.instance.primaryFocus?.unfocus();

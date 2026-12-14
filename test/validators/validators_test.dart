@@ -64,9 +64,8 @@ void main() {
 
     setUp(() {
       mockL10n = MockAppLocalizations();
-      when(
-        () => mockL10n.email_cant_be_empty,
-      ).thenReturn("Email can't be empty");
+      when(() => mockL10n.email_cant_be_empty)
+          .thenReturn("Email can't be empty");
       when(() => mockL10n.invalid_email).thenReturn('Invalid email');
     });
 

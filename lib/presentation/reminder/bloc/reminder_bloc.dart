@@ -10,10 +10,9 @@ class ReminderBloc extends Bloc<ReminderEvent, ReminderState> {
   final NotificationService _notificationService;
   final AppLocalizations _localizations;
 
-  ReminderBloc({required AppLocalizations localizations})
-    : _localizations = localizations,
-      _notificationService = NotificationService.instance,
-      super(ReminderState.initial()) {
+  ReminderBloc({required this._localizations})
+    : _notificationService = .instance,
+      super(.initial()) {
     _setupEventListeners();
   }
 
@@ -68,7 +67,7 @@ class ReminderBloc extends Bloc<ReminderEvent, ReminderState> {
       return;
     }
 
-    if (state.selectedDateTime.isBefore(DateTime.now())) {
+    if (state.selectedDateTime.isBefore(.now())) {
       emit(
         state.copyWith(
           dateTimeError: _localizations.reminder_future_date_required,
@@ -90,7 +89,7 @@ class ReminderBloc extends Bloc<ReminderEvent, ReminderState> {
       final success = await _notificationService.scheduleReminder(reminder);
 
       if (success) {
-        emit(ReminderScheduledState(ReminderState.initial()));
+        emit(ReminderScheduledState(.initial()));
       } else {
         emit(ReminderSchedulingFailedState(state.copyWith(isLoading: false)));
       }

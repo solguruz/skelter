@@ -7,8 +7,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/utils/internet_connectivity_helper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 @RoutePage()
 class NoInternetScreen extends StatelessWidget {
@@ -59,8 +57,8 @@ class NoInternetScreen extends StatelessWidget {
                         context.router.maybePop();
                       }
                     },
-                    size: AppButtonSize.extraLarge,
-                    style: AppButtonStyle.secondary,
+                    size: .extraLarge,
+                    style: .secondary,
                   ),
                 ],
               ),

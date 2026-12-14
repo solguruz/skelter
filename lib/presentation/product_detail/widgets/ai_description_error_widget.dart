@@ -17,7 +17,7 @@ class AIDescriptionErrorWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
+      width: .infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.currentTheme.bgErrorLight50,
@@ -57,7 +57,7 @@ class AIDescriptionErrorWidget extends StatelessWidget {
           const SizedBox(height: 12),
           InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: .circular(8),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(

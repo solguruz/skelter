@@ -93,7 +93,7 @@ class _EmailPasswordTextFieldsState extends State<EmailPasswordTextFields> {
                 errorBorder: buildOutlineInputBorder(isErrorBorder: true),
               ),
               textInputAction: .next,
-              keyboardType: TextInputType.emailAddress,
+              keyboardType: .emailAddress,
             ),
           ),
           const SizedBox(height: 16),
@@ -177,7 +177,7 @@ class _EmailPasswordTextFieldsState extends State<EmailPasswordTextFields> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

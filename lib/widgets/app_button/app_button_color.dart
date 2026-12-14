@@ -6,13 +6,13 @@ class AppButtonColor {
   static Color resolvePrimaryBg(BuildContext context, AppButtonState state) {
     final theme = context.currentTheme;
     switch (state) {
-      case AppButtonState.normal:
+      case .normal:
         return theme.bgBrandDefault;
-      case AppButtonState.hovered:
+      case .hovered:
         return theme.bgBrandHover;
-      case AppButtonState.focused:
+      case .focused:
         return theme.bgBrandPressed;
-      case AppButtonState.disabled:
+      case .disabled:
         return theme.bgNeutralDisabled;
     }
   }
@@ -20,13 +20,13 @@ class AppButtonColor {
   static Color resolveSecondaryBg(BuildContext context, AppButtonState state) {
     final theme = context.currentTheme;
     switch (state) {
-      case AppButtonState.normal:
+      case .normal:
         return theme.bgBrandLight50;
-      case AppButtonState.hovered:
+      case .hovered:
         return theme.bgBrandLight100;
-      case AppButtonState.focused:
+      case .focused:
         return theme.bgBrandLight200;
-      case AppButtonState.disabled:
+      case .disabled:
         return theme.bgNeutralDisabled;
     }
   }
@@ -37,13 +37,13 @@ class AppButtonColor {
   ) {
     final theme = context.currentTheme;
     switch (state) {
-      case AppButtonState.normal:
+      case .normal:
         return theme.strokeNeutralLight200;
-      case AppButtonState.hovered:
+      case .hovered:
         return theme.strokeNeutralLight200;
-      case AppButtonState.focused:
+      case .focused:
         return theme.strokeNeutralDisabled;
-      case AppButtonState.disabled:
+      case .disabled:
         return Colors.transparent;
     }
   }
@@ -51,13 +51,13 @@ class AppButtonColor {
   static Color resolveOutlineBg(BuildContext context, AppButtonState state) {
     final theme = context.currentTheme;
     switch (state) {
-      case AppButtonState.normal:
+      case .normal:
         return theme.bgShadesWhite;
-      case AppButtonState.hovered:
+      case .hovered:
         return theme.bgShadesWhite;
-      case AppButtonState.focused:
+      case .focused:
         return theme.bgShadesWhite;
-      case AppButtonState.disabled:
+      case .disabled:
         return theme.bgNeutralDisabled;
     }
   }

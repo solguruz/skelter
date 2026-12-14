@@ -8,7 +8,6 @@ import 'package:skelter/presentation/checkout/constants/analytics_constant.dart'
 import 'package:skelter/presentation/checkout/widget/custom_stepper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class ConfirmAndPayButton extends StatelessWidget {
   const ConfirmAndPayButton({super.key});
@@ -18,7 +17,7 @@ class ConfirmAndPayButton extends StatelessWidget {
     return AppButton(
       label: context.localization.confirm_and_pay,
       foregroundColor: context.currentTheme.textNeutralLight,
-      size: AppButtonSize.extraLarge,
+      size: .extraLarge,
       onPressed: () {
         final currentStepperIndex = context
             .read<CheckoutBloc>()

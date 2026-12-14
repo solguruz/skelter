@@ -23,10 +23,10 @@ class ProductDetailShimmer extends StatelessWidget {
             const SizedBox(height: 60),
             ShimmerImage(
               height: MediaQuery.of(context).size.height * 0.28,
-              width: double.infinity,
+              width: .infinity,
             ),
             const SizedBox(height: 20),
-            const ShimmerContent(height: 69, width: double.infinity),
+            const ShimmerContent(height: 69, width: .infinity),
             const SizedBox(height: 20),
             Row(
               mainAxisAlignment: .center,
@@ -45,11 +45,11 @@ class ProductDetailShimmer extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            const ShimmerContent(width: double.infinity, height: 24, radius: 4),
+            const ShimmerContent(width: .infinity, height: 24, radius: 4),
             const SizedBox(height: 10),
             Container(
               height: 100,
-              padding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
+              padding: const .symmetric(horizontal: 10),
               child: ListView.separated(
                 scrollDirection: .horizontal,
                 itemCount: 4,
@@ -59,7 +59,7 @@ class ProductDetailShimmer extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const ShimmerContent(height: 120, width: double.infinity),
+            const ShimmerContent(height: 120, width: .infinity),
             const SizedBox(height: 10),
             ShimmerButton(
               height: 56,

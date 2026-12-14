@@ -32,10 +32,10 @@ class ManageSubscriptionScreen extends StatelessWidget {
                 child: ListTile(
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(8),
-                      topRight: Radius.circular(8),
-                      bottomLeft: Radius.circular(8),
-                      bottomRight: Radius.circular(8),
+                      topLeft: .circular(8),
+                      topRight: .circular(8),
+                      bottomLeft: .circular(8),
+                      bottomRight: .circular(8),
                     ),
                   ),
                   tileColor: context.currentTheme.bgSurfaceBase2,
@@ -81,7 +81,7 @@ class ManageSubscriptionScreen extends StatelessWidget {
         context.showSnackBar(context.localization.subscription_invalid_url);
         return;
       }
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+      await launchUrl(uri, mode: .externalApplication);
     } catch (e) {
       debugPrint('Unexpected error managing subscriptions: $e');
     }

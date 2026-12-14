@@ -5,7 +5,6 @@ import 'package:skelter/common/theme/text_style/app_text_styles.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class AddressAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AddressAppBar({super.key, this.isAddingAddress = true});
@@ -18,7 +17,7 @@ class AddressAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: AppButton.icon(
         iconData: TablerIcons.arrow_left,
         iconOrTextColorOverride: context.currentTheme.iconNeutralDefault,
-        size: AppButtonSize.extraLarge,
+        size: .extraLarge,
         onPressed: () {
           context.router.maybePop();
         },
@@ -36,5 +35,5 @@ class AddressAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 }

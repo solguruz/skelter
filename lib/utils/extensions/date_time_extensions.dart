@@ -14,11 +14,11 @@ extension DateTimeExtensions on DateTime {
   }
 
   bool isFuture([DateTime? currentDateTime]) {
-    return isAfter(currentDateTime ?? DateTime.now());
+    return isAfter(currentDateTime ?? .now());
   }
 
   bool isPast([DateTime? currentDateTime]) {
-    return isBefore(currentDateTime ?? DateTime.now());
+    return isBefore(currentDateTime ?? .now());
   }
 
   bool isSameDay(DateTime other) =>
@@ -85,5 +85,5 @@ DateTime getCurrentDateTime() {
   if (isTest) {
     return DateTime(2025, 4, 11, 8, 30, 20);
   }
-  return DateTime.now();
+  return .now();
 }

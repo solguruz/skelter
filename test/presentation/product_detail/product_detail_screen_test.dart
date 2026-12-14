@@ -23,9 +23,8 @@ void main() {
   group('ProductDetail Screen', () {
     testWidgets('ProductDetailBody', (tester) async {
       final productDetailBloc = MockProductDetailBloc();
-      when(() => productDetailBloc.state).thenReturn(
-        const ProductDetailState.test(productDetail: sampleProductDetailData),
-      );
+      when(() => productDetailBloc.state)
+          .thenReturn(const .test(productDetail: sampleProductDetailData));
 
       await tester.runWidgetTest(
         providers: [
@@ -44,11 +43,8 @@ void main() {
         pumpBeforeTest: precacheImages,
         builder: () {
           final productDetailBloc = MockProductDetailBloc();
-          when(() => productDetailBloc.state).thenReturn(
-            const ProductDetailState.test(
-              productDetail: sampleProductDetailData,
-            ),
-          );
+          when(() => productDetailBloc.state)
+              .thenReturn(const .test(productDetail: sampleProductDetailData));
 
           return GoldenTestGroup(
             columnWidthBuilder: (_) =>
@@ -86,7 +82,7 @@ void main() {
             final mockProductDetailBloc = MockProductDetailBloc();
 
             when(() => mockProductDetailBloc.state).thenReturn(
-              ProductDetailState.test(
+              .test(
                 productDetail: sampleProductDetailData,
                 selectedImageIndex: imageIndex,
               ),

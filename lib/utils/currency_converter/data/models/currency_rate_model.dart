@@ -26,7 +26,7 @@ class CurrencyRateModel extends CurrencyRate {
   }
 
   factory CurrencyRateModel.fromJson(String source) =>
-      CurrencyRateModel.fromMap(jsonDecode(source) as DataMap);
+      .fromMap(jsonDecode(source) as DataMap);
 
   factory CurrencyRateModel.fromMap(DataMap map) => CurrencyRateModel(
     amount: (map['amount'] as num).toDouble(),

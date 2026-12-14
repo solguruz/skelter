@@ -14,8 +14,8 @@ class Notifications extends StatelessWidget {
     return ListTile(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(8),
-          topRight: Radius.circular(8),
+          topLeft: .circular(8),
+          topRight: .circular(8),
         ),
       ),
       tileColor: context.currentTheme.bgSurfaceBase2,

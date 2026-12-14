@@ -2,7 +2,6 @@ import 'package:alchemist/alchemist.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skelter/presentation/settings/settings_screen.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -37,7 +36,7 @@ void main() {
               createTestScenario(
                 name: 'SettingsScreen Dark Theme',
                 child: const SettingsScreen(),
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
               ),
             ],
           );

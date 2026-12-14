@@ -10,7 +10,6 @@ import 'package:skelter/presentation/reminder/bloc/reminder_state.dart';
 import 'package:skelter/presentation/reminder/reminder_screen.dart';
 import 'package:skelter/presentation/reminder/widgets/reminder_appbar.dart';
 import 'package:skelter/presentation/reminder/widgets/schedule_reminder_button.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -41,7 +40,7 @@ void main() {
           ),
           createTestScenario(
             name: 'Dark Theme',
-            theme: AppThemeEnum.DarkTheme,
+            theme: .DarkTheme,
             addScaffold: true,
             child: const Column(children: [ReminderAppbar()]),
           ),
@@ -55,7 +54,7 @@ void main() {
       'Schedule Reminder Button',
       fileName: 'schedule_reminder_button',
       builder: () {
-        when(() => reminderBloc.state).thenReturn(ReminderState.test());
+        when(() => reminderBloc.state).thenReturn(.test());
         return GoldenTestGroup(
           columnWidthBuilder: (_) => const FixedColumnWidth(pixel5DeviceWidth),
           children: [
@@ -69,7 +68,7 @@ void main() {
             ),
             createTestScenario(
               name: 'Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               addScaffold: true,
               providers: [
                 BlocProvider<ReminderBloc>.value(value: reminderBloc),
@@ -88,7 +87,7 @@ void main() {
         'Reminder Screen Body - Default',
         fileName: 'reminder_screen_body',
         builder: () {
-          when(() => reminderBloc.state).thenReturn(ReminderState.test());
+          when(() => reminderBloc.state).thenReturn(.test());
           return GoldenTestGroup(
             columnWidthBuilder: (_) =>
                 const FixedColumnWidth(pixel5DeviceWidth),
@@ -103,7 +102,7 @@ void main() {
               ),
               createTestScenario(
                 name: 'Dark Theme',
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 addScaffold: true,
                 providers: [
                   BlocProvider<ReminderBloc>.value(value: reminderBloc),
@@ -122,7 +121,7 @@ void main() {
         fileName: 'reminder_screen_body_filled',
         builder: () {
           when(() => reminderBloc.state).thenReturn(
-            ReminderState.test(
+            .test(
               title: 'Team Meeting',
               description: 'Weekly sync with the team',
               selectedDateTime: DateTime(2025, 6, 15, 10, 30),
@@ -142,7 +141,7 @@ void main() {
               ),
               createTestScenario(
                 name: 'Dark Theme',
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 addScaffold: true,
                 providers: [
                   BlocProvider<ReminderBloc>.value(value: reminderBloc),
@@ -161,7 +160,7 @@ void main() {
         fileName: 'reminder_screen_body_error',
         builder: () {
           when(() => reminderBloc.state).thenReturn(
-            ReminderState.test(
+            .test(
               title: '',
               titleError: 'Title is required',
               dateTimeError: 'Please select a future date and time',
@@ -181,7 +180,7 @@ void main() {
               ),
               createTestScenario(
                 name: 'Dark Theme',
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
                 addScaffold: true,
                 providers: [
                   BlocProvider<ReminderBloc>.value(value: reminderBloc),

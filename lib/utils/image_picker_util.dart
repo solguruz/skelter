@@ -13,14 +13,14 @@ class ImagePickerUtil {
     int imageQuality = 100,
   }) async {
     try {
-      if (source == ImageSource.gallery) {
+      if (source == .gallery) {
         return await _picker.pickMultiImage(
           limit: maxFileLimit,
           imageQuality: imageQuality,
         );
       } else {
         final XFile? image = await _picker.pickImage(
-          source: ImageSource.camera,
+          source: .camera,
           imageQuality: imageQuality,
         );
         return image != null ? [image] : [];

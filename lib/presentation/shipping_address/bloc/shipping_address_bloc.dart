@@ -4,7 +4,7 @@ import 'package:skelter/presentation/shipping_address/bloc/shipping_address_stat
 
 class ShippingAddressBloc
     extends Bloc<ShippingAddressEvent, ShippingAddressState> {
-  ShippingAddressBloc() : super(ShippingAddressState.initial()) {
+  ShippingAddressBloc() : super(.initial()) {
     on<SelectedAddressIndexUpdateEvent>(_onSelectedAddressIndexUpdateEvent);
   }
 

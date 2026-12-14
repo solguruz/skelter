@@ -32,14 +32,12 @@ class AppButtonLabel extends StatelessWidget {
       style: size.textStyle.copyWith(
         color: isLoading
             ? Colors.transparent
-            : state == AppButtonState.disabled
+            : state == .disabled
             ? context.currentTheme.textNeutralDisable
             : foregroundColor ?? style.getTextColor(state),
         fontWeight: size.textStyle.fontWeight,
         height: 0,
-        decoration: style == AppButtonStyle.link
-            ? TextDecoration.underline
-            : null,
+        decoration: style == .link ? .underline : null,
       ),
     );
   }

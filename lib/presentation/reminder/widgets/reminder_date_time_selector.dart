@@ -47,9 +47,8 @@ class ReminderDateTimeSelector extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    DateFormat(
-                      kReminderDateTimeFormat,
-                    ).format(selectedDateTime),
+                    DateFormat(kReminderDateTimeFormat)
+                        .format(selectedDateTime),
                     style: AppTextStyles.p3Medium.copyWith(
                       color: context.currentTheme.textNeutralSecondary,
                     ),
@@ -84,14 +83,14 @@ class ReminderDateTimeSelector extends StatelessWidget {
     final date = await showDatePicker(
       context: context,
       initialDate: currentDateTime,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
+      firstDate: .now(),
+      lastDate: .now().add(const Duration(days: 365)),
     );
 
     if (date != null && context.mounted) {
       final time = await showTimePicker(
         context: context,
-        initialTime: TimeOfDay.fromDateTime(currentDateTime),
+        initialTime: .fromDateTime(currentDateTime),
       );
 
       if (time != null && context.mounted) {

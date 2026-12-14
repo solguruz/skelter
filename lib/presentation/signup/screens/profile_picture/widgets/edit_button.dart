@@ -7,9 +7,6 @@ import 'package:skelter/presentation/login/bloc/login_bloc.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
 import 'package:skelter/presentation/signup/screens/profile_picture/widgets/add_skip_picture_button.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class EditButton extends StatelessWidget {
   const EditButton({super.key});
@@ -23,10 +20,10 @@ class EditButton extends StatelessWidget {
       width: MediaQuery.of(context).size.width / 2,
       child: AppButton(
         label: context.localization.edit,
-        size: AppButtonSize.extraLarge,
-        style: AppButtonStyle.outline,
+        size: .extraLarge,
+        style: .outline,
         shouldSetFullWidth: true,
-        state: isLoading ? AppButtonState.disabled : AppButtonState.normal,
+        state: isLoading ? .disabled : .normal,
         onPressed: () {
           if (!isLoading) {
             AddSkipPictureButton.showImageSourceBottomSheet(

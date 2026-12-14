@@ -113,9 +113,7 @@ void main() {
         'should set userDetailsInputStatus to inProgress',
         build: () => bloc,
         act: (bloc) => bloc.add(
-          const ChangeUserDetailsInputStatusEvent(
-            status: UserDetailsInputStatus.inProgress,
-          ),
+          const ChangeUserDetailsInputStatusEvent(status: .inProgress),
         ),
         expect: () => [
           isA<VerifyEmailState>().having(

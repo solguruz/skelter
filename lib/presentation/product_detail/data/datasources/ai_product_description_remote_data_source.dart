@@ -40,7 +40,7 @@ class AIProductDescriptionRemoteDataSourceImpl
       );
 
       debugPrint('[AI DataSource] Creating model from response...');
-      return AIProductDescriptionModel.fromGeneratedText(
+      return .fromGeneratedText(
         productId: productDetail.id,
         generatedText: generatedText,
         isPersonalized: userOrderHistory != null && userOrderHistory.isNotEmpty,

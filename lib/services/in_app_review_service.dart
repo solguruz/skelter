@@ -26,7 +26,7 @@ class InAppReviewService {
     try {
       await _rateMyApp.init();
       if (!_rateMyApp.shouldOpenDialog) return;
-      await _rateMyApp.callEvent(RateMyAppEventType.requestReview);
+      await _rateMyApp.callEvent(.requestReview);
       await _rateMyApp.launchNativeReviewDialog();
     } catch (e, s) {
       debugPrint('[InAppReview] Failed to launch native review: $e\n$s');

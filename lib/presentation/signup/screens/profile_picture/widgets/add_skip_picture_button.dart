@@ -7,9 +7,6 @@ import 'package:skelter/presentation/login/bloc/login_bloc.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
 import 'package:skelter/presentation/signup/screens/profile_picture/widgets/image_source_bottom_sheet_body.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_style_enum.dart';
 
 class AddSkipPictureButton extends StatelessWidget {
   const AddSkipPictureButton({super.key});
@@ -24,8 +21,8 @@ class AddSkipPictureButton extends StatelessWidget {
         AppButton(
           label: context.localization.add,
           shouldSetFullWidth: true,
-          size: AppButtonSize.large,
-          state: isLoading ? AppButtonState.disabled : AppButtonState.normal,
+          size: .large,
+          state: isLoading ? .disabled : .normal,
           onPressed: () {
             if (!isLoading) {
               showImageSourceBottomSheet(
@@ -46,8 +43,8 @@ class AddSkipPictureButton extends StatelessWidget {
         AppButton(
           label: context.localization.skip,
           shouldSetFullWidth: true,
-          size: AppButtonSize.large,
-          style: AppButtonStyle.outline,
+          size: .large,
+          style: .outline,
           isLoading: isLoading,
           onPressed: () {
             context.read<LoginBloc>().add(FinishProfilePictureEvent());
@@ -67,7 +64,7 @@ class AddSkipPictureButton extends StatelessWidget {
       context: context,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+        borderRadius: BorderRadius.vertical(top: .circular(15)),
       ),
       builder: (_) => ImageSourceBottomSheetBody(
         onImageSelected: onImageSelected,

@@ -19,7 +19,7 @@ class OrderDetailShippingAddress extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Container(
-          width: double.infinity,
+          width: .infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             border: Border.all(

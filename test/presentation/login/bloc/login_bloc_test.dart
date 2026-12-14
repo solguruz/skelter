@@ -69,22 +69,18 @@ void main() {
     blocTest<LoginBloc, LoginState>(
       'should select phone login type',
       build: () => LoginBloc(localizations: l10n),
-      act: (bloc) => bloc.add(SelectLoginSignupTypeEvent(LoginType.PHONE)),
+      act: (bloc) => bloc.add(SelectLoginSignupTypeEvent(.PHONE)),
       expect: () => [
-        predicate<LoginState>(
-          (state) => state.selectedLoginType == LoginType.PHONE,
-        ),
+        predicate<LoginState>((state) => state.selectedLoginType == .PHONE),
       ],
     );
 
     blocTest<LoginBloc, LoginState>(
       'should select email login type',
       build: () => LoginBloc(localizations: l10n),
-      act: (bloc) => bloc.add(SelectLoginSignupTypeEvent(LoginType.EMAIL)),
+      act: (bloc) => bloc.add(SelectLoginSignupTypeEvent(.EMAIL)),
       expect: () => [
-        predicate<LoginState>(
-          (state) => state.selectedLoginType == LoginType.EMAIL,
-        ),
+        predicate<LoginState>((state) => state.selectedLoginType == .EMAIL),
       ],
     );
   });
@@ -410,7 +406,7 @@ void main() {
       act: (bloc) {
         bloc.add(EmailChangeEvent(email: 'valid@example.com'));
         bloc.add(PasswordChangeEvent(password: 'password'));
-        bloc.add(SelectLoginSignupTypeEvent(LoginType.EMAIL));
+        bloc.add(SelectLoginSignupTypeEvent(.EMAIL));
         bloc.add(EmailPasswordLoginEvent());
       },
       expect: () => [
@@ -424,9 +420,7 @@ void main() {
           'password',
           'password',
         ),
-        predicate<LoginState>(
-          (state) => state.selectedLoginType == LoginType.EMAIL,
-        ),
+        predicate<LoginState>((state) => state.selectedLoginType == .EMAIL),
         isA<EmailLoginLoadingState>().having(
           (state) => state.isLoading,
           'isLoading',
@@ -469,13 +463,11 @@ void main() {
         return LoginBloc(localizations: l10n);
       },
       act: (bloc) {
-        bloc.add(SelectLoginSignupTypeEvent(LoginType.EMAIL));
+        bloc.add(SelectLoginSignupTypeEvent(.EMAIL));
         bloc.add(EmailPasswordLoginEvent());
       },
       expect: () => [
-        predicate<LoginState>(
-          (state) => state.selectedLoginType == LoginType.EMAIL,
-        ),
+        predicate<LoginState>((state) => state.selectedLoginType == .EMAIL),
         isA<EmailLoginLoadingState>().having(
           (state) => state.isLoading,
           'isLoading',
@@ -619,13 +611,11 @@ void main() {
         return LoginBloc(localizations: l10n);
       },
       act: (bloc) {
-        bloc.add(SelectLoginSignupTypeEvent(LoginType.GOOGLE));
+        bloc.add(SelectLoginSignupTypeEvent(.GOOGLE));
         bloc.add(LoginWithGoogleEvent());
       },
       expect: () => [
-        predicate<LoginState>(
-          (state) => state.selectedLoginType == LoginType.GOOGLE,
-        ),
+        predicate<LoginState>((state) => state.selectedLoginType == .GOOGLE),
         isA<LoginState>().having(
           (state) => state.emailPasswordLoginState?.authenticationErrorMessage,
           'authenticationErrorMessage',
@@ -644,14 +634,12 @@ void main() {
         return LoginBloc(localizations: l10n);
       },
       act: (bloc) {
-        bloc.add(SelectLoginSignupTypeEvent(LoginType.APPLE));
+        bloc.add(SelectLoginSignupTypeEvent(.APPLE));
         bloc.add(LoginWithAppleEvent());
       },
       wait: const Duration(milliseconds: 500),
       expect: () => [
-        predicate<LoginState>(
-          (state) => state.selectedLoginType == LoginType.APPLE,
-        ),
+        predicate<LoginState>((state) => state.selectedLoginType == .APPLE),
         isA<LoginState>().having(
           (state) => state.emailPasswordLoginState?.authenticationErrorMessage,
           'authenticationErrorMessage',

@@ -11,11 +11,9 @@ void main() {
       required Widget child,
     }) {
       return MaterialApp(
-        theme: ThemeData(brightness: Brightness.light),
-        darkTheme: ThemeData(brightness: Brightness.dark),
-        themeMode: brightness == Brightness.dark
-            ? ThemeMode.dark
-            : ThemeMode.light,
+        theme: ThemeData(brightness: .light),
+        darkTheme: ThemeData(brightness: .dark),
+        themeMode: brightness == .dark ? .dark : .light,
         home: child,
       );
     }
@@ -26,7 +24,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.light,
+            brightness: .light,
             child: Builder(
               builder: (context) {
                 result = context.isDark;
@@ -44,7 +42,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.dark,
+            brightness: .dark,
             child: Builder(
               builder: (context) {
                 result = context.isDark;
@@ -66,7 +64,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.light,
+            brightness: .light,
             child: Builder(
               builder: (context) {
                 result = context.currentTheme;
@@ -86,7 +84,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.dark,
+            brightness: .dark,
             child: Builder(
               builder: (context) {
                 result = context.currentTheme;
@@ -108,7 +106,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.light,
+            brightness: .light,
             child: Builder(
               builder: (context) {
                 result = context.themeAsset(
@@ -131,7 +129,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.dark,
+            brightness: .dark,
             child: Builder(
               builder: (context) {
                 result = context.themeAsset(
@@ -152,7 +150,7 @@ void main() {
 
         await tester.pumpWidget(
           buildTestWidget(
-            brightness: Brightness.dark,
+            brightness: .dark,
             child: Builder(
               builder: (context) {
                 result = context.themeAsset(light: 1, dark: 2);

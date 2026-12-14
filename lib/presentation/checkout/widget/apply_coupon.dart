@@ -32,7 +32,7 @@ class ApplyCoupon extends StatelessWidget {
             context.pushRoute(const AvailableCouponsRoute());
           },
           child: Container(
-            width: double.infinity,
+            width: .infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.currentTheme.bgBrandLight50,

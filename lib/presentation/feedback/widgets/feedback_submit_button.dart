@@ -6,8 +6,6 @@ import 'package:skelter/presentation/feedback/bloc/feedback_bloc.dart';
 import 'package:skelter/presentation/feedback/bloc/feedback_event.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
 
 class FeedbackSubmitButton extends StatelessWidget {
   const FeedbackSubmitButton({super.key});
@@ -25,9 +23,9 @@ class FeedbackSubmitButton extends StatelessWidget {
           label: context.localization.submit_feedback,
           foregroundColor: context.currentTheme.textNeutralLight,
           shouldSetFullWidth: true,
-          size: AppButtonSize.extraLarge,
+          size: .extraLarge,
           isLoading: isLoading,
-          state: isLoading ? AppButtonState.disabled : AppButtonState.normal,
+          state: isLoading ? .disabled : .normal,
           onPressed: isLoading
               ? null
               : () {

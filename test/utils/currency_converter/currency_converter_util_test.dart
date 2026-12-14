@@ -54,9 +54,8 @@ void main() {
 
     group('Top 15 Country Conversions', () {
       test('should correctly convert USD to INR', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -74,9 +73,8 @@ void main() {
           specificRates: {'USD': rateIndianRupeeToUSD},
         );
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => Right(mockData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => Right(mockData));
 
         final result = await currencyConverterUtil.convert(
           amount: 5000,
@@ -88,9 +86,8 @@ void main() {
       });
 
       test('should correctly convert USD to GBP', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -108,9 +105,8 @@ void main() {
           specificRates: {'USD': rateBritishPoundToUSD},
         );
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => Right(mockData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => Right(mockData));
 
         final result = await currencyConverterUtil.convert(
           amount: 50,
@@ -122,9 +118,8 @@ void main() {
       });
 
       test('should correctly convert USD to JPY', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -142,9 +137,8 @@ void main() {
           specificRates: {'USD': rateJapaneseYenToUSD},
         );
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => Right(mockData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => Right(mockData));
 
         final result = await currencyConverterUtil.convert(
           amount: 10000,
@@ -156,9 +150,8 @@ void main() {
       });
 
       test('should correctly convert USD to AUD', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -176,9 +169,8 @@ void main() {
           specificRates: {'USD': rateAustralianDollarToUSD},
         );
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => Right(mockData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => Right(mockData));
 
         final result = await currencyConverterUtil.convert(
           amount: 150,
@@ -190,9 +182,8 @@ void main() {
       });
 
       test('should correctly convert USD to CAD', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -204,9 +195,8 @@ void main() {
       });
 
       test('should correctly convert USD to CNY', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -218,9 +208,8 @@ void main() {
       });
 
       test('should correctly convert USD to SGD', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -232,9 +221,8 @@ void main() {
       });
 
       test('should correctly convert USD to CHF', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -246,9 +234,8 @@ void main() {
       });
 
       test('should correctly convert USD to HKD', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -260,9 +247,8 @@ void main() {
       });
 
       test('should correctly convert USD to KRW', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,
@@ -284,9 +270,8 @@ void main() {
           specificRates: {'BRL': rateMXNToBRL},
         );
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => Right(mockData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => Right(mockData));
 
         final result = await currencyConverterUtil.convert(
           amount: 100,
@@ -300,9 +285,8 @@ void main() {
 
     group('Edge Cases', () {
       test('should return 0.0 when converting amount of 0', () async {
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: 0,
@@ -318,9 +302,8 @@ void main() {
         () async {
           const negativeAmount = -100.0;
 
-          when(
-            () => mockGetExchangeRate(any()),
-          ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+          when(() => mockGetExchangeRate(any()))
+              .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
           final result = await currencyConverterUtil.convert(
             amount: negativeAmount,
@@ -335,9 +318,8 @@ void main() {
       test('should handle very small amounts (precision check)', () async {
         const smallAmount = 0.000001;
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: smallAmount,
@@ -354,9 +336,8 @@ void main() {
       test('should handle very large amounts (billions)', () async {
         const largeAmount = 1000000000.0;
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => const Right(sampleCurrencyRateData));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => const Right(sampleCurrencyRateData));
 
         final result = await currencyConverterUtil.convert(
           amount: largeAmount,
@@ -389,9 +370,8 @@ void main() {
           ' include the target currency', () async {
         final tEmptyRate = getSampleCurrencyRate(specificRates: {});
 
-        when(
-          () => mockGetExchangeRate(any()),
-        ).thenAnswer((_) async => Right(tEmptyRate));
+        when(() => mockGetExchangeRate(any()))
+            .thenAnswer((_) async => Right(tEmptyRate));
 
         final result = await currencyConverterUtil.convert(
           amount: testAmountValue,

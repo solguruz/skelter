@@ -45,9 +45,9 @@ class AppButton extends StatelessWidget {
 
   const AppButton({
     super.key,
-    this.style = AppButtonStyle.primary,
-    this.size = AppButtonSize.small,
-    this.state = AppButtonState.normal,
+    this.style = .primary,
+    this.size = .small,
+    this.state = .normal,
     this.isIconButton = false,
     this.onPressed,
     this.iconPath,
@@ -83,9 +83,9 @@ class AppButton extends StatelessWidget {
     double? appBarActionRightPadding,
   }) {
     return AppButton(
-      style: AppButtonStyle.textOrIcon,
-      size: size ?? AppButtonSize.small,
-      state: state ?? AppButtonState.normal,
+      style: .textOrIcon,
+      size: size ?? .small,
+      state: state ?? .normal,
       iconData: iconData,
       isIconButton: true,
       iconPath: appIcon,
@@ -109,8 +109,8 @@ class AppButton extends StatelessWidget {
     double? radiusOverride,
   }) {
     return AppButton(
-      size: size ?? AppButtonSize.small,
-      state: state ?? AppButtonState.normal,
+      size: size ?? .small,
+      state: state ?? .normal,
       label: label,
       onPressed: onPressed,
       foregroundColor: iconOrTextColorOverride,
@@ -123,7 +123,7 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final visualContent = Stack(
-      alignment: Alignment.center,
+      alignment: .center,
       children: [
         _buildChild(),
         if (isLoading) AppButtonLoader(style: style, state: state, size: size),
@@ -140,7 +140,7 @@ class AppButton extends StatelessWidget {
         width: isIconButton
             ? size.height
             : shouldSetFullWidth
-            ? double.infinity
+            ? .infinity
             : null,
         padding: _resolvePadding(),
         decoration: style.toBoxDecoration(
@@ -260,9 +260,9 @@ class AppButton extends StatelessWidget {
 
   EdgeInsets? _resolvePadding() {
     if (paddingOverride != null) return paddingOverride;
-    if (isIconButton) return EdgeInsets.zero;
-    if (style == AppButtonStyle.link || style == AppButtonStyle.textOrIcon) {
-      return EdgeInsets.zero;
+    if (isIconButton) return .zero;
+    if (style == .link || style == .textOrIcon) {
+      return .zero;
     }
     return size.padding;
   }

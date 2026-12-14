@@ -316,7 +316,7 @@ void main() {
           CurrencyFormatterUtil.format(
             1500000,
             locale: 'en_US',
-            compactFormatType: CompactFormatType.short,
+            compactFormatType: .short,
           ),
           contains('1.5M'),
         );
@@ -327,7 +327,7 @@ void main() {
           CurrencyFormatterUtil.format(
             1500000000,
             locale: 'en_US',
-            compactFormatType: CompactFormatType.short,
+            compactFormatType: .short,
           ),
           contains('1.5B'),
         );
@@ -337,7 +337,7 @@ void main() {
         final result = CurrencyFormatterUtil.format(
           1200000,
           locale: 'en_US',
-          compactFormatType: CompactFormatType.long,
+          compactFormatType: .long,
         );
         expect(result, contains('million'));
         expect(result, contains('1.2'));
@@ -347,7 +347,7 @@ void main() {
         final result = CurrencyFormatterUtil.format(
           1200000000,
           locale: 'en_US',
-          compactFormatType: CompactFormatType.long,
+          compactFormatType: .long,
         );
         expect(result, contains('billion'));
         expect(result, contains('1.2'));
@@ -357,7 +357,7 @@ void main() {
         final result = CurrencyFormatterUtil.format(
           1500000,
           locale: 'en_US',
-          compactFormatType: CompactFormatType.short,
+          compactFormatType: .short,
           symbolOverride: '€',
         );
         expect(result, contains('€'));
@@ -368,7 +368,7 @@ void main() {
         final result = CurrencyFormatterUtil.format(
           1500000000,
           locale: 'en_US',
-          compactFormatType: CompactFormatType.short,
+          compactFormatType: .short,
           symbolOverride: '€',
         );
         expect(result, contains('€'));

@@ -112,10 +112,7 @@ class _LoginWithEmailScreenBody extends StatelessWidget {
           const SizedBox(height: 25),
           const EmailPasswordTextFields(),
           const SizedBox(height: 8),
-          const Align(
-            alignment: Alignment.centerRight,
-            child: ForgotPasswordButton(),
-          ),
+          const Align(alignment: .centerRight, child: ForgotPasswordButton()),
           const SizedBox(height: 20),
           const LoginWithEmailPassButton(),
         ],

@@ -4,7 +4,6 @@ import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/routes.gr.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class NextButton extends StatelessWidget {
   const NextButton({super.key});
@@ -15,7 +14,7 @@ class NextButton extends StatelessWidget {
       label: context.localization.next,
       foregroundColor: context.currentTheme.textNeutralLight,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
+      size: .large,
       onPressed: () {
         context.router.replace(const HomeRoute());
       },

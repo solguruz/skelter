@@ -15,8 +15,8 @@ class ShimmerText extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.currentTheme.bgShadesWhite,
         borderRadius: BorderRadius.horizontal(
-          left: Radius.circular(radius),
-          right: Radius.circular(radius),
+          left: .circular(radius),
+          right: .circular(radius),
         ),
       ),
     );

@@ -140,24 +140,24 @@ class _InitialScreenState extends State<InitialScreen> {
     );
 
     switch (biometricAuthStatus) {
-      case BiometricAuthStatus.success:
+      case .success:
         // Authentication successful, continue to home
         break;
 
-      case BiometricAuthStatus.notSupported:
+      case .notSupported:
         // Device doesn't support biometrics, continue to home
         break;
 
-      case BiometricAuthStatus.notEnrolled:
+      case .notEnrolled:
         await _showBiometricEnrollmentBottomSheet(context);
 
-      case BiometricAuthStatus.cancelled:
+      case .cancelled:
         _exitApp();
 
-      case BiometricAuthStatus.error:
+      case .error:
         _exitApp();
 
-      case BiometricAuthStatus.tooManyAttempts:
+      case .tooManyAttempts:
         _exitApp();
     }
   }

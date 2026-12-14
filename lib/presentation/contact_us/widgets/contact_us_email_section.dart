@@ -82,7 +82,7 @@ class _ContactUsEmailSectionState extends State<ContactUsEmailSection> {
               errorBorder: buildOutlineInputBorder(isErrorBorder: true),
             ),
             textInputAction: .next,
-            keyboardType: TextInputType.emailAddress,
+            keyboardType: .emailAddress,
           ),
         ),
       ],
@@ -94,7 +94,7 @@ class _ContactUsEmailSectionState extends State<ContactUsEmailSection> {
     bool? isErrorBorder,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isErrorBorder ?? false
             ? context.currentTheme.strokeErrorDefault

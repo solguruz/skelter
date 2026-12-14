@@ -8,7 +8,6 @@ import 'package:skelter/presentation/checkout/constants/analytics_constant.dart'
 import 'package:skelter/presentation/checkout/widget/custom_stepper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class ShippingDetailsButton extends StatelessWidget {
   const ShippingDetailsButton({super.key});
@@ -18,7 +17,7 @@ class ShippingDetailsButton extends StatelessWidget {
     return AppButton(
       label: context.localization.add_shipping_details,
       foregroundColor: context.currentTheme.textNeutralLight,
-      size: AppButtonSize.extraLarge,
+      size: .extraLarge,
       onPressed: () {
         final currentStepperIndex = context
             .read<CheckoutBloc>()

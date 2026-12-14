@@ -4,13 +4,10 @@ import 'package:skelter/constants/integration_test_keys.dart';
 import 'package:skelter/i18n/localization.dart';
 import 'package:skelter/presentation/login/bloc/login_bloc.dart';
 import 'package:skelter/presentation/login/bloc/login_events.dart';
-import 'package:skelter/presentation/login/enum/enum_login_type.dart';
 import 'package:skelter/utils/extensions/build_context_ext.dart';
 import 'package:skelter/utils/internet_connectivity_helper.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_state_enum.dart';
 
 class SendOTPButton extends StatelessWidget {
   const SendOTPButton({super.key});
@@ -44,10 +41,8 @@ class SendOTPButton extends StatelessWidget {
           : context.localization.send_otp,
       foregroundColor: context.currentTheme.textNeutralLight,
       shouldSetFullWidth: true,
-      size: AppButtonSize.large,
-      state: phoneNumberOnly.isNotEmpty
-          ? AppButtonState.normal
-          : AppButtonState.disabled,
+      size: .large,
+      state: phoneNumberOnly.isNotEmpty ? .normal : .disabled,
       isLoading: isLoading,
       onPressed: () {
         FocusManager.instance.primaryFocus?.unfocus();
@@ -60,9 +55,7 @@ class SendOTPButton extends StatelessWidget {
         }
 
         if (phoneNumberOnly.isNotEmpty) {
-          context.read<LoginBloc>().add(
-            SelectLoginSignupTypeEvent(LoginType.PHONE),
-          );
+          context.read<LoginBloc>().add(SelectLoginSignupTypeEvent(.PHONE));
           context.read<LoginBloc>().add(
             LoginWithPhoneNumEvent(phoneNumWithCountryCode),
           );

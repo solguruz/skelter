@@ -15,7 +15,7 @@ class AIDescriptionShimmer extends StatelessWidget {
         children: [
           Container(
             height: 14,
-            width: double.infinity,
+            width: .infinity,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(4),
@@ -24,7 +24,7 @@ class AIDescriptionShimmer extends StatelessWidget {
           const SizedBox(height: 8),
           Container(
             height: 14,
-            width: double.infinity,
+            width: .infinity,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(4),

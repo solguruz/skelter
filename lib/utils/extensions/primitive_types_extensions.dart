@@ -36,7 +36,7 @@ extension StringNullCheck on String? {
 // Numeric Type Extensions
 extension Precision on double {
   double toPrecision(int fractionDigits) =>
-      double.parse(toStringAsFixed(fractionDigits));
+      .parse(toStringAsFixed(fractionDigits));
 
   bool isWithinRange(double min, double max) => this > min && this <= max;
 }

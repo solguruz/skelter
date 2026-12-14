@@ -54,8 +54,8 @@ void main() {
     testWidgets('Phone Number OTP Screen renders correctly', (tester) async {
       final loginBloc = MockLoginBloc();
       when(() => loginBloc.state).thenReturn(
-        LoginState.test(
-          phoneNumberLoginState: PhoneNumberLoginState.test(
+        .test(
+          phoneNumberLoginState: .test(
             phoneNumber: '9876543210',
             countryCode: '+91',
           ),
@@ -79,8 +79,8 @@ void main() {
       builder: () {
         final loginBlocEmpty = MockLoginBloc();
         when(() => loginBlocEmpty.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               phoneNumber: '9876543210',
               countryCode: '+91',
             ),
@@ -89,8 +89,8 @@ void main() {
 
         final loginBlocCompleteOTP = MockLoginBloc();
         when(() => loginBlocCompleteOTP.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               phoneNumber: '9876543210',
               countryCode: '+91',
               phoneOTPText: '123456',
@@ -100,8 +100,8 @@ void main() {
 
         final loginBlocErrorOTP = MockLoginBloc();
         when(() => loginBlocErrorOTP.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               phoneNumber: '9876543210',
               countryCode: '+91',
               phoneOTPText: '123456',
@@ -112,8 +112,8 @@ void main() {
 
         final loginBlocResendEnabled = MockLoginBloc();
         when(() => loginBlocResendEnabled.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
+          .test(
+            phoneNumberLoginState: .test(
               phoneNumber: '9876543210',
               countryCode: '+91',
               isResendOTPEnabled: true,
@@ -157,21 +157,13 @@ void main() {
       fileName: 'phone_num_otp_verify_button',
       builder: () {
         final loginBlocDisabled = MockLoginBloc();
-        when(() => loginBlocDisabled.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
-              phoneOTPText: '123',
-            ),
-          ),
-        );
+        when(
+          () => loginBlocDisabled.state,
+        ).thenReturn(.test(phoneNumberLoginState: .test(phoneOTPText: '123')));
 
         final loginBlocEnabled = MockLoginBloc();
         when(() => loginBlocEnabled.state).thenReturn(
-          LoginState.test(
-            phoneNumberLoginState: PhoneNumberLoginState.test(
-              phoneOTPText: '123456',
-            ),
-          ),
+          .test(phoneNumberLoginState: .test(phoneOTPText: '123456')),
         );
 
         return GoldenTestGroup(

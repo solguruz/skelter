@@ -83,12 +83,12 @@ class _NewMessageTextFieldState extends State<NewMessageTextField> {
                   previous.canSend != current.canSend,
               builder: (context, state) {
                 return IconButton(
-                  padding: EdgeInsets.zero,
+                  padding: .zero,
                   constraints: const BoxConstraints(),
                   onPressed: state.canSend ? _sendMessage : null,
                   icon: SvgPicture.asset(
                     Assets.icons.send,
-                    colorFilter: ColorFilter.mode(
+                    colorFilter: .mode(
                       state.canSend
                           ? context.currentTheme.bgBrandHover
                           : context.currentTheme.iconNeutralDisabled,
@@ -109,7 +109,7 @@ class _NewMessageTextFieldState extends State<NewMessageTextField> {
     bool isError = false,
   }) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: .circular(8),
       borderSide: BorderSide(
         color: isError
             ? context.currentTheme.strokeErrorDefault

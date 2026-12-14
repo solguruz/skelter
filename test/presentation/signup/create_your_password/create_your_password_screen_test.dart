@@ -44,7 +44,7 @@ void main() {
       tester,
     ) async {
       final signupBloc = MockSignupBloc();
-      when(() => signupBloc.state).thenReturn(SignupState.test());
+      when(() => signupBloc.state).thenReturn(.test());
 
       await tester.runWidgetTest(
         child: CreateYourPasswordScreen(signupBloc: signupBloc),
@@ -64,13 +64,12 @@ void main() {
       fileName: 'create_your_password_screen',
       builder: () {
         final signupBlocEmpty = MockSignupBloc();
-        when(
-          () => signupBlocEmpty.state,
-        ).thenReturn(SignupState.test(email: 'test@example.com'));
+        when(() => signupBlocEmpty.state)
+            .thenReturn(.test(email: 'test@example.com'));
 
         final signupBlocPoorPassword = MockSignupBloc();
         when(() => signupBlocPoorPassword.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'test@example.com',
             password: 'poor',
             passwordStrengthLevel: 1,
@@ -82,7 +81,7 @@ void main() {
 
         final signupBlocWeakPassword = MockSignupBloc();
         when(() => signupBlocWeakPassword.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'test@example.com',
             password: 'Password123',
             passwordStrengthLevel: 2,
@@ -94,7 +93,7 @@ void main() {
 
         final signupBlocStrongPassword = MockSignupBloc();
         when(() => signupBlocStrongPassword.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'test@example.com',
             password: 'Password123!',
             passwordStrengthLevel: 3,
@@ -106,7 +105,7 @@ void main() {
 
         final signupBlocPasswordMismatch = MockSignupBloc();
         when(() => signupBlocPasswordMismatch.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'test@example.com',
             password: 'Password123!',
             confirmPassword: 'Password123',
@@ -120,7 +119,7 @@ void main() {
 
         final signupBlocOnlyLetters = MockSignupBloc();
         when(() => signupBlocOnlyLetters.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'test@example.com',
             password: 'LettersOnly',
             passwordStrengthLevel: 1,
@@ -133,7 +132,7 @@ void main() {
 
         final signupBlocOnlyNumbers = MockSignupBloc();
         when(() => signupBlocOnlyNumbers.state).thenReturn(
-          SignupState.test(
+          .test(
             email: 'test@example.com',
             password: '123456789',
             passwordStrengthLevel: 1,

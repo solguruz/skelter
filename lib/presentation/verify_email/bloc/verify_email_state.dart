@@ -10,7 +10,7 @@ class VerifyEmailState with EquatableMixin {
   final bool isSignUp;
 
   VerifyEmailState({
-    this.userDetailsInputStatus = UserDetailsInputStatus.none,
+    this.userDetailsInputStatus = .none,
     this.resendTimeLeft = VerifyEmailScreen.kResendVerificationEmailMaxSeconds,
     this.isLoading = false,
     this.email,

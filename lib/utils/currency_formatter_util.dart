@@ -50,7 +50,7 @@ class CurrencyFormatterUtil {
     String? groupingSeparator,
     String? decimalSeparator,
     String? symbolSeparator,
-    CompactFormatType compactFormatType = CompactFormatType.none,
+    CompactFormatType compactFormatType = .none,
     String fallbackValue = '0.00',
   }) {
     if (amount == null) return fallbackValue;
@@ -59,7 +59,7 @@ class CurrencyFormatterUtil {
     if (amount is num) {
       numericAmount = amount;
     } else if (amount is String) {
-      numericAmount = num.tryParse(amount);
+      numericAmount = .tryParse(amount);
     }
     if (numericAmount == null) return fallbackValue;
 
@@ -72,7 +72,7 @@ class CurrencyFormatterUtil {
           decimalSeparator != null ||
           symbolSeparator != null;
 
-      if (useCustomFormatting && compactFormatType == CompactFormatType.none) {
+      if (useCustomFormatting && compactFormatType == .none) {
         return _formatCustomCurrency(
           numericAmount,
           locale: locale,
@@ -221,22 +221,22 @@ class CurrencyFormatterUtil {
         : '';
 
     switch (compactFormatType) {
-      case CompactFormatType.short:
-        return NumberFormat.compactCurrency(
+      case .short:
+        return .compactCurrency(
           locale: locale,
           name: currencyCode,
           symbol: resolvedSymbol,
           decimalDigits: decimalDigits,
         );
-      case CompactFormatType.long:
+      case .long:
         final formatter = NumberFormat.compactLong(locale: locale);
         if (decimalDigits != null) {
           formatter.minimumFractionDigits = decimalDigits;
           formatter.maximumFractionDigits = decimalDigits;
         }
         return formatter;
-      case CompactFormatType.none:
-        return NumberFormat.currency(
+      case .none:
+        return .currency(
           locale: locale,
           name: currencyCode,
           symbol: resolvedSymbol,

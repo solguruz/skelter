@@ -17,7 +17,6 @@ import 'package:skelter/presentation/home/domain/usecases/get_products.dart';
 import 'package:skelter/presentation/home/home_screen.dart';
 import 'package:skelter/presentation/product_detail/domain/usecases/get_product_detail.dart';
 import 'package:skelter/services/performance_monitoring_service.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../../integration_test/mock_firebase_performance.dart';
 import '../../flutter_test_config.dart';
@@ -42,9 +41,8 @@ void main() {
 
     final mockGetProducts = MockGetProducts();
     final mockGetProductDetail = MockGetProductDetail();
-    when(
-      () => mockGetProducts(),
-    ).thenAnswer((_) async => const Right(<Product>[]));
+    when(() => mockGetProducts())
+        .thenAnswer((_) async => const Right(<Product>[]));
     sl.registerLazySingleton<GetProducts>(() => mockGetProducts);
     sl.registerLazySingleton<GetProductDetail>(() => mockGetProductDetail);
 
@@ -65,7 +63,7 @@ void main() {
     testWidgets('home page', (tester) async {
       //arrange
       final homeBloc = MockHomeBloc();
-      when(() => homeBloc.state).thenReturn(HomeState.test());
+      when(() => homeBloc.state).thenReturn(.test());
 
       //act
       await tester.runWidgetTest(
@@ -87,7 +85,7 @@ void main() {
           //arrange
           final homeBloc = MockHomeBloc();
           when(() => homeBloc.state).thenReturn(
-            HomeState.test(
+            .test(
               topProducts: dummyProductData,
               filteredProducts: dummyProductData,
             ),
@@ -107,7 +105,7 @@ void main() {
                 name: 'home_screen Dark Theme',
                 providers: [BlocProvider<HomeBloc>.value(value: homeBloc)],
                 child: const HomeScreenWrapper(),
-                theme: AppThemeEnum.DarkTheme,
+                theme: .DarkTheme,
               ),
             ],
           );

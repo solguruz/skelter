@@ -8,7 +8,6 @@ import 'package:skelter/presentation/subscription/model/subscription_package_mod
 import 'package:skelter/presentation/subscription/widgets/restore_subscription.dart';
 import 'package:skelter/utils/theme/extension/theme_extension.dart';
 import 'package:skelter/widgets/app_button/app_button.dart';
-import 'package:skelter/widgets/app_button/enums/app_button_size_enum.dart';
 
 class SubscriptionBottomNavBar extends StatelessWidget {
   const SubscriptionBottomNavBar({super.key});
@@ -30,7 +29,7 @@ class SubscriptionBottomNavBar extends StatelessWidget {
           AppButton(
             label: context.localization.continue_to_payment,
             shouldSetFullWidth: true,
-            size: AppButtonSize.extraLarge,
+            size: .extraLarge,
             foregroundColor: context.currentTheme.textNeutralLight,
             onPressed: selectedPackage == null
                 ? null

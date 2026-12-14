@@ -64,13 +64,9 @@ Future<void> configureDependencies({
   FirebaseAuthService? firebaseAuthService,
   Dio? dio,
 }) async {
-  sl.registerLazySingleton<FirebaseAuth>(
-    () => firebaseAuth ?? FirebaseAuth.instance,
-  );
+  sl.registerLazySingleton<FirebaseAuth>(() => firebaseAuth ?? .instance);
 
-  sl.registerLazySingleton<GoogleSignIn>(
-    () => googleSignIn ?? GoogleSignIn.instance,
-  );
+  sl.registerLazySingleton<GoogleSignIn>(() => googleSignIn ?? .instance);
 
   sl.registerLazySingleton<FirebaseAuthService>(
     () =>
@@ -149,7 +145,7 @@ Future<void> configureDependencies({
       () => DynamicIconService(remoteConfigService: RemoteConfigService()),
     )
     ..registerLazySingleton<InAppReviewService>(() => InAppReviewService())
-    ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    ..registerLazySingleton<FirebaseFirestore>(() => .instance)
     ..registerLazySingleton<FirestoreService>(
       () => FirestoreService(firestore: sl<FirebaseFirestore>()),
     )

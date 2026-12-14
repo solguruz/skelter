@@ -39,11 +39,7 @@ void main() {
     testWidgets('Check Your Email Screen renders correctly', (tester) async {
       final loginBloc = MockLoginBloc();
       when(() => loginBloc.state).thenReturn(
-        LoginState.test(
-          emailPasswordLoginState: EmailPasswordLoginState.test(
-            email: 'test@example.com',
-          ),
-        ),
+        .test(emailPasswordLoginState: .test(email: 'test@example.com')),
       );
 
       await tester.runWidgetTest(
@@ -62,17 +58,13 @@ void main() {
       builder: () {
         final loginBlocWithEmail = MockLoginBloc();
         when(() => loginBlocWithEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
-              email: 'test@example.com',
-            ),
-          ),
+          .test(emailPasswordLoginState: .test(email: 'test@example.com')),
         );
 
         final loginBlocWithLongEmail = MockLoginBloc();
         when(() => loginBlocWithLongEmail.state).thenReturn(
-          LoginState.test(
-            emailPasswordLoginState: EmailPasswordLoginState.test(
+          .test(
+            emailPasswordLoginState: .test(
               email:
                   'long.email.address.for.testing.'
                   'purposes@example-longdomain.com',

@@ -13,7 +13,6 @@ import 'package:skelter/presentation/subscription/subscription_screen.dart';
 import 'package:skelter/presentation/subscription/widgets/subscription_bottom_nav_bar.dart';
 import 'package:skelter/presentation/subscription/widgets/subscription_plan_fetch_error.dart';
 import 'package:skelter/presentation/subscription_activated/subscription_activated_screen.dart';
-import 'package:skelter/widgets/styling/app_theme_data.dart';
 
 import '../../flutter_test_config.dart';
 import '../../test_helpers.dart';
@@ -34,7 +33,7 @@ void main() {
         final subscriptionBlocLoaded = MockSubscriptionBloc();
         when(() => subscriptionBlocLoaded.state).thenReturn(
           FetchSubscriptionPlanLoadedState(
-            SubscriptionState.test(
+            .test(
               packages: const [
                 SubscriptionPackageModel(
                   identifier: 'monthly',
@@ -74,7 +73,7 @@ void main() {
             ),
             createTestScenario(
               name: 'Subscription Screen Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               addScaffold: true,
               child: const SubscriptionScreenBody(),
               providers: [
@@ -97,7 +96,7 @@ void main() {
         final subscriptionBlocEnabled = MockSubscriptionBloc();
         when(() => subscriptionBlocEnabled.state).thenReturn(
           FetchSubscriptionPlanLoadedState(
-            SubscriptionState.test(
+            .test(
               packages: const [
                 SubscriptionPackageModel(
                   identifier: 'monthly',
@@ -131,7 +130,7 @@ void main() {
             ),
             createTestScenario(
               name: 'Subscription Bottom Nav Bar Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: const SubscriptionBottomNavBar(),
               addScaffold: true,
               providers: [
@@ -154,7 +153,7 @@ void main() {
         final subscriptionBlocError = MockSubscriptionBloc();
         when(() => subscriptionBlocError.state).thenReturn(
           FetchSubscriptionPlanFailureState(
-            SubscriptionState.test(),
+            .test(),
             error: 'Failed to load subscription plans',
           ),
         );
@@ -174,7 +173,7 @@ void main() {
             ),
             createTestScenario(
               name: 'Subscription Plan Fetch Error Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: const SubscriptionPlanFetchError(),
               addScaffold: true,
               providers: [
@@ -204,7 +203,7 @@ void main() {
             ),
             createTestScenario(
               name: 'Subscription Activated Screen Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: const SubscriptionActivatedScreen(),
             ),
           ],
@@ -228,7 +227,7 @@ void main() {
             ),
             createTestScenario(
               name: 'Payment Failed Screen Dark Theme',
-              theme: AppThemeEnum.DarkTheme,
+              theme: .DarkTheme,
               child: const PaymentFailedScreen(),
             ),
           ],

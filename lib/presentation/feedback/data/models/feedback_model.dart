@@ -21,7 +21,7 @@ class FeedbackModel extends FeedbackEntity {
         map['category'] as String? ?? FeedbackCategory.other.value;
     final category = FeedbackCategory.values.firstWhere(
       (e) => e.value == categoryStr,
-      orElse: () => FeedbackCategory.other,
+      orElse: () => .other,
     );
     return FeedbackModel(
       id: id,

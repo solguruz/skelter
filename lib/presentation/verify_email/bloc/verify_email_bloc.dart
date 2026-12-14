@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skelter/core/services/injection_container.dart';
 import 'package:skelter/i18n/app_localizations.dart';
 import 'package:skelter/presentation/login/models/login_details.dart';
-import 'package:skelter/presentation/signup/enum/user_details_input_status.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_event.dart';
 import 'package:skelter/presentation/verify_email/bloc/verify_email_state.dart';
 import 'package:skelter/services/firebase_auth_services.dart';
@@ -79,9 +78,7 @@ class VerifyEmailBloc extends Bloc<VerifyEmailEvent, VerifyEmailState> {
     ChangeUserDetailsInputStatusEvent event,
     Emitter<VerifyEmailState> emit,
   ) {
-    emit(
-      state.copyWith(userDetailsInputStatus: UserDetailsInputStatus.inProgress),
-    );
+    emit(state.copyWith(userDetailsInputStatus: .inProgress));
   }
 
   Future<void> storeLoginDetailsInPrefs(User? firebaseUser) async {

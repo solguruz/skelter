@@ -87,20 +87,20 @@ class ProductDetailBody extends StatelessWidget {
         category: productDetail.category,
         productId: productDetail.id,
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButtonAnimator: FloatingActionButtonAnimator.noAnimation,
+      floatingActionButtonLocation: .centerDocked,
+      floatingActionButtonAnimator: .noAnimation,
       floatingActionButton: SizedBox(
         width: MediaQuery.sizeOf(context).width,
         child: Stack(
-          alignment: Alignment.center,
+          alignment: .center,
           clipBehavior: .none,
           children: [
             Container(
               height: 59,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
+                  begin: .topCenter,
+                  end: .bottomCenter,
                   colors: [
                     context.currentTheme.gradientOverlayTransparent,
                     context.currentTheme.gradientOverlayMedium,

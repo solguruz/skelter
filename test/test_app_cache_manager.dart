@@ -24,12 +24,7 @@ class MockAppImageCacheManager extends Mock implements BaseCacheManager {
       yield DownloadProgress(url, 100, 100);
     }
 
-    yield FileInfo(
-      file,
-      FileSource.Cache,
-      DateTime.now().add(const Duration(days: 1)),
-      url,
-    );
+    yield FileInfo(file, .Cache, .now().add(const Duration(days: 1)), url);
   }
 
   @override
@@ -45,7 +40,7 @@ class MockAppImageCacheManager extends Mock implements BaseCacheManager {
 
     // Returning a FileInfo object with the file path,
     // source as FileSource.online, and validity
-    yield FileInfo(file, FileSource.Online, validTill, '');
+    yield FileInfo(file, .Online, validTill, '');
   }
 
   @override
@@ -75,7 +70,7 @@ class MockAppImageCacheManager extends Mock implements BaseCacheManager {
 
     // Returning a FileInfo object with the file path,
     // source as FileSource.online, and validity
-    return FileInfo(file, FileSource.Online, validTill, url);
+    return FileInfo(file, .Online, validTill, url);
   }
 
   @override
@@ -90,7 +85,7 @@ class MockAppImageCacheManager extends Mock implements BaseCacheManager {
 
     // Returning a FileInfo object with the file path,
     // source as FileSource.online, and validity
-    return FileInfo(file, FileSource.Online, validTill, '');
+    return FileInfo(file, .Online, validTill, '');
   }
 
   @override
@@ -102,7 +97,7 @@ class MockAppImageCacheManager extends Mock implements BaseCacheManager {
 
     // Returning a FileInfo object with the file path,
     // source as FileSource.online, and validity
-    return FileInfo(file, FileSource.Online, validTill, '');
+    return FileInfo(file, .Online, validTill, '');
   }
 
   @override

@@ -140,10 +140,7 @@ class OrderDetailProductCard extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 Assets.icons.deliveryParcel,
-                colorFilter: ColorFilter.mode(
-                  context.currentTheme.bgBrandDefault,
-                  .srcIn,
-                ),
+                colorFilter: .mode(context.currentTheme.bgBrandDefault, .srcIn),
               ),
               const SizedBox(width: 8),
               Text(

@@ -27,8 +27,7 @@ final List<Map<String, dynamic>> productsResponse = [
       {
         'customerId': 'U2302',
         'customerName': 'Devang Patel',
-        'customerPhoto':
-            'https://plus.unsplash.com/premium_photo-1690407617542-2f210cf20d7e?w=800&auto=format&fit=crop&q=60',
+        'customerPhoto': 'https://plus.unsplash.com/premium_photo-1690407617542-2f210cf20d7e?w=800&auto=format&fit=crop&q=60',
         'customerRating': 3,
         'reviewMsg': 'Nice Product',
         'reviewInsertedOn': '2025-02-11',
@@ -36,7 +35,7 @@ final List<Map<String, dynamic>> productsResponse = [
           'https://images.unsplash.com/photo-1503602642458-232111445657',
           'https://images.unsplash.com/photo-1560343090-f0409e92791a',
         ],
-      }
+      },
     ],
   },
   {
@@ -61,7 +60,7 @@ final List<Map<String, dynamic>> productsResponse = [
         'images': [
           'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6',
         ],
-      }
+      },
     ],
   },
 ];
